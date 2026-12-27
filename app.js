@@ -478,7 +478,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.1.0';
+  var VERSION = '0.2.1';
   var EMAIL_DOMAIN = 'ascendia-app226.github.io';
   var t = function (k, v) { return I18N.t(k, v); };
 
@@ -601,7 +601,7 @@
     if (c === 'P0001') {
       var MAP = { REGISTRATION_CLOSED: 'e_closed', ALREADY_RESERVED: 'e_already', ACCOUNT_NOT_ACTIVE: 'e_inactive', SENDER_MISMATCH: 'e_sender',
         REFERENCE_ALREADY_USED: 'e_reference_used', PAYMENT_ALREADY_PENDING: 'e_pending_pay', ENTRY_NOT_PAYABLE: 'e_not_payable',
-        BAD_OPERATOR: 'e_operator_pay', REFERENCE_REQUIRED: 'e_reference_req' };
+        BAD_OPERATOR: 'e_operator_pay', REFERENCE_REQUIRED: 'e_reference_req', ORGANIZER_CANNOT_PLAY: 'e_inactive' };
       return MAP[e.message] ? t(MAP[e.message]) : 'Erreur : ' + e.message;
     }
     return t('e_generic');
@@ -663,6 +663,7 @@
     if (!p) return '/connexion';
     if (p.status === 'pending') return '/attente';
     if (p.status === 'suspended' || p.status === 'banned') return '/suspendu';
+    if (p.role === 'organizer') return '/org';
     if (S.priv && !S.priv.tutorial_done) return '/didacticiel';
     return '/accueil';
   }
@@ -699,7 +700,7 @@
       }
       var st = stateOf();
       if (allowed.indexOf(st) < 0) { goto(landing()); return; }
-      if (st === 'active' && fn.needsTutorial !== false && S.priv && !S.priv.tutorial_done && !fn.allowBeforeTutorial) { goto('/didacticiel'); return; }
+      if (st === 'active' && S.profile.role !== 'organizer' && S.priv && !S.priv.tutorial_done && !fn.allowBeforeTutorial) { goto('/didacticiel'); return; }
       await fn();
     };
   }
@@ -754,8 +755,8 @@
       return el('button', { 'aria-current': current === name ? 'page' : null, onclick: function () { goto(path); } }, icon(ic, 22), label);
     }
     return el('nav', { class: 'tabs', 'aria-label': 'Navigation' },
-      el('div', { class: 'tabs-inner' }, tab('/accueil', 'home', t('tab_home'), 'home'),
-        (S.profile && S.profile.role === 'organizer') ? tab('/org', 'org', t('tab_org'), 'shield') : null,
+      el('div', { class: 'tabs-inner' },
+        (S.profile && S.profile.role === 'organizer') ? tab('/org', 'org', t('tab_org'), 'shield') : tab('/accueil', 'home', t('tab_home'), 'home'),
         tab('/profil', 'profile', t('tab_profile'), 'user')));
   }
   function appScreen(current, title, children) {
@@ -1083,6 +1084,7 @@
 
   /* ---------- accueil joueur ---------- */
   var homeFn = async function () {
+    if (S.profile.role === 'organizer') { goto('/org'); return; }
     await refreshUnread();
     var p = S.profile;
     var cards = [];
@@ -1135,6 +1137,7 @@
   routes['/profil'] = authed(async function () {
     await refreshUnread();
     var p = S.profile, priv = S.priv || {};
+    var isOrg0 = p.role === 'organizer';
     var avatar = el('div', { class: 'avatar' }, p.photo_url ? el('img', { src: p.photo_url, alt: '' }) : (p.pseudo || '?').charAt(0).toUpperCase());
     var fileInput = el('input', { type: 'file', accept: 'image/*', class: 'sr', tabindex: '-1' });
     fileInput.addEventListener('change', async function () {
@@ -1149,8 +1152,9 @@
         S.profile.photo_url = url;
         toast(t('photo_saved'));
         route();
-      } catch (err) { logError(err, 'avatar'); toast(t('photo_error')); }
+      } catch (err) { logError(err, 'avatar'); toast(t('photo_error') + ' (' + String((err && err.message) || err).slice(0, 60) + ')'); }
     });
+    var isOrg = p.role === 'organizer';
     var code = p.referral_code || '';
     var copy = el('button', { class: 'btn btn-ghost btn-small', text: t('copy') });
     copy.addEventListener('click', async function () {
@@ -1171,13 +1175,13 @@
     var kids = [
       el('div', { class: 'profile-top' }, avatar,
         el('div', null, el('div', { class: 'name', style: 'font-size:22px;font-weight:700', text: p.pseudo }),
-          el('div', { class: 'hint', text: t('division_name', { name: divName(p.division_id) }) }),
+          el('div', { class: 'hint', text: isOrg ? 'Organisateur' : t('division_name', { name: divName(p.division_id) }) }),
           el('button', { class: 'btn btn-ghost btn-small', style: 'margin-top:8px', text: t('change_photo'), onclick: function () { fileInput.click(); } }))),
       fileInput,
-      el('div', { class: 'card' }, el('h2', { text: t('my_code') }),
+      isOrg ? null : el('div', { class: 'card' }, el('h2', { text: t('my_code') }),
         el('div', { class: 'code-box' }, el('span', { class: 'code', text: code }), el('div', { class: 'row-actions' }, copy, share))),
       el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'p-lang', text: t('language') }), langSel)),
-      el('div', { class: 'card' },
+      isOrg ? null : el('div', { class: 'card' },
         el('button', { class: 'btn btn-ghost', text: t('replay_tuto'), onclick: function () { if (S.priv) S.priv.tutorial_done = false; goto('/didacticiel'); } })),
       el('button', { class: 'btn btn-ghost', style: 'margin-top:14px', text: t('sign_out'), onclick: logout }),
       el('p', { class: 'fine', text: t('version', { v: VERSION }) + ' · ' }, el('a', { href: '#/diag', text: t('diag_title') }))
@@ -1389,7 +1393,7 @@
 
   routes['/org/comptes'] = authedOrg(function () {
     return orgList('Comptes à valider', function () {
-      return SB.select('profiles', 'select=id,pseudo,efootball_pseudo,created_at,profile_private(efootball_id,whatsapp,pay_number,pay_operator,birth_date,id_proof_path)&status=eq.pending&order=created_at.asc');
+      return SB.select('profiles', 'select=id,pseudo,efootball_pseudo,created_at,profile_private!profile_private_id_fkey(efootball_id,whatsapp,pay_number,pay_operator,birth_date,id_proof_path)&status=eq.pending&order=created_at.asc');
     }, function (a) {
       var pr = one(a.profile_private) || {};
       var box = el('div');
@@ -1441,8 +1445,8 @@
     var pay = [], ref = [];
     try {
       var res = await Promise.all([
-        SB.select('payouts', 'select=id,amount,rank,status,player:profiles!payouts_player_id_fkey(pseudo,profile_private(pay_number,pay_operator))&status=in.(to_pay,disputed)&order=created_at.asc'),
-        SB.select('season_entries', 'select=id,fee_due,player:profiles!season_entries_player_id_fkey(pseudo,profile_private(pay_number,pay_operator))&status=eq.refund_requested')
+        SB.select('payouts', 'select=id,amount,rank,status,player:profiles!payouts_player_id_fkey(pseudo,profile_private!profile_private_id_fkey(pay_number,pay_operator))&status=in.(to_pay,disputed)&order=created_at.asc'),
+        SB.select('season_entries', 'select=id,fee_due,player:profiles!season_entries_player_id_fkey(pseudo,profile_private!profile_private_id_fkey(pay_number,pay_operator))&status=eq.refund_requested')
       ]);
       pay = res[0]; ref = res[1];
     } catch (err) { box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) })); }
