@@ -1,5 +1,5 @@
 /* Ascendia - service worker : lance l'appli vite et garde l'essentiel hors connexion */
-var CACHE = 'asc-v1';
+var CACHE = 'asc-v2';
 var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'logo.png', 'icon-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', function (e) {

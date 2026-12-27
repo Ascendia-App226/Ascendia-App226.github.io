@@ -246,6 +246,65 @@
     }
   };
 
+  Object.assign(T.fr, {
+    tab_org: 'Orga',
+    reserve_seat: 'Réserver ma place',
+    reserved_pay: 'Place réservée. Paie {amount} FCFA pour la confirmer.',
+    pay_how: 'Comment payer',
+    pay_steps: 'Envoie {amount} FCFA à l’un des numéros ci-dessous, depuis ton numéro enregistré ({number}), puis remplis le formulaire.',
+    deposit_label: '{op} : {n}',
+    deposit_missing: 'bientôt disponible',
+    f_reference: 'Référence de la transaction',
+    h_reference: 'Le code qui apparaît sur le reçu ou le SMS de Wave ou d’Orange Money.',
+    f_paid_at: 'Date et heure du paiement',
+    f_receipt: 'Capture du reçu (facultatif)',
+    i_paid: 'J’ai payé',
+    payment_pending: 'Paiement envoyé. L’organisateur doit encore le confirmer.',
+    payment_rejected: 'Ton dernier paiement a été refusé. Vérifie la référence et recommence.',
+    seat_confirmed: 'Place confirmée. Le tirage aura lieu à la fin de la période de paiement.',
+    seat_cancelled: 'Ta réservation a été annulée.',
+    no_pool: 'Pas de poule complète cette saison. Tu as reçu un message avec tes options.',
+    matches_soon: 'Le tirage est fait. Ta poule et tes matchs s’afficheront bientôt ici.',
+    e_sender: 'Le paiement doit venir du numéro enregistré dans ton profil.',
+    e_reference_used: 'Cette référence a déjà été utilisée.',
+    e_closed: 'Les inscriptions sont fermées pour le moment.',
+    e_already: 'Tu as déjà une place pour cette saison.',
+    e_inactive: 'Ton compte doit d’abord être validé.',
+    e_pending_pay: 'Un paiement est déjà en attente de confirmation.',
+    e_not_payable: 'Cette place ne peut plus être payée.',
+    e_operator_pay: 'Choisis l’opérateur utilisé pour payer.',
+    e_reference_req: 'Entre la référence de la transaction.'
+  });
+  Object.assign(T.en, {
+    tab_org: 'Admin',
+    reserve_seat: 'Reserve my spot',
+    reserved_pay: 'Spot reserved. Pay {amount} FCFA to confirm it.',
+    pay_how: 'How to pay',
+    pay_steps: 'Send {amount} FCFA to one of the numbers below, from your registered number ({number}), then fill in the form.',
+    deposit_label: '{op}: {n}',
+    deposit_missing: 'coming soon',
+    f_reference: 'Transaction reference',
+    h_reference: 'The code shown on the Wave or Orange Money receipt or SMS.',
+    f_paid_at: 'Date and time of payment',
+    f_receipt: 'Receipt screenshot (optional)',
+    i_paid: 'I have paid',
+    payment_pending: 'Payment sent. The organizer still has to confirm it.',
+    payment_rejected: 'Your last payment was refused. Check the reference and try again.',
+    seat_confirmed: 'Spot confirmed. The draw will take place at the end of the payment period.',
+    seat_cancelled: 'Your reservation was cancelled.',
+    no_pool: 'No full pool this season. You received a message with your options.',
+    matches_soon: 'The draw is done. Your pool and matches will appear here soon.',
+    e_sender: 'The payment must come from the number saved in your profile.',
+    e_reference_used: 'This reference has already been used.',
+    e_closed: 'Registration is closed for now.',
+    e_already: 'You already have a spot for this season.',
+    e_inactive: 'Your account must be validated first.',
+    e_pending_pay: 'A payment is already waiting for confirmation.',
+    e_not_payable: 'This spot can no longer be paid.',
+    e_operator_pay: 'Choose the operator you paid with.',
+    e_reference_req: 'Enter the transaction reference.'
+  });
+
   var lang = 'fr';
   try {
     var saved = localStorage.getItem('asc.lang');
@@ -384,6 +443,17 @@
         method: 'PATCH', body: values, headers: { Prefer: 'return=minimal' }
       });
     },
+    insert: function (table, values) {
+      return authed('/rest/v1/' + table, { method: 'POST', body: values, headers: { Prefer: 'return=minimal' } });
+    },
+    del: function (table, filter) {
+      return authed('/rest/v1/' + table + '?' + filter, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+    },
+    signedUrl: async function (bucket, path, seconds) {
+      var safe = path.split('/').map(encodeURIComponent).join('/');
+      var r = await authed('/storage/v1/object/sign/' + bucket + '/' + safe, { method: 'POST', body: { expiresIn: seconds || 600 } });
+      return URL_BASE + '/storage/v1' + r.signedURL;
+    },
     rpc: async function (name, args, anonymous) {
       var opt = { method: 'POST', body: args || {} };
       if (anonymous || !session) return raw('/rest/v1/rpc/' + name, opt);
@@ -431,7 +501,8 @@
     bell: 'M12 3a6 6 0 0 0-6 6v3.6L4.5 16h15L18 12.6V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0h-4z',
     info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z',
     home: 'M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z',
-    user: 'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z'
+    user: 'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z',
+    shield: 'M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z'
   };
 
   var S = { profile: null, priv: null, unread: 0 };
@@ -527,6 +598,12 @@
     if (c === 'over_request_rate_limit' || c === 'over_email_send_rate_limit' || e.status === 429) return t('e_rate');
     if (c === 'user_already_exists' || m.indexOf('already registered') >= 0) return t('e_pseudo_taken');
     if (c === 'weak_password') return t('e_password_short');
+    if (c === 'P0001') {
+      var MAP = { REGISTRATION_CLOSED: 'e_closed', ALREADY_RESERVED: 'e_already', ACCOUNT_NOT_ACTIVE: 'e_inactive', SENDER_MISMATCH: 'e_sender',
+        REFERENCE_ALREADY_USED: 'e_reference_used', PAYMENT_ALREADY_PENDING: 'e_pending_pay', ENTRY_NOT_PAYABLE: 'e_not_payable',
+        BAD_OPERATOR: 'e_operator_pay', REFERENCE_REQUIRED: 'e_reference_req' };
+      return MAP[e.message] ? t(MAP[e.message]) : 'Erreur : ' + e.message;
+    }
     return t('e_generic');
   }
   function withBusy(btn, fn) {
@@ -677,7 +754,9 @@
       return el('button', { 'aria-current': current === name ? 'page' : null, onclick: function () { goto(path); } }, icon(ic, 22), label);
     }
     return el('nav', { class: 'tabs', 'aria-label': 'Navigation' },
-      el('div', { class: 'tabs-inner' }, tab('/accueil', 'home', t('tab_home'), 'home'), tab('/profil', 'profile', t('tab_profile'), 'user')));
+      el('div', { class: 'tabs-inner' }, tab('/accueil', 'home', t('tab_home'), 'home'),
+        (S.profile && S.profile.role === 'organizer') ? tab('/org', 'org', t('tab_org'), 'shield') : null,
+        tab('/profil', 'profile', t('tab_profile'), 'user')));
   }
   function appScreen(current, title, children) {
     return el('div', null,
@@ -1013,15 +1092,7 @@
     var seasonCard = el('div', { class: 'card' }, el('p', { text: t('season_none') }));
     cards.push(seasonCard);
     mount(appScreen('home', null, cards));
-    try {
-      var rows = await SB.select('seasons', 'select=id,number,name,status&order=number.desc&limit=1');
-      if (rows.length) {
-        var s = rows[0];
-        var key = { payment: 'season_payment', second_wave: 'season_second_wave', playing: 'season_playing', draw: 'season_playing', draft: 'season_draft', finished: 'season_finished' }[s.status] || 'season_none';
-        seasonCard.textContent = '';
-        seasonCard.appendChild(el('p', { text: t(key, { name: s.name || ('#' + s.number) }) }));
-      }
-    } catch (err) { logError(err, 'seasons'); }
+    try { await renderSeasonPanel(seasonCard); } catch (err) { logError(err, 'seasons'); }
   };
   routes['/accueil'] = authed(homeFn, ['active']);
 
@@ -1131,6 +1202,400 @@
         el('button', { class: 'btn btn-primary', text: t('diag_copy'), onclick: async function () { try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) { toast('...'); } } }),
         el('button', { class: 'btn btn-ghost', text: t('diag_clear'), onclick: function () { localStorage.removeItem('asc.errs'); route(); } }))));
   };
+
+  /* ---------- paiement du joueur ---------- */
+  function localNow() {
+    var d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 16);
+  }
+  async function paymentForm(card, e, again) {
+    var uid = SB.user().id, priv = S.priv || {};
+    var pays = await SB.select('payments', 'select=id,status&entry_id=eq.' + e.id + '&order=created_at.desc&limit=1');
+    var last = pays[0];
+    card.appendChild(el('p', { style: 'margin-top:8px', text: t('reserved_pay', { amount: e.fee_due }) }));
+    if (last && last.status === 'pending') {
+      card.appendChild(el('p', { class: 'info-box', style: 'margin-top:12px', text: t('payment_pending') }));
+      return;
+    }
+    if (last && last.status === 'rejected') {
+      card.appendChild(el('p', { class: 'banner', role: 'alert', style: 'margin-top:12px', text: t('payment_rejected') }));
+    }
+    var info = {};
+    try { info = (await SB.rpc('deposit_info', {})) || {}; } catch (err) { logError(err, 'deposit'); }
+    function dep(v) { return (typeof v === 'string' && v) ? v : t('deposit_missing'); }
+    card.appendChild(el('h2', { style: 'margin-top:16px', text: t('pay_how') }));
+    card.appendChild(el('p', { text: t('pay_steps', { amount: e.fee_due, number: '+226 ' + (priv.pay_number || '') }) }));
+    card.appendChild(el('div', { class: 'kv' },
+      el('b', { text: t('deposit_label', { op: t('wave'), n: dep(info.wave) }) }),
+      el('b', { text: t('deposit_label', { op: t('orange'), n: dep(info.orange) }) })));
+
+    var f = { operator: priv.pay_operator || '', reference: '', paidAt: localNow(), file: null };
+    var form = el('div', { class: 'form', style: 'margin-top:8px' });
+    var wave = el('button', { type: 'button', text: t('wave'), 'aria-pressed': String(f.operator === 'wave') });
+    var orange = el('button', { type: 'button', text: t('orange'), 'aria-pressed': String(f.operator === 'orange') });
+    function pick(v) { f.operator = v; wave.setAttribute('aria-pressed', String(v === 'wave')); orange.setAttribute('aria-pressed', String(v === 'orange')); }
+    wave.addEventListener('click', function () { pick('wave'); });
+    orange.addEventListener('click', function () { pick('orange'); });
+    form.appendChild(el('div', { class: 'field' }, el('span', { class: 'lbl', text: t('f_operator') }), el('div', { class: 'seg' }, wave, orange)));
+    form.appendChild(field('p-ref', t('f_reference'), { hint: t('h_reference'), onInput: function (v) { f.reference = v; } }));
+    form.appendChild(field('p-when', t('f_paid_at'), { type: 'datetime-local', value: f.paidAt, onInput: function (v) { f.paidAt = v; } }));
+    var fileInput = el('input', { type: 'file', accept: 'image/*', class: 'sr', tabindex: '-1' });
+    var fileBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: t('f_receipt'), onclick: function () { fileInput.click(); } });
+    fileInput.addEventListener('change', function () {
+      f.file = fileInput.files && fileInput.files[0];
+      if (f.file) fileBtn.textContent = f.file.name;
+    });
+    form.appendChild(fileInput);
+    form.appendChild(fileBtn);
+    var errBox = el('div');
+    form.appendChild(errBox);
+    var go = el('button', { class: 'btn btn-primary', text: t('i_paid') });
+    go.addEventListener('click', withBusy(go, async function () {
+      errBox.textContent = '';
+      function bad(k) { errBox.appendChild(el('p', { class: 'err', role: 'alert', text: t(k) })); }
+      if (!f.operator) { bad('e_operator_pay'); return; }
+      if (!f.reference.trim()) { bad('e_reference_req'); return; }
+      try {
+        var path = null;
+        if (f.file) {
+          try {
+            var blob = await compress(f.file, { max: 1400, bytes: 300000 });
+            path = uid + '/pay-' + Date.now() + '.jpg';
+            await SB.upload('proofs', path, blob, 'image/jpeg');
+          } catch (upErr) { logError(upErr, 'receipt'); path = null; }
+        }
+        var when = f.paidAt ? new Date(f.paidAt).toISOString() : new Date().toISOString();
+        await SB.rpc('declare_payment', {
+          p_entry: e.id, p_operator: f.operator, p_reference: f.reference.trim(),
+          p_sender: priv.pay_number, p_paid_at: when, p_screenshot: path
+        });
+        toast(t('payment_pending'));
+        await again();
+      } catch (err) { errBox.appendChild(el('p', { class: 'err', role: 'alert', text: humanError(err) })); }
+    }));
+    form.appendChild(go);
+    card.appendChild(form);
+  }
+
+  async function renderSeasonPanel(card) {
+    var rows = await SB.select('seasons', 'select=id,number,name,status&order=number.desc&limit=1');
+    if (!rows.length) return;
+    var s = rows[0], uid = SB.user().id;
+    var key = { payment: 'season_payment', second_wave: 'season_second_wave', playing: 'season_playing', draw: 'season_playing', draft: 'season_draft', finished: 'season_finished' }[s.status] || 'season_none';
+    card.textContent = '';
+    card.appendChild(el('p', { text: t(key, { name: s.name || ('#' + s.number) }) }));
+    var open = s.status === 'payment' || s.status === 'second_wave';
+    if (!open && s.status !== 'playing') return;
+    var entries = await SB.select('season_entries', 'select=id,status,fee_due,pool_id&season_id=eq.' + s.id + '&player_id=eq.' + uid);
+    var e = entries[0];
+    function again() { return renderSeasonPanel(card); }
+    if (open) {
+      if (!e) {
+        var b = el('button', { class: 'btn btn-primary', style: 'margin-top:12px', text: t('reserve_seat') });
+        b.addEventListener('click', withBusy(b, async function () {
+          try { await SB.rpc('reserve_seat', { p_season: s.id }); await again(); } catch (err) { toast(humanError(err)); }
+        }));
+        card.appendChild(b);
+      } else if (e.status === 'reserved') {
+        await paymentForm(card, e, again);
+      } else if (e.status === 'paid') {
+        card.appendChild(el('p', { class: 'ok', style: 'margin-top:10px', text: t('seat_confirmed') }));
+      } else if (e.status === 'cancelled') {
+        card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: t('seat_cancelled') }));
+      }
+    } else if (e && e.status === 'paid') {
+      card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: e.pool_id ? t('matches_soon') : t('no_pool') }));
+    }
+  }
+
+  /* ---------- espace organisateur ---------- */
+  function authedOrg(fn) {
+    return authed(async function () {
+      if (!S.profile || S.profile.role !== 'organizer') { goto('/accueil'); return; }
+      await fn();
+    }, ['active']);
+  }
+  function orgShell(title, body) {
+    return appScreen('org', title, [el('button', { class: 'org-back', text: '‹ Espace organisateur', onclick: function () { goto('/org'); } }), body]);
+  }
+  function kv(rows) {
+    var box = el('div', { class: 'kv' });
+    rows.forEach(function (r) {
+      if (r[1] === null || r[1] === undefined || r[1] === '') return;
+      box.appendChild(el('div', null, r[0] + ' : ', el('b', { text: String(r[1]) })));
+    });
+    return box;
+  }
+  function act(btn, fn) {
+    btn.addEventListener('click', withBusy(btn, async function () {
+      try {
+        var res = await fn();
+        if (res === false) return;
+        toast('OK');
+        route();
+      } catch (err) { toast(humanError(err)); }
+    }));
+    return btn;
+  }
+  function one(x) { return Array.isArray(x) ? x[0] : x; }
+  async function orgList(title, loader, render, empty) {
+    var list = el('div', { class: 'list' });
+    var holder = el('div', { class: 'spinner', role: 'status' });
+    mount(orgShell(title, [list, holder]));
+    var rows = [];
+    try { rows = await loader(); } catch (err) { list.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) })); }
+    holder.remove();
+    if (!rows.length) list.appendChild(el('p', { class: 'info-box', text: empty }));
+    rows.forEach(function (r) { list.appendChild(render(r)); });
+  }
+  async function showProof(box, path) {
+    if (!path) { toast('Aucune capture envoyée'); return; }
+    try {
+      var u = await SB.signedUrl('proofs', path, 600);
+      box.textContent = '';
+      box.appendChild(el('img', { class: 'preview', src: u, alt: '' }));
+    } catch (err) { toast(humanError(err)); }
+  }
+
+  routes['/org'] = authedOrg(async function () {
+    mount(orgScreen0([el('div', { class: 'spinner', role: 'status' })]));
+    var q = await Promise.all([
+      SB.select('profiles', 'select=id&status=eq.pending&limit=100'),
+      SB.select('payments', 'select=id&status=eq.pending&limit=100'),
+      SB.select('disputes', 'select=id&status=eq.open&limit=100'),
+      SB.select('payouts', 'select=id&status=in.(to_pay,disputed)&limit=100'),
+      SB.select('season_entries', 'select=id&status=eq.refund_requested&limit=100')
+    ]);
+    function tile(n, label, path, urgent) {
+      return el('button', { class: 'tile' + (urgent && n > 0 ? ' alert' : ''), onclick: function () { goto(path); } },
+        el('span', { class: 'n', text: String(n) }), el('span', { class: 'l', text: label }));
+    }
+    function plain(label, path) {
+      return el('button', { class: 'tile', onclick: function () { goto(path); } }, el('span', { class: 'l', text: label }));
+    }
+    mount(orgScreen0([
+      el('div', { class: 'tiles' },
+        tile(q[0].length, 'Comptes à valider', '/org/comptes', true),
+        tile(q[1].length, 'Paiements à confirmer', '/org/paiements', true),
+        tile(q[3].length + q[4].length, 'Gains et remboursements', '/org/gains', true),
+        tile(q[2].length, 'Litiges ouverts (bientôt)', '/org', false),
+        plain('Saisons', '/org/saisons'),
+        plain('Réglages et tarifs', '/org/reglages'),
+        plain('Annonces', '/org/annonces'))
+    ]));
+  });
+  function orgScreen0(body) { return appScreen('org', 'Espace organisateur', body); }
+
+  routes['/org/comptes'] = authedOrg(function () {
+    return orgList('Comptes à valider', function () {
+      return SB.select('profiles', 'select=id,pseudo,efootball_pseudo,created_at,profile_private(efootball_id,whatsapp,pay_number,pay_operator,birth_date,id_proof_path)&status=eq.pending&order=created_at.asc');
+    }, function (a) {
+      var pr = one(a.profile_private) || {};
+      var box = el('div');
+      var view = el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture' });
+      view.addEventListener('click', function () { showProof(box, pr.id_proof_path); });
+      var ok = act(el('button', { class: 'btn btn-primary btn-small', text: 'Valider' }), async function () {
+        await SB.rpc('set_player_status', { p_player: a.id, p_status: 'active', p_reason: null });
+      });
+      var no = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Refuser' }), async function () {
+        var r = window.prompt('Motif du refus (le joueur le verra) :');
+        if (r === null) return false;
+        await SB.rpc('set_player_status', { p_player: a.id, p_status: 'suspended', p_reason: r });
+      });
+      return el('div', { class: 'card' }, el('h2', { text: a.pseudo }),
+        kv([['eFootball', a.efootball_pseudo], ['ID eFootball', pr.efootball_id], ['Paiement', (pr.pay_operator || '') + ' ' + (pr.pay_number || '')],
+          ['WhatsApp', pr.whatsapp], ['Naissance', pr.birth_date], ['Inscrit le', fmtDate(a.created_at)], ['Capture', pr.id_proof_path ? 'envoyée' : 'manquante']]),
+        box, el('div', { class: 'btn-row' }, view, ok, no));
+    }, 'Aucun compte en attente.');
+  });
+
+  routes['/org/paiements'] = authedOrg(function () {
+    return orgList('Paiements à confirmer', function () {
+      return SB.select('payments', 'select=id,amount,operator,reference,sender_number,declared_paid_at,screenshot_path,created_at,player:profiles!payments_player_id_fkey(pseudo)&status=eq.pending&order=created_at.asc');
+    }, function (p) {
+      var box = el('div');
+      var view = el('button', { class: 'btn btn-ghost btn-small', text: 'Voir le reçu' });
+      view.addEventListener('click', function () { showProof(box, p.screenshot_path); });
+      var ok = act(el('button', { class: 'btn btn-primary btn-small', text: 'Confirmer' }), async function () {
+        if (!window.confirm('Tu as bien reçu ' + p.amount + ' FCFA de ' + p.sender_number + ' (réf. ' + p.reference + ') ?')) return false;
+        await SB.rpc('confirm_payment', { p_payment: p.id });
+      });
+      var no = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Refuser' }), async function () {
+        var r = window.prompt('Motif du refus (le joueur le verra) :');
+        if (r === null) return false;
+        await SB.rpc('reject_payment', { p_payment: p.id, p_reason: r });
+      });
+      var who = one(p.player) || {};
+      return el('div', { class: 'card' }, el('h2', { text: (who.pseudo || '?') + ' : ' + p.amount + ' FCFA' }),
+        kv([['Opérateur', p.operator], ['Depuis le numéro', p.sender_number], ['Référence', p.reference], ['Payé le', p.declared_paid_at ? fmtDate(p.declared_paid_at) : ''], ['Déclaré le', fmtDate(p.created_at)], ['Reçu joint', p.screenshot_path ? 'oui' : 'non']]),
+        box, el('p', { class: 'hint', text: 'Vérifie le paiement dans ton appli Wave ou Orange Money avant de confirmer.' }),
+        el('div', { class: 'btn-row' }, view, ok, no));
+    }, 'Aucun paiement en attente.');
+  });
+
+  routes['/org/gains'] = authedOrg(async function () {
+    var box = el('div', { class: 'list' });
+    var holder = el('div', { class: 'spinner', role: 'status' });
+    mount(orgShell('Gains et remboursements', [box, holder]));
+    var pay = [], ref = [];
+    try {
+      var res = await Promise.all([
+        SB.select('payouts', 'select=id,amount,rank,status,player:profiles!payouts_player_id_fkey(pseudo,profile_private(pay_number,pay_operator))&status=in.(to_pay,disputed)&order=created_at.asc'),
+        SB.select('season_entries', 'select=id,fee_due,player:profiles!season_entries_player_id_fkey(pseudo,profile_private(pay_number,pay_operator))&status=eq.refund_requested')
+      ]);
+      pay = res[0]; ref = res[1];
+    } catch (err) { box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) })); }
+    holder.remove();
+    if (!pay.length && !ref.length) box.appendChild(el('p', { class: 'info-box', text: 'Rien à verser ni à rembourser.' }));
+    pay.forEach(function (g) {
+      var who = one(g.player) || {}, pr = one(who.profile_private) || {};
+      var sent = act(el('button', { class: 'btn btn-primary btn-small', text: 'Marquer envoyé' }), async function () {
+        var r = window.prompt('Référence de ton envoi (facultatif) :');
+        if (r === null) return false;
+        await SB.rpc('mark_payout_sent', { p_payout: g.id, p_reference: r });
+      });
+      var hold = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Retenir' }), async function () {
+        var r = window.prompt('Motif (le joueur le verra) :');
+        if (r === null) return false;
+        await SB.rpc('withhold_payout', { p_payout: g.id, p_reason: r });
+      });
+      box.appendChild(el('div', { class: 'card' }, el('h2', { text: (who.pseudo || '?') + ' : ' + g.amount + ' FCFA' }),
+        kv([['Place', g.rank + (g.rank === 1 ? 'er' : 'e')], ['Envoyer à', (pr.pay_operator || '') + ' ' + (pr.pay_number || '')], ['Statut', g.status === 'disputed' ? 'le joueur dit ne pas avoir reçu' : 'à payer']]),
+        el('div', { class: 'btn-row' }, sent, hold)));
+    });
+    ref.forEach(function (r) {
+      var who = one(r.player) || {}, pr = one(who.profile_private) || {};
+      var go = act(el('button', { class: 'btn btn-primary btn-small', text: 'Marquer remboursé' }), async function () {
+        var x = window.prompt('Référence de ton envoi (facultatif) :');
+        if (x === null) return false;
+        await SB.rpc('refund_entry', { p_entry: r.id, p_reference: x });
+      });
+      box.appendChild(el('div', { class: 'card' }, el('h2', { text: 'Remboursement : ' + (who.pseudo || '?') }),
+        kv([['Montant', r.fee_due + ' FCFA'], ['Envoyer à', (pr.pay_operator || '') + ' ' + (pr.pay_number || '')]]),
+        el('div', { class: 'btn-row' }, go)));
+    });
+  });
+
+  routes['/org/saisons'] = authedOrg(async function () {
+    var box = el('div', { class: 'list' });
+    var holder = el('div', { class: 'spinner', role: 'status' });
+    mount(orgShell('Saisons', [box, holder]));
+    var s = null, entries = [], unfinished = [];
+    try {
+      var rows = await SB.select('seasons', 'select=*&order=number.desc&limit=1');
+      s = rows[0] || null;
+      if (s) {
+        entries = await SB.select('season_entries', 'select=status,division_id,pool_id&season_id=eq.' + s.id + '&limit=1000');
+        if (s.status === 'playing') unfinished = await SB.select('matches', 'select=id,status,pools!inner(season_id)&pools.season_id=eq.' + s.id + '&status=in.(scheduled,score_pending,disputed)&limit=100');
+      }
+    } catch (err) { box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) })); }
+    holder.remove();
+
+    if (!s || s.status === 'finished') {
+      var nextNum = s ? s.number + 1 : 0, name = '';
+      var numIn = field('s-num', 'Numéro de la saison', { value: String(nextNum), inputmode: 'numeric', hint: 'La Saison 0 sert à classer les joueurs au départ.', onInput: function (v) { nextNum = parseInt(v, 10); } });
+      var nameIn = field('s-name', 'Nom (facultatif)', { onInput: function (v) { name = v; } });
+      var go = act(el('button', { class: 'btn btn-primary', text: 'Ouvrir la période de paiement' }), async function () {
+        if (isNaN(nextNum)) { toast('Entre un numéro valide'); return false; }
+        if (!window.confirm('Ouvrir la saison ' + nextNum + ' ? Les joueurs de la saison précédente seront prévenus.')) return false;
+        await SB.rpc('create_season', { p_number: nextNum, p_name: name });
+      });
+      box.appendChild(el('div', { class: 'card' }, el('h2', { text: s ? 'Saison ' + s.number + ' terminée' : 'Aucune saison' }), el('div', { class: 'form' }, numIn, nameIn, go)));
+      return;
+    }
+
+    var labels = { draft: 'Brouillon', payment: 'Période de paiement', second_wave: 'Seconde vague', draw: 'Tirage', playing: 'En cours' };
+    var tally = {}, paidByDiv = {};
+    entries.forEach(function (e) {
+      tally[e.status] = (tally[e.status] || 0) + 1;
+      if (e.status === 'paid') paidByDiv[e.division_id] = (paidByDiv[e.division_id] || 0) + 1;
+    });
+    var divLines = Object.keys(paidByDiv).sort().map(function (id) {
+      var n = paidByDiv[id];
+      return [divName(+id), n + ' payés, ' + Math.floor(n / 8) + ' poule(s) complète(s)' + (n % 8 ? ', ' + (n % 8) + ' sans poule' : '')];
+    });
+    var card = el('div', { class: 'card' }, el('h2', { text: (s.name || 'Saison ' + s.number) }), el('span', { class: 'tag', text: labels[s.status] || s.status }),
+      kv([['Places réservées', tally.reserved || 0], ['Payées', tally.paid || 0], ['Annulées', tally.cancelled || 0]].concat(divLines)));
+    box.appendChild(card);
+
+    if (s.status === 'payment') {
+      card.appendChild(act(el('button', { class: 'btn btn-ghost', text: 'Fermer la période de paiement' }), async function () {
+        if (!window.confirm('Les places non payées seront annulées, et les anciens joueurs concernés descendront d’une division. Continuer ?')) return false;
+        await SB.rpc('close_payment_window', { p_season: s.id });
+      }));
+    }
+    if (s.status === 'payment' || s.status === 'second_wave') {
+      card.appendChild(el('hr', { class: 'sep' }));
+      card.appendChild(act(el('button', { class: 'btn btn-primary', text: 'Lancer le tirage' }), async function () {
+        if (!window.confirm('Lancer le tirage ? Les places encore non payées seront annulées et le calendrier sera créé.')) return false;
+        await SB.rpc('run_draw', { p_season: s.id });
+      }));
+    }
+    if (s.status === 'playing') {
+      card.appendChild(el('p', { class: 'hint', text: unfinished.length ? unfinished.length + ' match(s) pas encore terminés.' : 'Tous les matchs sont terminés.' }));
+      var fin = act(el('button', { class: 'btn btn-primary', text: 'Clôturer la saison' }), async function () {
+        if (!window.confirm('Clôturer la saison ? Les gains seront calculés et les montées/descentes appliquées. Cette action est définitive.')) return false;
+        await SB.rpc('finish_season', { p_season: s.id });
+      });
+      if (unfinished.length) fin.disabled = true;
+      card.appendChild(fin);
+    }
+  });
+
+  routes['/org/reglages'] = authedOrg(async function () {
+    var body = el('div', { class: 'form' });
+    mount(orgShell('Réglages et tarifs', [body, el('div', { class: 'spinner', role: 'status' })]));
+    var st = await SB.select('app_settings', 'select=key,value&key=in.(deposit_number_wave,deposit_number_orange,commission_percent)');
+    var divs = await SB.select('divisions', 'select=id,name,base_fee&order=id');
+    var v = {}; st.forEach(function (r) { v[r.key] = r.value; });
+    var f = { wave: v.deposit_number_wave || '', orange: v.deposit_number_orange || '', commission: String(v.commission_percent == null ? 20 : v.commission_percent), fees: {} };
+    divs.forEach(function (d) { f.fees[d.id] = String(d.base_fee); });
+    var holder = root.querySelector('.spinner'); if (holder) holder.remove();
+    body.appendChild(field('r-wave', 'Numéro Wave de dépôt', { value: f.wave, inputmode: 'numeric', hint: 'Affiché aux joueurs qui ont réservé une place.', onInput: function (x) { f.wave = x.trim(); } }));
+    body.appendChild(field('r-orange', 'Numéro Orange Money de dépôt', { value: f.orange, inputmode: 'numeric', onInput: function (x) { f.orange = x.trim(); } }));
+    body.appendChild(field('r-comm', 'Commission (%)', { value: f.commission, inputmode: 'numeric', hint: 'Part de chaque poule que tu gardes. Le reste va aux gains.', onInput: function (x) { f.commission = x; } }));
+    divs.forEach(function (d) {
+      body.appendChild(field('r-fee-' + d.id, 'Frais ' + d.name + ' (FCFA, par joueur)', { value: f.fees[d.id], inputmode: 'numeric', onInput: function (x) { f.fees[d.id] = x; } }));
+    });
+    var save = act(el('button', { class: 'btn btn-primary', text: 'Enregistrer' }), async function () {
+      var c = Number(f.commission);
+      if (isNaN(c) || c < 0 || c > 60) { toast('Commission entre 0 et 60'); return false; }
+      var now = new Date().toISOString();
+      await SB.patch('app_settings', 'key=eq.deposit_number_wave', { value: f.wave, updated_at: now });
+      await SB.patch('app_settings', 'key=eq.deposit_number_orange', { value: f.orange, updated_at: now });
+      await SB.patch('app_settings', 'key=eq.commission_percent', { value: c, updated_at: now });
+      for (var i = 0; i < divs.length; i++) {
+        var fee = parseInt(f.fees[divs[i].id], 10);
+        if (isNaN(fee) || fee < 0) { toast('Frais invalides : ' + divs[i].name); return false; }
+        await SB.patch('divisions', 'id=eq.' + divs[i].id, { base_fee: fee });
+      }
+    });
+    body.appendChild(save);
+  });
+
+  routes['/org/annonces'] = authedOrg(async function () {
+    var form = el('div', { class: 'form' }), list = el('div', { class: 'list' });
+    mount(orgShell('Annonces', [el('div', { class: 'card' }, form), el('div', { style: 'height:14px' }), list]));
+    var d = { title: '', body: '', pinned: false };
+    form.appendChild(field('a-title', 'Titre', { onInput: function (x) { d.title = x; } }));
+    var ta = el('textarea', { class: 'input', id: 'a-body', oninput: function (e) { d.body = e.target.value; } });
+    form.appendChild(el('div', { class: 'field' }, el('label', { for: 'a-body', text: 'Message' }), ta));
+    form.appendChild(el('label', { class: 'check', for: 'a-pin' }, el('input', { type: 'checkbox', id: 'a-pin', onchange: function (e) { d.pinned = e.target.checked; } }), 'Épingler en haut'));
+    form.appendChild(act(el('button', { class: 'btn btn-primary', text: 'Publier' }), async function () {
+      if (!d.title.trim() || !d.body.trim()) { toast('Titre et message requis'); return false; }
+      await SB.insert('announcements', { title: d.title.trim(), body: d.body.trim(), pinned: d.pinned, author: SB.user().id });
+    }));
+    var rows = [];
+    try { rows = await SB.select('announcements', 'select=id,title,published_at&order=published_at.desc&limit=20'); } catch (err) { logError(err, 'ann'); }
+    rows.forEach(function (a) {
+      list.appendChild(el('div', { class: 'item' }, el('div', { class: 't', text: a.title }), el('div', { class: 'd', text: fmtDate(a.published_at) }),
+        el('div', { class: 'btn-row' }, act(el('button', { class: 'btn btn-ghost btn-small', text: 'Supprimer' }), async function () {
+          if (!window.confirm('Supprimer cette annonce ?')) return false;
+          await SB.del('announcements', 'id=eq.' + a.id);
+        }))));
+    });
+  });
 
   /* ---------- démarrage ---------- */
   (function boot() {
