@@ -76,7 +76,10 @@ Cette matrice distingue les vérifications statiques effectuées des essais qui 
 | PWA-05 | Une navigation hors ligne doit pouvoir utiliser index.html en cache | Réussi | Test Node avec navigation simulée |
 | PWA-06 | Les appels vers *.supabase.co ne doivent pas être interceptés | Réussi | Test Node : absence de respondWith |
 | PWA-07 | Les requêtes POST ne doivent pas être interceptées | Réussi | Test Node : absence de respondWith |
-| PWA-08 | Installation, activation et mode avion sur Android réel | En attente | Nécessite un navigateur/appareil réel |
+| PWA-08 | Une réponse opaque ne doit pas être mise en cache | Ajouté, CI en attente | Test Node avec réponse opaque simulée |
+| PWA-09 | Une panne d'écriture du cache ne doit pas bloquer la réponse réseau | Ajouté, CI en attente | Test Node avec Cache API simulée en erreur |
+| PWA-10 | Un domaine tiers contenant le texte supabase.co ne doit pas être pris pour Supabase | Ajouté, CI en attente | Test Node sur domaine lookalike |
+| PWA-11 | Installation, activation et mode avion sur Android réel | En attente | Nécessite un navigateur/appareil réel |
 
 Les tests PWA-01 à PWA-07 valident la logique du script dans un environnement simulé. Ils ne prouvent pas le comportement d'un navigateur mobile réel.
 
