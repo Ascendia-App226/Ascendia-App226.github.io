@@ -86,3 +86,9 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Règle métier à confirmer : la détection de présence dans `apply_forfeits` se base sur l'existence d'un message dans le chat, pas sur une preuve de match joué.
 - La table `match_reminders` possède une clé unique composite `(match_id, kind)`, qui empêche les doublons persistants.
 - Aucun changement de code SQL, de planification ou de données. Détail dans `docs/TECHNICAL_STATUS.md`.
+
+## 28 décembre 2026 — Revue frontend Auth
+- Inspection du wrapper Auth maison dans `app.js` : inscription, connexion par mot de passe, déconnexion et renouvellement REST ; aucune intégration Google OAuth ou OTP email dans le frontend actuel.
+- Session conservée dans localStorage ; risque XSS et concurrence de renouvellement documentés.
+- Paramètres détaillés Supabase Auth non accessibles avec les outils disponibles. L'alerte de protection des mots de passe compromis désactivée est confirmée par le tableau de bord.
+- Aucun changement Auth ou session effectué.
