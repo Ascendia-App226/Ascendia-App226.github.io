@@ -143,6 +143,6 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Les appels concurrents du même onglet partagent une seule promesse ; les changements de session d'un autre onglet sont synchronisés via l'événement `storage`.
 - En cas d'échec de rotation, une session plus récente et valide écrite par un autre contexte est réutilisée plutôt que supprimée.
 - Ajout de quatre tests de régression dans `tests/auth-refresh.test.mjs`.
-- CI push `52393693403` sur le commit de test `ead2645e0aafcfbc2d77752447d137b7af7f66f5` : en attente au moment de cette mise à jour.
+- CI push `52393693403` sur le commit de test `ead2645e0aafcfbc2d77752447d137b7af7f66f5` : succès ; `node --check app.js` et les 19 tests Node passent, dont les quatre nouveaux tests Auth.
 - Limite connue : si Web Locks n'est pas disponible, le verrou inter-onglets n'est pas garanti ; la déduplication intra-onglet reste active.
 - Aucun changement de production, de Supabase ou de données.
