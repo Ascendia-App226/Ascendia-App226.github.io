@@ -1110,11 +1110,103 @@
       el('div', null, el('div', { class: 'sub', text: t('hello', { pseudo: p.pseudo }) }), el('div', { class: 'name', text: t('division_name', { name: divName(p.division_id) }) }))));
     var seasonCard = el('div', { class: 'card' }, el('p', { text: t('season_none') }));
     cards.push(seasonCard);
+    cards.push(el('div', { class: 'card' },
+      el('h2', { text: 'Compétition' }),
+      el('div', { class: 'btn-row' },
+        el('button', { class: 'btn btn-ghost', text: 'Ma poule', onclick: function () { goto('/poule'); } }),
+        el('button', { class: 'btn btn-primary', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }))));
     cards.push(channelCard());
     mount(appScreen('home', null, cards));
     try { await renderSeasonPanel(seasonCard); } catch (err) { logError(err, 'seasons'); }
   };
   routes['/accueil'] = authed(homeFn, ['active']);
+
+  /* ---------- compétition : vues joueur en lecture seule ---------- */
+  async function currentPaidEntry() {
+    var seasons = await SB.select('seasons', 'select=id&status=eq.playing&order=number.desc&limit=1');
+    if (!seasons.length) return null;
+    var rows = await SB.select('season_entries',
+      'select=id,season_id,pool_id,division_id,status&season_id=eq.' + seasons[0].id +
+      '&player_id=eq.' + SB.user().id + '&status=eq.paid&limit=1');
+    return rows[0] || null;
+  }
+  function competitionError(box, err) {
+    logError(err, 'competition');
+    box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
+  }
+  routes['/poule'] = authed(async function () {
+    var body = el('div', { class: 'list' });
+    mount(appScreen('home', 'Ma poule', [body, el('div', { class: 'spinner', role: 'status' })]));
+    try {
+      var entry = await currentPaidEntry();
+      if (!entry || !entry.pool_id) {
+        body.appendChild(el('p', { class: 'info-box', text: 'Aucune poule ne t’est encore attribuée pour la saison en cours.' }));
+      } else {
+        var poolRows = await SB.select('pools',
+          'select=id,number,division_id,season_id&id=eq.' + entry.pool_id);
+        var pool = poolRows[0] || {};
+        var standings = await SB.rpc('pool_standings', { p_pool: entry.pool_id });
+        body.appendChild(el('div', { class: 'card' },
+          el('h2', { text: 'Poule ' + (pool.number || '') }),
+          el('p', { class: 'hint', text: divName(entry.division_id) + ' · Saison ' + entry.season_id })));
+        if (!standings || !standings.length) {
+          body.appendChild(el('p', { class: 'info-box', text: 'Le classement sera disponible dès que les premiers résultats seront confirmés.' }));
+        } else {
+          standings.forEach(function (r, i) {
+            body.appendChild(el('div', { class: 'item' },
+              el('div', { class: 'row-actions' },
+                el('div', { class: 't', text: (i + 1) + '. ' + r.pseudo + (r.player_id === SB.user().id ? ' · Toi' : '') }),
+                el('b', { text: String(r.points) + ' pts' })),
+              el('div', { class: 'd', text: r.played + ' MJ · ' + r.wins + ' V · ' + r.draws + ' N · ' + r.losses + ' D · Diff. ' + r.goal_diff })));
+          });
+        }
+      }
+    } catch (err) { competitionError(body, err); }
+    var holder = root.querySelector('.spinner');
+    if (holder) holder.remove();
+  }, ['active']);
+
+  routes['/matchs'] = authed(async function () {
+    var body = el('div', { class: 'list' });
+    mount(appScreen('home', 'Mes matchs', [body, el('div', { class: 'spinner', role: 'status' })]));
+    try {
+      var entry = await currentPaidEntry();
+      if (!entry || !entry.pool_id) {
+        body.appendChild(el('p', { class: 'info-box', text: 'Tes matchs apparaîtront ici lorsqu’une poule te sera attribuée.' }));
+      } else {
+        var uid = SB.user().id;
+        var rows = await SB.select('matches',
+          'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,' +
+          'playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo)' +
+          '&pool_id=eq.' + entry.pool_id + '&or=(player_a.eq.' + uid + ',player_b.eq.' + uid + ')' +
+          '&order=round.asc');
+        if (!rows.length) body.appendChild(el('p', { class: 'info-box', text: 'Aucun match n’est encore disponible.' }));
+        rows.forEach(function (m) {
+          var mineA = m.player_a === SB.user().id;
+          var opponent = mineA ? m.playerB : m.playerA;
+          var score = m.score_a === null || m.score_b === null ? 'Score non saisi' :
+            String(mineA ? m.score_a : m.score_b) + ' - ' + String(mineA ? m.score_b : m.score_a);
+          var status = {
+            scheduled: 'À jouer',
+            score_pending: 'Score à confirmer',
+            confirmed: 'Score confirmé',
+            disputed: 'Litige en cours',
+            forfeit: 'Forfait',
+            resolved: 'Décision rendue'
+          }[m.status] || m.status;
+          body.appendChild(el('div', { class: 'item' },
+            el('div', { class: 'btn-row' },
+              el('div', { class: 't', text: 'Journée ' + m.round }),
+              el('span', { class: 'tag', text: status })),
+            el('div', { class: 'name', text: 'vs ' + ((opponent && opponent.pseudo) || 'Adversaire') }),
+            el('div', { class: 't', text: score }),
+            el('div', { class: 'd', text: 'Date limite : ' + fmtDate(m.deadline_at) })));
+        });
+      }
+    } catch (err) { competitionError(body, err); }
+    var holder = root.querySelector('.spinner');
+    if (holder) holder.remove();
+  }, ['active']);
 
   routes['/info'] = authed(async function () {
     var list = el('div', { class: 'list' });
