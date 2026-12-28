@@ -68,3 +68,14 @@
 | #8 Centre de matchs | `9c07a50074403222aee4e2d48a6be232373c5e67` | `52379521761` : succès, syntaxe et tests Node réussis | Ouverte, brouillon, non fusionnée |
 
 L'historique Supabase expose 11 versions de migration (`20261222155038` à `20261227102600`). Les fichiers SQL correspondants n'ont pas été retrouvés dans le dépôt consulté : la comparaison complète entre migrations et schéma courant reste non effectuée.
+
+| CI-A11Y-01 | Accessibilité | Focus clavier visible sur les contrôles interactifs | Réussi dans GitHub Actions | Test statique CSS |
+| CI-A11Y-02 | Mobile | Réglages tactiles sans délai de double-tap inutile | Réussi dans GitHub Actions | Test statique CSS, pas une mesure sur appareil |
+| CI-A11Y-03 | Accessibilité | État des contrôles désactivés identifiable | Réussi dans GitHub Actions | Test statique CSS |
+
+## Contrôle CI du thème et de l’accessibilité — 28 décembre 2026
+- Commit de code contrôlé : `2340251dd415ea3b72098d6db97f423dd143b3db`.
+- Exécution GitHub Actions `52386769673` : succès.
+- `node --check app.js` et l’ensemble des tests Node : réussis.
+- Le commit documentaire ultérieur ne modifie ni le code applicatif ni les tests.
+- Rendu réel sur Android : toujours en attente.
