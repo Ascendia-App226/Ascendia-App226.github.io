@@ -32,6 +32,7 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 Les tâches de cette liste ne constituent pas une autorisation de mettre en service des mécanismes de paiement, d'inscription payante ou de récompenses. Les aspects réglementaires, d'âge, financiers et de protection des utilisateurs nécessitent des validations appropriées distinctes.
 
 ## État après reprise technique
+- [x] Première version en lecture seule de Ma poule et Mes matchs ajoutée sur `feature/match-center-readonly` ; tests réels des requêtes et de l'interface encore requis.
 - [ ] Vérifier les deux vues sur des comptes de test et confirmer les relations PostgREST.
 - [ ] Ajouter les écrans de détail de match et litiges après revue des RPC et des politiques.
 - [ ] Examiner l'anti-énumération de `pseudo_available` et `referral_code_valid` sans casser l'inscription.
