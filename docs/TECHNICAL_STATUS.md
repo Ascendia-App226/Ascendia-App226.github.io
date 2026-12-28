@@ -51,3 +51,12 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - Le fallback `index.html` est réservé aux navigations. Les assets absents hors ligne ne reçoivent plus un document HTML.
 - Les requêtes vers `*.supabase.co` et les méthodes non-GET ne sont pas interceptées.
 - Sept scénarios ont passé les tests Node avec Cache API simulée. Aucun test Android réel n'a été effectué.
+
+
+## Audit RPC frontend / Supabase — 28 décembre 2026
+- Contrôle en lecture seule des appels RPC extraits de `app.js` sur `main` : 15 noms uniques trouvés, tous présents dans le schéma Supabase courant.
+- `pool_standings(p_pool bigint)` est également présent pour la branche du centre de matchs.
+- Les RPC administratives inspectées vérifient `is_organizer()`. Les RPC joueur `reserve_seat` et `declare_payment` vérifient l'identité et l'appartenance de la ligne à l'utilisateur ; `deposit_info` exige une session et une inscription réservée.
+- `pseudo_available` et `referral_code_valid` restent appelables par `anon`, avec risque d'énumération par répétition. Aucune modification appliquée.
+- Les 11 versions de migration existent côté Supabase, mais les fichiers SQL source n'ont pas été trouvés dans le dépôt. Comparaison détaillée différée.
+- Aucune modification de schéma, de données ou de configuration Supabase effectuée.
