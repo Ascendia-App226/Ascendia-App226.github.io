@@ -113,3 +113,10 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Nuance ajoutée : EXECUTE pour authenticated n'est pas automatiquement une vulnérabilité ; le contrôle interne de chaque RPC détermine le risque. Le défaut identifié concerne la cohérence de la suspension.
 - Recommandation de défense en profondeur : search_path vide et noms qualifiés pour les fonctions SECURITY DEFINER, après tests exhaustifs.
 - Audit strictement en lecture seule. Aucun changement de privilèges ou de fonction.
+
+
+## 28 décembre 2026 — Validation CI de la tête actuelle de la branche
+- Vérification de l'exécution GitHub Actions déclenchée par pull request sur le commit `c015626b88ca9779c187ab46367d4588b3f5f389`.
+- Le job `app-checks` est terminé avec succès : installation de Node, contrôle `node --check app.js` et exécution de `node --test tests/*.test.mjs`.
+- Aucun avis de revue GitHub ni fil de commentaire de revue n'est enregistré sur la PR #8 au moment du contrôle.
+- Cette réussite confirme les contrôles automatisés configurés, pas le rendu navigateur/Android, le comportement multi-comptes ou la sécurité runtime Supabase.
