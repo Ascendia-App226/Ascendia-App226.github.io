@@ -141,3 +141,27 @@ test('une erreur Auth 5xx conserve la session pour permettre une reprise', async
   assert.equal(SB.hasSession(), true);
   assert.ok(store.has('asc.session'));
 });
+
+test('un ancien refresh refusé ne supprime pas la nouvelle session', async () => {
+  const oldGate = deferred();
+  const session = { access_token: 'old-a', refresh_token: 'r-a', expires_at: 1, user: { id: 'a' } };
+  const { SB } = loadClient(session, async (url, options) => {
+    if (String(url).includes('grant_type=password')) {
+      return response({ access_token: 'new-b', refresh_token: 'r-b', expires_in: 3600, user: { id: 'b' } });
+    }
+    if (String(url).includes('grant_type=refresh_token')) {
+      await oldGate.promise;
+      return response({ message: 'refresh token expired' }, false, 400);
+    }
+    return response([]);
+  });
+
+  const oldRequest = SB.select('profiles');
+  await Promise.resolve();
+  await SB.signIn('b@example.test', 'password');
+  oldGate.resolve();
+
+  await assert.rejects(oldRequest);
+  assert.equal(SB.hasSession(), true);
+  assert.equal(SB.user().id, 'b');
+});
