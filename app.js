@@ -343,8 +343,8 @@
   var LS = 'asc.session';
 
   var session = null;
-  var refreshPromise = null;
-  var refreshingToken = null;
+  /* Une promesse distincte par refresh token évite de croiser deux comptes. */
+  var refreshes = Object.create(null);
   try { session = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { session = null; }
 
   function save(s) {
@@ -408,16 +408,18 @@
     if (session.expires_at - now < 60) {
       var currentRefreshToken = session.refresh_token;
 
-      /* Mutualise le renouvellement : une seule requête par refresh token. */
-      if (!refreshPromise || refreshingToken !== currentRefreshToken) {
-        refreshingToken = currentRefreshToken;
-        refreshPromise = (async function () {
+      /* Une seule requête simultanée par refresh token, sans partager
+         la promesse avec une session différente. */
+      var refreshKey = currentRefreshToken || '__missing_refresh_token__';
+      var pendingRefresh = refreshes[refreshKey];
+      if (!pendingRefresh) {
+        pendingRefresh = (async function () {
           try {
             var refreshed = await raw('/auth/v1/token?grant_type=refresh_token', {
               method: 'POST', body: { refresh_token: currentRefreshToken }
             });
 
-            /* Ne pas restaurer une session après une déconnexion ou un autre login. */
+            /* Une réponse ancienne ne peut modifier que la session qui l'a lancée. */
             if (session && session.refresh_token === currentRefreshToken) {
               save(normalize(refreshed));
             }
@@ -428,15 +430,15 @@
             }
             throw e;
           } finally {
-            if (refreshingToken === currentRefreshToken) {
-              refreshPromise = null;
-              refreshingToken = null;
+            if (refreshes[refreshKey] === pendingRefresh) {
+              delete refreshes[refreshKey];
             }
           }
         })();
+        refreshes[refreshKey] = pendingRefresh;
       }
 
-      await refreshPromise;
+      await pendingRefresh;
     }
 
     return session ? session.access_token : null;
