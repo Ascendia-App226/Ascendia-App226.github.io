@@ -135,3 +135,14 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Ajout de trois tests de régression dans `tests/accessibility-theme.test.mjs`.
 - GitHub Actions `52386769673` : succès ; syntaxe JavaScript et suite complète de tests réussies.
 - Aucun test Android réel ni déploiement effectué.
+
+
+## 28 décembre 2026 — Coordination du renouvellement des sessions
+- Branche dédiée : `fix/auth-refresh-coordination`, basée sur la branche de thème/accessibilité.
+- Le client relit la session persistée après acquisition du verrou Web Locks, puis ne renouvelle le jeton que si la session est toujours proche de l'expiration.
+- Les appels concurrents du même onglet partagent une seule promesse ; les changements de session d'un autre onglet sont synchronisés via l'événement `storage`.
+- En cas d'échec de rotation, une session plus récente et valide écrite par un autre contexte est réutilisée plutôt que supprimée.
+- Ajout de quatre tests de régression dans `tests/auth-refresh.test.mjs`.
+- CI push `52393693403` sur le commit de test `ead2645e0aafcfbc2d77752447d137b7af7f66f5` : en attente au moment de cette mise à jour.
+- Limite connue : si Web Locks n'est pas disponible, le verrou inter-onglets n'est pas garanti ; la déduplication intra-onglet reste active.
+- Aucun changement de production, de Supabase ou de données.
