@@ -56,3 +56,11 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [ ] Effectuer les tests réels navigateur/Android, photo et multi-compte.
 - [ ] Faire relire les fonctions SECURITY DEFINER restantes par une personne compétente.
 - [ ] Décider avec validation appropriée si l'accès anonyme aux deux fonctions de vérification est nécessaire.
+
+
+## Mise à jour — correctif service worker
+- [x] Corriger la mise en cache des réponses HTTP en erreur.
+- [x] Limiter le fallback HTML aux navigations afin de ne pas renvoyer index.html à la place d'un asset CSS/JS.
+- [x] Exclure les réponses opaques du cache dynamique et ne pas laisser un échec d'écriture cache casser une réponse réseau valide.
+- [x] Incrémenter la version du cache à `asc-v5` pour invalider les anciennes entrées.
+- [ ] Tester l'installation, la mise à jour du worker et le mode avion sur un vrai navigateur Android.
