@@ -60,3 +60,11 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - `pseudo_available` et `referral_code_valid` restent appelables par `anon`, avec risque d'énumération par répétition. Aucune modification appliquée.
 - Les 11 versions de migration existent côté Supabase, mais les fichiers SQL source n'ont pas été trouvés dans le dépôt. Comparaison détaillée différée.
 - Aucune modification de schéma, de données ou de configuration Supabase effectuée.
+
+
+## Précision sur les RPC publiques — 28 décembre 2026
+- `pseudo_available(text)` renvoie uniquement un booléen calculé sur la présence d'un pseudo, sans exposer de profil. `referral_code_valid(text)` renvoie uniquement un booléen de validité d'un code.
+- Le frontend les appelle pendant les étapes de validation du formulaire d'inscription, pas à chaque frappe selon le code examiné.
+- Leur exécution par `anon` permet néanmoins des appels automatisés répétés hors du parcours normal et donc l'énumération de pseudos ou de codes.
+- Piste de correction à évaluer : validation côté serveur avec limitation de débit et protection anti-automatisation, tout en conservant une expérience d'inscription utilisable. Ne pas simplement retirer l'accès anon sans remplacer le parcours, car le formulaire appelle ces RPC avant authentification.
+- Aucun changement de privilège ou de fonction n'a été appliqué.
