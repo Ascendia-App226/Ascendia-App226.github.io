@@ -343,6 +343,8 @@
   var LS = 'asc.session';
 
   var session = null;
+  var refreshPromise = null;
+  var refreshingToken = null;
   try { session = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { session = null; }
 
   function save(s) {
@@ -402,17 +404,41 @@
   async function token() {
     if (!session) return null;
     var now = Math.floor(Date.now() / 1000);
+
     if (session.expires_at - now < 60) {
-      try {
-        var s = await raw('/auth/v1/token?grant_type=refresh_token', {
-          method: 'POST', body: { refresh_token: session.refresh_token }
-        });
-        save(normalize(s));
-      } catch (e) {
-        if (e.status >= 400 && e.status < 500) save(null);
-        throw e;
+      var currentRefreshToken = session.refresh_token;
+
+      /* Mutualise le renouvellement : une seule requête par refresh token. */
+      if (!refreshPromise || refreshingToken !== currentRefreshToken) {
+        refreshingToken = currentRefreshToken;
+        refreshPromise = (async function () {
+          try {
+            var refreshed = await raw('/auth/v1/token?grant_type=refresh_token', {
+              method: 'POST', body: { refresh_token: currentRefreshToken }
+            });
+
+            /* Ne pas restaurer une session après une déconnexion ou un autre login. */
+            if (session && session.refresh_token === currentRefreshToken) {
+              save(normalize(refreshed));
+            }
+          } catch (e) {
+            if (session && session.refresh_token === currentRefreshToken &&
+                e.status >= 400 && e.status < 500) {
+              save(null);
+            }
+            throw e;
+          } finally {
+            if (refreshingToken === currentRefreshToken) {
+              refreshPromise = null;
+              refreshingToken = null;
+            }
+          }
+        })();
       }
+
+      await refreshPromise;
     }
+
     return session ? session.access_token : null;
   }
 
