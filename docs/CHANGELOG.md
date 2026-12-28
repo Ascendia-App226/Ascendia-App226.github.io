@@ -36,3 +36,6 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Contrôle SQL en lecture seule : les 15 RPC trouvées dans le frontend principal existent dans le schéma ; vérification de plusieurs garde-fous d'autorisation.
 - Confirmation que les sources SQL des 11 migrations Supabase ne sont pas présentes dans le dépôt consulté.
 - PR #7 reste non fusionnée ; l'exécution GitHub Actions doit encore être confirmée.
+
+- Revue SQL en lecture seule des 38 fonctions SECURITY DEFINER : inventaire des privilèges et examen des principales RPC joueur, match et organisateur.
+- Aucun contournement d'autorisation évident relevé dans les définitions examinées ; tests croisés réels encore nécessaires.
