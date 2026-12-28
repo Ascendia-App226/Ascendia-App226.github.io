@@ -32,3 +32,14 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Vérification en lecture seule du schéma Supabase : les deux contraintes `matches_player_a_fkey` et `matches_player_b_fkey` existent et pointent vers `profiles(id)`.
 - Point de sécurité à ne pas confondre : la politique RLS `matches_read` autorise aussi les membres d'une même poule via `my_pools()`. Le filtre de `Mes matchs` limite l'affichage côté application, mais ne constitue pas une isolation RLS des matchs entre membres d'une poule.
 - Les essais avec deux sessions réelles et le rendu Android restent à faire. Aucun changement de politique RLS ni de données Supabase.
+
+## 28 décembre 2026 — Audit des accès aux poules et classements
+- Inspection en lecture seule des définitions, privilèges et politiques RLS de `my_pools()`, `pool_standings()`, `pool_standings_core()`, `pools`, `season_entries` et `matches`.
+- `my_pools()` filtre les inscriptions par `auth.uid()`. `pool_standings()` exige une appartenance à la poule ou le rôle organisateur. `pool_standings_core()` n'est pas exécutable directement par anon ou authenticated.
+- Les policies confirment une visibilité des matchs et inscriptions à l'échelle de la poule pour ses membres. Le filtre de `Mes matchs` reste un filtre d'interface.
+- Vérification des privilèges de schéma : anon et authenticated n'ont pas CREATE sur `public`, malgré le `search_path=public` des fonctions examinées.
+- Consultation du conseiller Supabase : alertes sur 30 fonctions SECURITY DEFINER exécutables par authenticated, deux fonctions de validation accessibles à anon et la protection des mots de passe compromis désactivée. Ces alertes nécessitent une revue individuelle ; elles ne prouvent pas à elles seules une faille dans les deux fonctions de classement examinées.
+- Documentation technique mise à jour dans `docs/TECHNICAL_STATUS.md`.
+- Aucun changement de production Supabase, de policy RLS ou de fonction SQL. Les tests réels avec deux sessions et la confirmation de la règle de visibilité restent en attente.
+- Commit de documentation : `07f3c0a4f5bb491979559a99c657ed62529d888c`.
+
