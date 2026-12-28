@@ -53,9 +53,10 @@ test('quatre appels simultanés partagent un seul refresh', async () => {
   await Promise.all(calls);
 });
 
-test('un refresh ancien ne remplace pas la nouvelle session', async () => {
+test('un appel de l’ancien compte est annulé après un changement de session', async () => {
   const oldGate = deferred();
   const newGate = deferred();
+  const profileTokens = [];
   const session = { access_token: 'old-a', refresh_token: 'r-a', expires_at: 1, user: { id: 'a' } };
   const { SB } = loadClient(session, async (url, options) => {
     const body = options && options.body ? JSON.parse(options.body) : {};
@@ -72,8 +73,12 @@ test('un refresh ancien ne remplace pas la nouvelle session', async () => {
         return response({ access_token: 'new-b', refresh_token: 'r-b2', expires_in: 3600, user: { id: 'b' } });
       }
     }
+    if (String(url).includes('/rest/v1/profiles')) {
+      profileTokens.push(options.headers.Authorization);
+    }
     return response([]);
   });
+
   const oldRequest = SB.select('profiles');
   await Promise.resolve();
   await SB.signIn('b@example.test', 'password');
@@ -82,7 +87,9 @@ test('un refresh ancien ne remplace pas la nouvelle session', async () => {
   newGate.resolve();
   await newRequest;
   oldGate.resolve();
-  await oldRequest;
+
+  await assert.rejects(oldRequest, err => err && err.code === 'session_changed');
+  assert.deepEqual(profileTokens, ['Bearer new-b']);
   assert.equal(SB.user().id, 'b');
   assert.equal(SB.hasSession(), true);
 });
