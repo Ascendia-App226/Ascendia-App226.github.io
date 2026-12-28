@@ -16,13 +16,13 @@ Cette matrice distingue les vérifications statiques effectuées des essais qui 
 | S-06 | Écran organisateur de litige | Non implémenté | Tuile présente, écran de décision absent |
 | S-07 | Fonctions score/contestation | Contrôle SQL partiel réussi | Vérification d'identité et d'appartenance au match dans confirm_score et dispute_score |
 | S-08 | RPC accessibles à anon | À traiter | pseudo_available et referral_code_valid retournent des booléens; essais répétés possibles |
-| S-09 | Service worker | Correctif proposé | PR brouillon #1; pas fusionné, pas déployé |
+| S-09 | Service worker | Correctif préparé | PR brouillon #7 depuis le dernier main; pas fusionné ni déployé |
 | S-10 | Historique des migrations | Partiel | 11 versions dans Supabase, fichiers source absents du dépôt GitHub |
 | S-11 | Site public | Non confirmé | L'outil de navigation n'a pas pu ouvrir l'URL; cela ne prouve pas une panne |
 | S-12 | Auth détaillée | Non testé | Paramètres non exposés par les outils utilisés |
 
 
-| S-13 | Tests automatisés versionnés | Non trouvés | Arbre GitHub consulté : pas de package.json, de dossier tests ni de workflow CI visible. Les tests antérieurs annoncés ne sont donc pas reproductibles depuis le dépôt actuel. |
+| S-13 | Tests automatisés versionnés | Ajoutés dans la PR #7 | `tests/service-worker.test.mjs` et workflow GitHub Actions ajoutés; exécution CI à confirmer. |
 
 ## Tests à exécuter dans un vrai navigateur
 
@@ -79,3 +79,19 @@ Cette matrice distingue les vérifications statiques effectuées des essais qui 
 | PWA-08 | Installation, activation et mode avion sur Android réel | En attente | Nécessite un navigateur/appareil réel |
 
 Les tests PWA-01 à PWA-07 valident la logique du script dans un environnement simulé. Ils ne prouvent pas le comportement d'un navigateur mobile réel.
+
+
+## Audit de cohérence frontend / RPC — 28 décembre 2026
+
+Contrôle en lecture seule du code `app.js` sur `main` et des fonctions PostgreSQL exposées dans `public`.
+
+- Les 15 noms de RPC trouvés dans le frontend principal existent dans le schéma Supabase actuel.
+- `pool_standings(p_pool bigint)` existe également pour la branche de travail du centre de matchs.
+- Les fonctions d'administration inspectées (`create_season`, `confirm_payment`, `reject_payment`, `run_draw`, `finish_season`, `set_player_status`, `mark_payout_sent`, `withhold_payout`, `refund_entry`, `close_payment_window`) vérifient `public.is_organizer()` avant leur action.
+- `reserve_seat` et `declare_payment` vérifient l'utilisateur authentifié et l'appartenance de l'inscription à `auth.uid()`; `deposit_info` exige une session et une inscription réservée.
+- `pool_standings` limite la lecture aux poules du joueur ou à l'organisateur.
+- `pseudo_available` et `referral_code_valid` restent exécutables par le rôle `anon` et peuvent être interrogées de façon répétée. Point de protection anti-énumération à examiner, sans changement appliqué.
+- Les 11 migrations existent dans l'historique Supabase, mais leurs fichiers SQL sources n'ont pas été trouvés dans le dépôt. Une comparaison migration par migration reste donc impossible à ce stade.
+- Aucun changement de schéma, de données ou de configuration Supabase n'a été effectué.
+
+Ce contrôle confirme l'existence et certains contrôles d'accès des fonctions examinées. Il ne remplace pas des tests avec des sessions réelles distinctes ni une revue exhaustive de toutes les fonctions SECURITY DEFINER.
