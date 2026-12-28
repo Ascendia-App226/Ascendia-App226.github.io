@@ -30,3 +30,16 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 
 ## Limites
 Les tâches de cette liste ne constituent pas une autorisation de mettre en service des mécanismes de paiement, d'inscription payante ou de récompenses. Les aspects réglementaires, d'âge, financiers et de protection des utilisateurs nécessitent des validations appropriées distinctes.
+## Reprise après le contrôle du 28 décembre 2026
+- [ ] Vérifier le déploiement GitHub Pages de la 0.3.0 depuis un navigateur accessible.
+- [ ] Faire un test Android réel : installation, démarrage, mise à jour, hors-ligne, reconnexion.
+- [ ] Tester le changement de photo avec un compte de test autorisé, sans utiliser de données d'identité réelles.
+- [ ] Construire les écrans de poule, matchs et détail de match, en commençant par l'affichage en lecture seule.
+- [ ] Construire l'écran organisateur de litiges et ses contrôles d'accès.
+- [ ] Vérifier la cohérence des appels frontend avec les colonnes et RPC Supabase.
+- [ ] Examiner toutes les fonctions SECURITY DEFINER avant d'envisager une ouverture publique.
+- [ ] Évaluer la réduction des possibilités d'énumération sur les deux RPC accessibles à anon.
+- [ ] Vérifier la configuration Auth par un accès approprié au tableau de bord.
+- [ ] Tester les scénarios d'erreur, les permissions et les états vides sans déclencher d'opérations financières.
+### Correctif en attente
+- Le service worker corrigé est sur maintenance/sw-cache-success-only. Il reste à relire, tester sur navigateur, puis faire approuver avant toute fusion dans main.
