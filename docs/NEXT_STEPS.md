@@ -5,11 +5,9 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 ## Priorité 1 — Finaliser l'audit de référence
 - [ ] Comparer les 11 migrations enregistrées avec le schéma et les contraintes actuels.
 - [ ] Terminer l'examen en lecture seule des paramètres Supabase Auth.
-- [ ] Vérifier la cohérence des appels frontend avec les tables, colonnes, RPC et politiques existantes.
 - [ ] Auditer les RPC restantes et confirmer les contrôles de statut actif pour toutes les actions joueur.
 - [ ] Évaluer la minimisation de l'accès organisateur à profile_private.
 - [ ] Évaluer le risque d'énumération des pseudos et codes de parrainage avant authentification.
-- [ ] Vérifier la cohérence des appels frontend avec les tables, colonnes, RPC et politiques existantes.
 - [ ] Distinguer risque confirmé, risque théorique et faux positif.
 - [ ] Vérifier l'état actuel de la branche main et les commits récents avant toute intervention.
 
@@ -18,8 +16,8 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 - [ ] Tester l'installation PWA, le service worker et le mode hors ligne sur Android.
 - [ ] Tester le centre de matchs avec deux comptes de test autorisés.
 - [ ] Vérifier les parcours non financiers et les erreurs d'interface.
-- [ ] Préparer une matrice de tests reproductibles avec résultats et captures/logs non sensibles.
 - [ ] Vérifier les accès RLS/Storage avec des comptes de rôles différents dans un environnement de test.
+- [x] Créer une matrice de tests reproductibles avec résultats et limites : [TEST_MATRIX.md](TEST_MATRIX.md).
 
 ## Priorité 3 — Préparation de la maintenance
 - [ ] Établir une stratégie de sauvegarde et de restauration vérifiable.
