@@ -44,3 +44,26 @@
 
 ## Règle de mise à jour
 Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, les limites et les corrections confirmées. Supprimer ou marquer obsolète un constat uniquement après vérification.
+## Recontrôle du 28 décembre 2026
+### Vérifications confirmées
+- Le dépôt main contient les fichiers principaux attendus et aucun doublon suffixé (1) ou (2) à la racine.
+- Le code source de app.js déclare VERSION = '0.3.0'. Cela confirme la version du code sur la branche consultée, pas son déploiement effectif sur GitHub Pages.
+- Le manifeste PWA déclare standalone, orientation portrait et les icônes 192/512.
+- Le flux de changement de photo existe : compression, upload dans avatars, puis mise à jour de profiles.photo_url. Test réel avec un compte non effectué.
+- Les écrans de matchs ne sont pas construits dans le frontend consulté : l'accueil indique encore que poule et matchs apparaîtront plus tard.
+- La tuile Litiges de l'organisateur est explicitement marquée bientôt et renvoie à l'accueil organisateur. L'écran de décision n'existe pas dans le code consulté.
+- Supabase est ACTIVE_HEALTHY en eu-west-1. Onze migrations sont enregistrées. Les tables publiques observées ont RLS activé.
+- Les définitions examinées de confirm_score et dispute_score vérifient l'authentification et l'appartenance au match. pool_standings contrôle l'appartenance à la poule ou le rôle organisateur.
+- pseudo_available et referral_code_valid sont des fonctions SECURITY DEFINER exécutables par anon. Elles ne renvoient qu'un booléen, mais permettent des vérifications répétées de disponibilité/validité. Examiner l'intérêt de l'accès public et les limites anti-énumération.
+- Supabase signale 30 fonctions SECURITY DEFINER exécutables par authenticated. Quelques fonctions de match ont été vérifiées, pas les 30. Le nombre d'alertes n'est pas une preuve de faille.
+- La protection des mots de passe compromis est signalée comme désactivée.
+- Le service worker initial mettait en cache toute réponse HTTP, même en erreur. Une correction a été commitée sur la branche maintenance/sw-cache-success-only : seules les réponses res.ok sont désormais mises en cache. Cette correction n'est pas fusionnée dans main et n'est donc pas considérée comme déployée.
+### Vérifications non réalisées
+- L'URL publique n'a pas pu être ouverte par l'outil de vérification dans cette session. Déploiement réel de la 0.3.0 non confirmé.
+- Aucun test sur Android réel, installation PWA réelle, mode avion ou connexion lente.
+- Aucun upload de photo avec un vrai compte.
+- Aucun second compte créé ni test d'authentification multi-utilisateur.
+- Les paramètres Auth complets ne sont pas exposés par les outils connectés utilisés dans cette passe.
+- Aucune saison de test ni opération financière n'a été lancée.
+### Limites
+- L'examen du code et les requêtes Supabase sont des contrôles statiques/lecture seule. Ils ne remplacent pas des tests réels multi-comptes, une revue externe ou une validation juridique.
