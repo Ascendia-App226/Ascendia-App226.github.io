@@ -122,3 +122,9 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - Les routes principales protégées par `authed(..., ['active'])` filtrent les comptes actifs côté interface. Ce contrôle d'interface ne remplace pas les vérifications du statut dans chaque RPC sensible côté serveur.
 - Les paramètres Auth détaillés (durée de session, confirmation email, protection des mots de passe compromis, fournisseurs OAuth, SMTP) ne sont pas lisibles via les outils actuellement disponibles. Le tableau de bord Supabase signale toutefois la protection des mots de passe compromis désactivée.
 - Aucun changement Auth, session ou frontend effectué pendant cette revue.
+
+### Précision après relecture intégrale des RPC de match — 28 décembre 2026
+- La relecture complète des définitions confirme que les RPC joueur suivantes vérifient la session et l'appartenance au match, mais pas le statut actif du profil : `accept_extension`, `confirm_score`, `decline_extension`, `dispute_score` et `request_extension`.
+- À l'inverse, `submit_score` et `send_match_message` vérifient explicitement `profiles.status = 'active'`.
+- Cette liste remplace la formulation plus générale précédente : les cinq fonctions nommées sont les cas confirmés dans les définitions consultées. L'impact réel dépend du maintien ou de la révocation des sessions après suspension ; aucun essai d'appel avec un compte suspendu n'a été effectué.
+- Aucun correctif ni appel RPC de mutation n'a été exécuté.
