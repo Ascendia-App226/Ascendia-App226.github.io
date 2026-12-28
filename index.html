@@ -16,6 +16,16 @@
 <body>
 <div id="app" aria-live="polite"><div class="spinner" role="status"></div></div>
 <noscript><p style="padding:24px">Ascendia a besoin de JavaScript pour fonctionner.</p></noscript>
+<script>
+(function () {
+  var month = new Date().getMonth() + 1;
+  var season = month === 12 || month <= 2 ? 'winter'
+    : month <= 5 ? 'spring'
+    : month <= 8 ? 'summer'
+    : 'autumn';
+  document.documentElement.setAttribute('data-season', season);
+})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>
