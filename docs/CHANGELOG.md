@@ -64,3 +64,10 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Confirmation des protections d'unicité : index unique sur `lower(pseudo)` et contrainte UNIQUE sur `referral_code`.
 - Points documentés : l'âge est contrôlé à partir d'une date déclarée dans les métadonnées client, ce qui ne constitue pas une preuve d'âge indépendante ; le trigger pourrait aussi retirer les espaces du code de parrainage pour normaliser les appels directs.
 - Aucun changement SQL ou données. Détail dans `docs/TECHNICAL_STATUS.md`.
+
+## 28 décembre 2026 — Extension de l'audit des RPC privilégiées
+- Inventaire des 38 fonctions SECURITY DEFINER du schéma public et contrôle de leurs droits EXECUTE.
+- Les fonctions administrateur examinées vérifient le rôle organisateur actif.
+- Plusieurs fonctions joueur vérifient l'identité et la propriété des lignes sans vérifier le statut actif du profil (`choose_leftover_option`, `decline_promotion`, et certaines RPC de match déjà recensées). `reserve_seat` vérifie bien le statut actif.
+- Les fonctions planifiées inspectées ne sont pas directement exécutables par anon/authenticated.
+- Aucun changement de production ni modification SQL. Les constats sont détaillés dans `docs/TECHNICAL_STATUS.md`.
