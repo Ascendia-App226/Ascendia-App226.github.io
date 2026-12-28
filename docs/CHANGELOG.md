@@ -25,11 +25,11 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Ajout d'un renouvellement mutualisé du jeton : les requêtes concurrentes partageant le même refresh token attendent une seule requête Auth.
 - Un résultat de renouvellement ancien ne peut plus restaurer une session après déconnexion ni écraser une nouvelle connexion.
 - Le changement reste isolé sur `feature/auth-refresh-single-flight`, sans modification de `main` ni des paramètres Supabase.
-- Tests locaux simulés : 4 appels concurrents = 1 renouvellement ; déconnexion pendant renouvellement ; nouvelle connexion pendant un ancien renouvellement. Tous réussis.
-- À compléter : test navigateur réel, erreur réseau et rejet Auth, avant fusion.
+- Tests Node/GitHub Actions : 8 scénarios réussis, 0 échec (run 52371126107). Les scénarios incluent concurrence, changement de compte, erreurs réseau/Auth, ancien refresh et ancien logout.
+- À compléter : tests navigateur réel et Android avec Supabase Auth avant fusion.
 
 
 ## 28 décembre 2026 — Revue complémentaire Auth (branche de travail)
 - Correction d'une course entre deux renouvellements de sessions différentes : les promesses sont désormais isolées par refresh token.
 - Ajout de tests Node exécutables et d'un workflow GitHub Actions couvrant concurrence, changement de session, erreur réseau et refus Auth.
-- Les tests CI restent à confirmer ; la PR demeure non fusionnée.
+- GitHub Actions a confirmé 8 tests réussis et 0 échec (run 52371126107). La PR demeure non fusionnée.
