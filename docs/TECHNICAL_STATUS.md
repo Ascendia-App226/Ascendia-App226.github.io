@@ -87,3 +87,11 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - Aucun test navigateur réel, appareil Android, compte de test ou scénario multi-utilisateur n'a été exécuté.
 - Les paramètres Auth détaillés ne sont pas accessibles par les outils connectés utilisés.
 - Les fichiers de migration source ne sont pas versionnés dans le dépôt actuel.
+
+
+## Correctif service worker — branche `maintenance/sw-cache-success-only`
+- Version du cache portée à `asc-v5` pour invalider les entrées de `asc-v4` lors de l'activation.
+- Les réponses dynamiques ne sont mises en cache que si `response.ok` et si elles ne sont pas opaques.
+- Le fallback vers `index.html` est désormais limité aux requêtes de navigation. Les assets absents hors ligne renvoient une réponse d'erreur au lieu d'un document HTML.
+- Les appels vers les hôtes `*.supabase.co` et les méthodes non-GET ne sont pas interceptés.
+- Tests automatisés locaux avec environnement simulé : 7 scénarios validés. Cela ne remplace pas un test réel Android/navigateur.
