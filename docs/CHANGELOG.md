@@ -79,3 +79,10 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Vérification des policies Storage : avatars accessibles en lecture authentifiée/public selon configuration du bucket ; preuves privées, lecture propriétaire ou organisateur, écriture limitée au dossier UID.
 - `match_reminders` conserve RLS sans policy et aucun droit API direct observé.
 - Aucun changement de policies, grants, Storage ou données. Détails dans `docs/TECHNICAL_STATUS.md`.
+
+## 28 décembre 2026 — Revue des tâches automatiques de match
+- Inspection des fonctions de forfait, validation automatique de score et rappels.
+- Confirmation : les fonctions planifiées examinées ne sont pas directement exécutables par anon/authenticated.
+- Règle métier à confirmer : la détection de présence dans `apply_forfeits` se base sur l'existence d'un message dans le chat, pas sur une preuve de match joué.
+- La table `match_reminders` possède une clé unique composite `(match_id, kind)`, qui empêche les doublons persistants.
+- Aucun changement de code SQL, de planification ou de données. Détail dans `docs/TECHNICAL_STATUS.md`.
