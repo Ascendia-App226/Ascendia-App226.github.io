@@ -69,3 +69,11 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - Aucun test d'appel réel avec un compte suspendu n'a été exécuté. Le constat est basé sur les définitions SQL et doit être validé dans un environnement de test.
 - Correction envisagée, non appliquée : ajouter un contrôle serveur cohérent du statut actif dans ces RPC joueur, puis tester les comptes actifs, suspendus et non authentifiés. Ne pas modifier la base de production sans validation et plan de migration.
 - Aucun SQL ni changement de données effectué.
+
+### Création de profil et parrainage — 28 décembre 2026
+- Inspection en lecture seule de `handle_new_user()`, `generate_referral_code()`, des contraintes et index de `profiles`.
+- La création de profil génère un code de parrainage unique ; une contrainte UNIQUE existe sur `referral_code`. Un index unique sur `lower(pseudo)` protège également contre les doublons de pseudo insensibles à la casse, y compris en cas de requêtes concurrentes.
+- Le trigger associe `referred_by` au profil correspondant au code fourni. Si le code n'est pas trouvé, l'inscription continue avec `referred_by = NULL` ; la validation publique préalable n'est donc pas la seule protection de l'intégrité des données.
+- Le trigger lit `birth_date` depuis `raw_user_meta_data`, une donnée fournie par le client. Le contrôle SQL rejette une date manquante ou une date correspondant à un âge inférieur à 18 ans, mais une date déclarée par l'utilisateur ne constitue pas une vérification d'identité ou d'âge indépendante. Ne pas présenter ce contrôle comme une vérification d'âge forte.
+- Le trigger applique `upper()` au code de parrainage mais ne fait pas lui-même `btrim()`. Le frontend retire les espaces avant l'envoi, mais un client appelant directement Auth pourrait transmettre un code entouré d'espaces et perdre l'association sans erreur. Amélioration mineure possible : normaliser avec `upper(btrim(...))` côté trigger.
+- Aucun changement SQL, Auth ou données effectué.
