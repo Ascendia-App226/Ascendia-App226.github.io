@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0B24">
+<title>Ascendia | Mode bêta</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.beta-wrap{max-width:480px;margin:auto;padding:18px 18px 110px;min-height:100dvh}
+.beta-banner{border:1px solid #FFB000;border-radius:14px;padding:12px 14px;background:#241d32;color:#ffe1a3;font-size:12px;margin:12px 0 18px}
+.beta-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.beta-brand{font-size:22px;font-weight:700;letter-spacing:.02em}
+.beta-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.beta-switch button,.beta-nav button{border:1px solid var(--ligne);background:var(--nuit-2);border-radius:12px;padding:11px 8px;color:var(--perle);font-weight:600}
+.beta-switch button[aria-pressed=true],.beta-nav button[aria-current=page]{background:var(--nuit-3);border-color:var(--amethyste)}
+.beta-title{font-size:23px;margin:18px 0 12px}
+.beta-sub{color:var(--perle-dim);font-size:13px;margin-bottom:14px}
+.beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.beta-stat,.beta-card{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:15px;padding:14px;margin:10px 0}
+.beta-stat strong{display:block;font-size:24px}
+.beta-stat span,.beta-muted{font-size:12px;color:var(--perle-dim)}
+.beta-card h3{font-size:15px;margin-bottom:8px}
+.beta-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ligne)}
+.beta-row:last-child{border-bottom:0}
+.beta-tag{font-size:11px;border:1px solid var(--ligne);border-radius:99px;padding:4px 8px;color:var(--perle-dim);white-space:nowrap}
+.beta-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.beta-actions button{width:auto;min-height:38px}
+.beta-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:rgba(14,11,36,.96);backdrop-filter:blur(12px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:7px;border-top:1px solid var(--ligne)}
+.beta-nav button{font-size:11px;padding:10px 3px}
+.beta-note{font-size:12px;color:var(--perle-dim);line-height:1.5;margin-top:20px}
+.beta-input{width:100%;background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;color:var(--perle);padding:12px;margin:6px 0}
+.beta-empty{padding:22px;text-align:center;color:var(--perle-dim);background:var(--nuit-2);border-radius:14px}
+</style>
+</head>
+<body>
+<div id="beta" class="beta-wrap">
+  <header class="beta-head"><div><div class="beta-brand">Ascendia</div><div class="beta-muted">Espace de démonstration</div></div><span class="beta-tag">BÊTA LOCALE</span></header>
+  <div class="beta-banner"><strong>Mode test isolé.</strong> Les données sont fictives et restent dans cette page. Aucun compte Supabase, paiement, versement ou compte réel n’est utilisé. Les actions sont simulées.</div>
+  <div class="beta-switch" role="group" aria-label="Choisir le profil">
+    <button type="button" data-role="player" aria-pressed="true">👤 Bêta Joueur</button>
+    <button type="button" data-role="organizer" aria-pressed="false">🛡️ Bêta Orga</button>
+  </div>
+  <div id="beta-content" aria-live="polite"></div>
+  <p class="beta-note">Prototype de navigation et d’interface uniquement. Les changements effectués ici ne sont pas enregistrés sur le serveur et disparaissent au rechargement.</p>
+</div>
+<script>
+(function(){
+'use strict';
+var role='player',page='home';
+var player={pseudo:'Joueur Bêta',division:'Saphir',rank:3,points:18,played:5,wins:4,draws:0,losses:1};
+var matches=[
+ {day:1,opponent:'Kaito_09',score:'3 - 1',status:'Terminé'},
+ {day:2,opponent:'MangaPro',score:'2 - 0',status:'Terminé'},
+ {day:3,opponent:'Zenitsu77',score:'1 - 2',status:'Terminé'},
+ {day:4,opponent:'Ryu_226',score:'À jouer',status:'À venir'},
+ {day:5,opponent:'SoraX',score:'À jouer',status:'À venir'},
+ {day:6,opponent:'NekoFC',score:'À jouer',status:'À venir'},
+ {day:7,opponent:'Itachi_B',score:'À jouer',status:'À venir'}
+];
+var accounts=[{name:'Kaito_09',state:'À vérifier'},{name:'MangaPro',state:'Actif'},{name:'SoraX',state:'À vérifier'}];
+var disputes=[{name:'Zenitsu77 vs Ryu_226',reason:'Score contesté',state:'Ouvert'},{name:'NekoFC vs Itachi_B',reason:'Match non joué',state:'En attente'}];
+var season={name:'Saison bêta 01',state:'En cours',players:24,pools:3};
+var content=document.getElementById('beta-content');
+function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function button(txt,fn,cls){var b=el('button',cls||'btn btn-ghost btn-small',txt);b.type='button';b.addEventListener('click',fn);return b;}
+function card(title){var c=el('section','beta-card');c.appendChild(el('h3','',title));return c;}
+function stat(n,label){var c=el('div','beta-stat');c.appendChild(el('strong','',String(n)));c.appendChild(el('span','',label));return c;}
+function row(left,right){var r=el('div','beta-row');r.appendChild(el('span','',left));r.appendChild(el('span','beta-tag',right));return r;}
+function go(p){page=p;render();}
+function nav(items){var n=el('nav','beta-nav');n.setAttribute('aria-label','Navigation bêta');items.forEach(function(it){var b=button(it[1],function(){go(it[0]);},'');if(page===it[0])b.setAttribute('aria-current','page');n.appendChild(b);});return n;}
+function renderPlayer(){
+ var h=el('h1','beta-title',page==='home'?'Tableau de bord joueur':page==='pool'?'Ma poule':page==='matches'?'Mes matchs':'Mon profil');
+ content.appendChild(h);
+ if(page==='home'){
+  content.appendChild(el('p','beta-sub','Bienvenue, '+player.pseudo+'. Voici ton aperçu de saison.'));
+  var g=el('div','beta-grid');g.appendChild(stat('#'+player.rank,'Position dans la poule'));g.appendChild(stat(player.points,'Points'));g.appendChild(stat(player.wins,'Victoires'));g.appendChild(stat(player.played+'/7','Journées jouées'));content.appendChild(g);
+  var c=card('Prochain match');c.appendChild(row('Journée 4 · '+matches[3].opponent,'À venir'));c.appendChild(button('Voir mes matchs',function(){go('matches');}));content.appendChild(c);
+  var p=card('Ma poule');p.appendChild(el('p','beta-muted','Poule Saphir · 8 joueurs · classement de démonstration'));p.appendChild(button('Consulter le classement',function(){go('pool');}));content.appendChild(p);
+ } else if(page==='pool'){
+  content.appendChild(el('p','beta-sub','Saison bêta 01 · Division Saphir · Poule S-03'));
+  var c=card('Classement de la poule');
+  [['#','Joueur','Pts'],['1','Kaito_09','24'],['2','MangaPro','21'],['3','Joueur Bêta','18'],['4','Zenitsu77','15'],['5','Ryu_226','12'],['6','SoraX','9'],['7','NekoFC','6'],['8','Itachi_B','3']].forEach(function(a){var r=el('div','beta-row');r.appendChild(el('span','',a[0]+'  '+a[1]));r.appendChild(el('strong','',a[2]));c.appendChild(r);});content.appendChild(c);
+ } else if(page==='matches'){
+  content.appendChild(el('p','beta-sub','Calendrier des 7 journées. Scores fictifs pour tester l’affichage.'));
+  var c=card('Calendrier');matches.forEach(function(m){c.appendChild(row('J'+m.day+' · '+m.opponent,m.score+' · '+m.status));});content.appendChild(c);
+  var action=card('Simulation de score');action.appendChild(el('p','beta-muted','Saisis un résultat fictif. Il ne sera envoyé à personne.'));
+  var a=el('input','beta-input');a.type='number';a.min='0';a.max='99';a.placeholder='Ton score';
+  var b=el('input','beta-input');b.type='number';b.min='0';b.max='99';b.placeholder='Score adverse';
+  action.appendChild(a);action.appendChild(b);action.appendChild(button('Simuler un score',function(){if(a.value===''||b.value===''){alert('Entre les deux scores de test.');return;}alert('Simulation locale : '+a.value+' - '+b.value+'. Aucun envoi serveur.');}));content.appendChild(action);
+ } else {
+  var c=card('Profil de démonstration');c.appendChild(row('Pseudo',player.pseudo));c.appendChild(row('Division',player.division));c.appendChild(row('Statut','Actif · fictif'));c.appendChild(button('Réinitialiser la démo',function(){player.points=18;go('home');}));content.appendChild(c);
+ }
+ content.appendChild(nav([['home','Accueil'],['pool','Ma poule'],['matches','Matchs'],['profile','Profil']]));
+}
+function renderOrganizer(){
+ var h=el('h1','beta-title',page==='home'?'Tableau de bord organisateur':page==='accounts'?'Comptes de test':page==='disputes'?'Litiges de test':'Saisons et annonces');
+ content.appendChild(h);
+ if(page==='home'){
+  content.appendChild(el('p','beta-sub','Vue d’ensemble avec données entièrement fictives.'));
+  var g=el('div','beta-grid');g.appendChild(stat(accounts.length,'Profils fictifs'));g.appendChild(stat(accounts.filter(function(a){return a.state==='À vérifier';}).length,'À vérifier'));g.appendChild(stat(disputes.length,'Litiges simulés'));g.appendChild(stat(season.pools,'Poules fictives'));content.appendChild(g);
+  var c=card('Saison actuelle');c.appendChild(row(season.name,season.state));c.appendChild(row('Participants',String(season.players)));c.appendChild(button('Voir les saisons',function(){go('seasons');}));content.appendChild(c);
+  var d=card('À traiter');d.appendChild(row('Profils de test',String(accounts.filter(function(a){return a.state==='À vérifier';}).length)));d.appendChild(row('Litiges fictifs',String(disputes.filter(function(x){return x.state!=='Clos';}).length)));content.appendChild(d);
+ } else if(page==='accounts'){
+  var c=card('Profils fictifs');accounts.forEach(function(a,i){var r=el('div','beta-row');r.appendChild(el('span','',a.name));var b=button(a.state,function(){a.state=a.state==='À vérifier'?'Actif':'À vérifier';render();},'btn btn-ghost btn-small');r.appendChild(b);c.appendChild(r);});content.appendChild(c);
+ } else if(page==='disputes'){
+  var c=card('Litiges simulés');disputes.forEach(function(d){var x=el('div','beta-row');var t=el('div');t.appendChild(el('strong','',d.name));t.appendChild(el('div','beta-muted',d.reason));x.appendChild(t);x.appendChild(button(d.state,function(){d.state=d.state==='Clos'?'Ouvert':'Clos';render();},'btn btn-ghost btn-small'));c.appendChild(x);});content.appendChild(c);
+ } else {
+  var c=card('Saisons de démonstration');c.appendChild(row(season.name,season.state));c.appendChild(row('Participants fictifs',String(season.players)));c.appendChild(row('Poules fictives',String(season.pools)));c.appendChild(el('p','beta-muted','Aucune action de création ou de clôture réelle n’est disponible dans cette démo.'));content.appendChild(c);
+  var a=card('Annonces de démonstration');a.appendChild(el('p','beta-muted','Bienvenue dans la bêta Ascendia. Les annonces réelles ne sont pas chargées.'));content.appendChild(a);
+ }
+ content.appendChild(nav([['home','Accueil'],['accounts','Comptes'],['disputes','Litiges'],['seasons','Saisons']]));
+}
+function render(){content.replaceChildren();document.querySelectorAll('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===role));});if(role==='player')renderPlayer();else renderOrganizer();}
+document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener('click',function(){role=b.dataset.role;page='home';render();});});
+render();
+})();
+</script>
+</body>
+</html>
