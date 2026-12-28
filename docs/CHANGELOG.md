@@ -20,3 +20,8 @@ Pour chaque nouvelle entrée, préciser :
 - commit GitHub si disponible.
 
 Ne consigner que les changements réellement effectués. Ne pas confondre une proposition avec une modification.
+
+## 28 décembre 2026 — Centre de matchs, filtre joueur
+- Ajout des vues joueur en lecture seule `Ma poule` et `Mes matchs` sur une branche issue du `main` courant.
+- La requête `Mes matchs` filtre explicitement les lignes où le joueur connecté est `player_a` ou `player_b`, en plus du filtre de poule.
+- Contrôles navigateur, relations PostgREST et affichage Android encore à effectuer ; aucune donnée de production modifiée.
