@@ -71,3 +71,11 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Plusieurs fonctions joueur vérifient l'identité et la propriété des lignes sans vérifier le statut actif du profil (`choose_leftover_option`, `decline_promotion`, et certaines RPC de match déjà recensées). `reserve_seat` vérifie bien le statut actif.
 - Les fonctions planifiées inspectées ne sont pas directement exécutables par anon/authenticated.
 - Aucun changement de production ni modification SQL. Les constats sont détaillés dans `docs/TECHNICAL_STATUS.md`.
+
+## 28 décembre 2026 — Revue complète RLS et Storage
+- Vérification des 18 tables publiques : RLS activé sur chacune.
+- Revue des policies et privilèges directs : accès de lecture généralement limité par propriétaire, participant, membre de poule ou organisateur.
+- Point de confidentialité documenté : un organisateur actif peut lire toutes les lignes de `profile_private`, y compris des coordonnées et informations personnelles ; les mises à jour directes du joueur restent limitées à quelques colonnes.
+- Vérification des policies Storage : avatars accessibles en lecture authentifiée/public selon configuration du bucket ; preuves privées, lecture propriétaire ou organisateur, écriture limitée au dossier UID.
+- `match_reminders` conserve RLS sans policy et aucun droit API direct observé.
+- Aucun changement de policies, grants, Storage ou données. Détails dans `docs/TECHNICAL_STATUS.md`.
