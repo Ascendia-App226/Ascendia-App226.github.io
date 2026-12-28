@@ -5,19 +5,22 @@ import { readFile } from 'node:fs/promises';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../app.css', import.meta.url), 'utf8');
 
-test('la période saisonnière est calculée automatiquement depuis le mois local', () => {
-  assert.match(html, /new Date\(\)\.getMonth\(\) \+ 1/);
-  assert.match(html, /setAttribute\('data-season', season\)/);
-  assert.match(html, /'winter'/);
-  assert.match(html, /'spring'/);
-  assert.match(html, /'summer'/);
-  assert.match(html, /'autumn'/);
+test('les événements fixes sont détectés selon le calendrier', () => {
+  assert.match(html, /setAttribute\('data-event', event \|\| 'default'\)/);
+  for (const id of ['new-year', 'valentines', 'halloween', 'christmas']) {
+    assert.ok(html.includes("id: '" + id + "'"));
+    assert.ok(css.includes('html[data-event="' + id + '"]'));
+  }
 });
 
-test('chaque période dispose de son propre décor sur l’écran d’accueil', () => {
-  for (const season of ['winter', 'spring', 'summer', 'autumn']) {
-    assert.match(css, new RegExp('html\\[data-season="' + season + '"\\] \\.splash::after'));
-  }
+test('les événements à dates mobiles peuvent être configurés avec leurs dates officielles', () => {
+  assert.match(html, /var EVENT_OVERRIDES = \[\]/);
+  assert.match(html, /new Date\(item\.start\)/);
+  assert.match(html, /new Date\(item\.end\)/);
+});
+
+test('hors événement, aucun décor spécial ne reste affiché', () => {
+  assert.match(css, /html\[data-event="default"\] \.splash::after \{ display: none; \}/);
 });
 
 test('le décor reste non interactif et respecte la réduction des animations', () => {
