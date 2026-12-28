@@ -403,15 +403,14 @@
 
   async function token() {
     if (!session) return null;
+    var sessionAtStart = session;
     var now = Math.floor(Date.now() / 1000);
 
-    if (session.expires_at - now < 60) {
-      var currentRefreshToken = session.refresh_token;
-
-      /* Une seule requête simultanée par refresh token, sans partager
-         la promesse avec une session différente. */
+    if (sessionAtStart.expires_at - now < 60) {
+      var currentRefreshToken = sessionAtStart.refresh_token;
       var refreshKey = currentRefreshToken || '__missing_refresh_token__';
       var pendingRefresh = refreshes[refreshKey];
+
       if (!pendingRefresh) {
         pendingRefresh = (async function () {
           try {
@@ -419,12 +418,18 @@
               method: 'POST', body: { refresh_token: currentRefreshToken }
             });
 
-            /* Une réponse ancienne ne peut modifier que la session qui l'a lancée. */
-            if (session && session.refresh_token === currentRefreshToken) {
-              save(normalize(refreshed));
+            /* Ne sauvegarde que si la session d'origine est toujours active. */
+            if (session !== sessionAtStart ||
+                !session || session.refresh_token !== currentRefreshToken) {
+              return null;
             }
+
+            var nextSession = normalize(refreshed);
+            save(nextSession);
+            return nextSession;
           } catch (e) {
-            if (session && session.refresh_token === currentRefreshToken &&
+            if (session === sessionAtStart &&
+                session.refresh_token === currentRefreshToken &&
                 e.status >= 400 && e.status < 500) {
               save(null);
             }
@@ -438,10 +443,20 @@
         refreshes[refreshKey] = pendingRefresh;
       }
 
-      await pendingRefresh;
+      var refreshedSession = await pendingRefresh;
+
+      /* Un appel lancé par A ne doit jamais continuer avec le jeton de B. */
+      if (!refreshedSession || session !== refreshedSession) {
+        throw new ApiError('session_changed', 0, 'session_changed');
+      }
+      return refreshedSession.access_token;
     }
 
-    return session ? session.access_token : null;
+    /* Aucun await ici : le jeton appartient à la session capturée. */
+    if (session !== sessionAtStart) {
+      throw new ApiError('session_changed', 0, 'session_changed');
+    }
+    return sessionAtStart.access_token;
   }
 
   async function authed(path, opt) {
