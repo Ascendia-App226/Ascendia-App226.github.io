@@ -20,3 +20,13 @@ Pour chaque nouvelle entrée, préciser :
 - commit GitHub si disponible.
 
 Ne consigner que les changements réellement effectués. Ne pas confondre une proposition avec une modification.
+
+## 2026-12-28 — Revue complémentaire et correctif PWA
+- Vérification du dépôt main, du manifeste et de la version source 0.3.0.
+- Confirmation que le frontend ne contient pas encore les écrans de poules, matchs et décision de litige, ni les appels RPC correspondants.
+- Vérification en lecture seule des définitions de confirm_score, dispute_score, pool_standings, pseudo_available et referral_code_valid.
+- Inventaire des fonctions SECURITY DEFINER et de leurs privilèges. Les alertes génériques ne sont pas assimilées à des failles confirmées.
+- Constat : les 11 migrations sont présentes dans l'historique Supabase, mais aucun dossier de migrations n'est versionné dans le dépôt GitHub.
+- Correctif du service worker préparé sur maintenance/sw-cache-success-only, avec vérification response.ok avant mise en cache.
+- Pull request brouillon #1 ouverte, non fusionnée et non déployée : https://github.com/Ascendia-App226/Ascendia-App226.github.io/pull/1
+- Tests réels Android, navigateur, photo et multi-compte non réalisés.
