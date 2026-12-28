@@ -149,4 +149,9 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Événements fixes : Nouvel An, Saint-Valentin, Halloween et Noël.
 - Prévu pour les événements mobiles (fêtes lunaires, compétitions) via des dates officielles configurées, sans inventer leur calendrier.
 - Retour automatique à l'identité Ascendia neutre hors événement.
-\n\n## 28 décembre 2026 — Clarification des tests événementiels\n- Renommage du fichier de test `tests/seasonal-theme.test.mjs` en `tests/event-decorations.test.mjs` pour refléter le périmètre validé : fêtes et événements, pas saisons.\n- Mise à jour de la matrice : les quatre contrôles statiques de la PR #10 sont marqués réussis après CI ; le test Android reste en attente.\n- Aucun changement de logique applicative, de Supabase ou de production.\n
+
+
+## 28 décembre 2026 — Clarification des tests événementiels
+- Renommage du fichier de test `tests/seasonal-theme.test.mjs` en `tests/event-decorations.test.mjs` pour refléter le périmètre validé : fêtes et événements, pas saisons.
+- Mise à jour de la matrice : les quatre contrôles statiques de la PR #10 sont marqués réussis après CI ; le test Android reste en attente.
+- Aucun changement de logique applicative, de Supabase ou de production.
