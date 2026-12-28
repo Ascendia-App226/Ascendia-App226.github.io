@@ -1,17 +1,17 @@
 /* Ascendia - styles */
 :root {
-  --nuit: #0E0B24;
-  --nuit-2: #1A1640;
-  --nuit-3: #272160;
-  --perle: #F3E9DC;
-  --perle-dim: rgba(243, 233, 220, 0.70);
-  --ligne: rgba(243, 233, 220, 0.16);
-  --ambre: #FFB000;
-  --jade: #00A878;
-  --saphir: #2F6BFF;
-  --rubis: #E0245E;
-  --amethyste: #9B5DE5;
-  --erreur: #FF8A6B;
+  --nuit: #11152F;
+  --nuit-2: #1B2144;
+  --nuit-3: #29345F;
+  --perle: #ECEEF5;
+  --perle-dim: rgba(236, 238, 245, 0.72);
+  --ligne: rgba(205, 214, 239, 0.15);
+  --ambre: #BCA77B;
+  --jade: #779C91;
+  --saphir: #8296C5;
+  --rubis: #B77D8A;
+  --amethyste: #9A8CC7;
+  --erreur: #D58E82;
   color-scheme: dark;
   --police: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -246,3 +246,78 @@ body::before {
 .channel { background: linear-gradient(135deg, rgba(0, 168, 120, 0.28) 0%, #1A1640 70%); border-color: rgba(0, 168, 120, 0.55); }
 .badge { background: var(--rubis); color: #fff; }
 .tuto-art { background: linear-gradient(160deg, #2A2370 0%, #1A1640 70%); }
+
+/* ---------- Identité visuelle Ascendia : indigo & perle ---------- */
+html, body { background-color: #11152F; }
+body {
+  background:
+    radial-gradient(110% 48% at 50% -10%, rgba(91, 105, 170, 0.25) 0%, rgba(17, 21, 47, 0) 65%),
+    radial-gradient(75% 42% at 100% 100%, rgba(112, 124, 177, 0.10) 0%, rgba(17, 21, 47, 0) 65%),
+    #11152F;
+}
+body::before {
+  background: linear-gradient(90deg, #727FAE, #C9D0E3 52%, #727FAE);
+  opacity: .72;
+}
+.card, .item, .tile, .info-box, .checklist li {
+  background: linear-gradient(155deg, #252D55 0%, #1B2144 72%);
+  border-color: rgba(202, 211, 238, .15);
+  box-shadow: 0 10px 28px rgba(4, 8, 25, .16);
+}
+.input, select.input {
+  background: #171D3B;
+  border-color: rgba(202, 211, 238, .20);
+}
+.input:focus-visible, select.input:focus-visible {
+  border-color: #AAB6D7;
+  outline-color: #AAB6D7;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #F0F1F6 0%, #D9DEEA 100%);
+  color: #171D3B;
+  box-shadow: 0 6px 20px rgba(178, 190, 220, .12);
+}
+.btn-primary:hover { filter: brightness(1.04); }
+.btn-ghost { border-color: rgba(202, 211, 238, .28); }
+.btn-ghost:hover, .icon-btn:hover {
+  background: rgba(202, 211, 238, .07);
+  border-color: rgba(202, 211, 238, .42);
+}
+.seg button[aria-pressed="true"] { background: #303B68; border-color: #AAB6D7; }
+.division-card {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--dv, #8296C5) 14%, #252D55) 0%, #1B2144 82%);
+  border-color: color-mix(in srgb, var(--dv, #8296C5) 28%, transparent);
+}
+.tabs { background: linear-gradient(180deg, #20284D 0%, #171D3B 100%); }
+.tabs button[aria-current="page"]::after {
+  background: linear-gradient(90deg, #8794BD, #E1E5F0, #8794BD);
+}
+.title { text-shadow: 0 2px 18px rgba(125, 143, 198, .18); }
+.dawn {
+  background: radial-gradient(ellipse at 50% 100%, rgba(105, 119, 174, .20) 0%, rgba(105, 119, 174, .08) 34%, rgba(17, 21, 47, 0) 72%);
+}
+.splash-logo { filter: drop-shadow(0 6px 24px rgba(151, 166, 211, .22)); }
+.stairs i {
+  background: linear-gradient(180deg, #DDE2F0, #8794BD) !important;
+  color: rgba(151, 166, 211, .34) !important;
+  box-shadow: 0 0 12px rgba(151, 166, 211, .18);
+}
+.channel {
+  background: linear-gradient(135deg, rgba(125, 143, 198, .14) 0%, #1B2144 76%);
+  border-color: rgba(151, 166, 211, .24);
+}
+.badge { background: #DDE2F0; color: #171D3B; }
+.tuto-art { background: linear-gradient(160deg, #303B68 0%, #1B2144 76%); }
+.ok { color: #9DB8AC; }
+.item.urgent { border-left-color: #D58E82; }
+.card, .item, .tile, .btn, .icon-btn, .input {
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
