@@ -67,3 +67,23 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - Aucune saison de test ni opération financière n'a été lancée.
 ### Limites
 - L'examen du code et les requêtes Supabase sont des contrôles statiques/lecture seule. Ils ne remplacent pas des tests réels multi-comptes, une revue externe ou une validation juridique.
+
+## Revue complémentaire du 28 décembre 2026
+### Frontend
+- app.js contient VERSION = '0.3.0'. C'est la version source, pas une preuve de déploiement.
+- L'inventaire du frontend montre les RPC d'inscription/compte et de gestion organisateur, mais aucun appel à my_pools, pool_standings, submit_score, confirm_score ou dispute_score.
+- Aucun écran joueur de poule/match ni écran de décision de litige n'est donc présent dans la version frontend examinée.
+- Le code de changement de photo existe : chargement, compression, upload dans avatars, puis mise à jour du profil. Aucun test avec compte réel n'a été effectué.
+- Le renouvellement de session est déclenché par token() lorsque l'expiration approche. Plusieurs appels concurrents peuvent théoriquement tenter un renouvellement simultané. Ce risque est confirmé par la structure du code, mais pas encore reproduit. Ne pas modifier l'authentification sans tests dédiés.
+- La compression d'image et son comportement en cas d'échec de canvas.toBlob restent à tester sur plusieurs navigateurs.
+### Base et migrations
+- Supabase retourne 11 migrations dans son historique : fondations, saisons/matchs/paiements, fonctions, tirage, fin de saison, stockage, réglages et correctifs.
+- Le dépôt GitHub ne contient pas de répertoire supabase/migrations à la racine. La comparaison exhaustive des fichiers de migration avec le schéma réel n'est donc pas possible depuis ce dépôt à ce stade.
+- Un inventaire SQL en lecture seule des fonctions SECURITY DEFINER a confirmé que seules pseudo_available(text) et referral_code_valid(text) sont exécutables par anon. Elles retournent un booléen et ne renvoient pas les données sous-jacentes, mais permettent des essais répétés.
+- Les RPC confirm_score et dispute_score vérifient l'identité et l'appartenance au match. pool_standings vérifie l'appartenance à la poule ou le rôle organisateur. Cela ne remplace pas la revue complète de toutes les fonctions.
+- Plusieurs fonctions réservées à l'organisateur utilisent is_organizer() dans leur logique. Les 30 alertes Supabase sur les fonctions accessibles à authenticated sont des avertissements génériques et ne suffisent pas à conclure à une faille.
+### Limites et statut
+- La tentative d'ouverture du site public via l'outil de navigation a échoué avec une erreur d'accès interne. Cela ne prouve pas que le site est hors ligne.
+- Aucun test navigateur réel, appareil Android, compte de test ou scénario multi-utilisateur n'a été exécuté.
+- Les paramètres Auth détaillés ne sont pas accessibles par les outils connectés utilisés.
+- Les fichiers de migration source ne sont pas versionnés dans le dépôt actuel.
