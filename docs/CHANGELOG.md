@@ -92,3 +92,8 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Session conservée dans localStorage ; risque XSS et concurrence de renouvellement documentés.
 - Paramètres détaillés Supabase Auth non accessibles avec les outils disponibles. L'alerte de protection des mots de passe compromis désactivée est confirmée par le tableau de bord.
 - Aucun changement Auth ou session effectué.
+
+## 28 décembre 2026 — Précision sur les RPC de match
+- Relecture intégrale des sept fonctions joueur de match.
+- Confirmation : `accept_extension`, `confirm_score`, `decline_extension`, `dispute_score` et `request_extension` ne vérifient pas le statut actif du profil ; `submit_score` et `send_match_message` le vérifient.
+- Constat documentaire uniquement : aucun appel de mutation ni changement de base.
