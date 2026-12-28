@@ -58,3 +58,9 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Incohérence documentée : certaines RPC de match mutantes ne revérifient pas le statut actif du compte, contrairement à `submit_score` et `send_match_message`. Risque conditionnel si une session reste valide après suspension.
 - Correction proposée à l'étude : vérification serveur du statut dans toutes les RPC joueur concernées, puis tests avec comptes actifs/suspendus/non authentifiés.
 - Aucun changement SQL ou production. Détail dans `docs/TECHNICAL_STATUS.md`.
+
+## 28 décembre 2026 — Création de profil et parrainage
+- Inspection du trigger `handle_new_user()`, du générateur de codes et des contraintes/index de `profiles`.
+- Confirmation des protections d'unicité : index unique sur `lower(pseudo)` et contrainte UNIQUE sur `referral_code`.
+- Points documentés : l'âge est contrôlé à partir d'une date déclarée dans les métadonnées client, ce qui ne constitue pas une preuve d'âge indépendante ; le trigger pourrait aussi retirer les espaces du code de parrainage pour normaliser les appels directs.
+- Aucun changement SQL ou données. Détail dans `docs/TECHNICAL_STATUS.md`.
