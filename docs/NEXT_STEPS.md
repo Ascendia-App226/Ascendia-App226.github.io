@@ -51,7 +51,7 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] PR #7 — tête `34b48e3568c35aded68ab82fddec99632d537d4c`, workflow `52372316831` : succès.
 - [x] PR #8 — tête `6223bd3ad28a48fa34d2ca287b8134967b5bc2bb`, workflow `52380513797` : succès.
 - [x] PR #9 — tête `c33f8cd2169793093d5347a194e7d8872f38fb57`, workflow `52388569418` : succès.
-- [x] PR #10 — tête `1258e5f9f44d68b86526dbddde8038627d31819b`, workflow `52391914078` : succès.
-- Les quatre PR sont toujours ouvertes, en brouillon et non fusionnées au dernier contrôle.
+- [x] PR #10 — code testé au commit `1258e5f9f44d68b86526dbddde8038627d31819b`, workflow `52391914078` : succès. La tête actuelle `cdb52be0821ba074d25d28ca57e53ff366b79cb9` ajoute uniquement de la documentation ; le workflow ne se relance pas sur ces seuls fichiers.
+- Les quatre PR sont toujours ouvertes, en brouillon et non fusionnées au dernier contrôle. Pour la PR #10, les derniers commits après le code testé sont documentaires uniquement.
 - Aucun de ces résultats ne remplace les essais sur Android, les tests multi-comptes ou la validation runtime Supabase.
 - La vérification de l'URL publique par l'outil de consultation n'a pas abouti ; cela ne permet pas de conclure que le site est hors ligne. Le contrôle navigateur réel reste à faire.
