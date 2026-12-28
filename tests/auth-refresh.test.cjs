@@ -109,3 +109,35 @@ test('un refus Auth 4xx invalide uniquement la session concernée', async () => 
   assert.equal(SB.hasSession(), false);
   assert.equal(store.has('asc.session'), false);
 });
+
+test('une déconnexion pendant le refresh annule la requête protégée', async () => {
+  const gate = deferred();
+  let profileCalls = 0;
+  const session = { access_token: 'old', refresh_token: 'r1', expires_at: 1, user: { id: 'a' } };
+  const { SB } = loadClient(session, async url => {
+    if (String(url).includes('grant_type=refresh_token')) {
+      await gate.promise;
+      return response({ access_token: 'new', refresh_token: 'r2', expires_in: 3600, user: { id: 'a' } });
+    }
+    if (String(url).includes('/auth/v1/logout')) return response({});
+    if (String(url).includes('/rest/v1/profiles')) profileCalls++;
+    return response([]);
+  });
+
+  const protectedRequest = SB.select('profiles');
+  await Promise.resolve();
+  await SB.signOut();
+  gate.resolve();
+
+  await assert.rejects(protectedRequest, err => err && err.code === 'session_changed');
+  assert.equal(profileCalls, 0);
+  assert.equal(SB.hasSession(), false);
+});
+
+test('une erreur Auth 5xx conserve la session pour permettre une reprise', async () => {
+  const session = { access_token: 'old', refresh_token: 'r1', expires_at: 1, user: { id: 'a' } };
+  const { SB, store } = loadClient(session, async () => response({ message: 'temporary server error' }, false, 503));
+  await assert.rejects(SB.select('profiles'));
+  assert.equal(SB.hasSession(), true);
+  assert.ok(store.has('asc.session'));
+});
