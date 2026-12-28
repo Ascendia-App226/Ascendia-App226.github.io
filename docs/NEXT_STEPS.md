@@ -5,7 +5,9 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 ## Priorité 1 — Finaliser l'audit de référence
 - [ ] Comparer les 11 migrations enregistrées avec le schéma et les contraintes actuels.
 - [ ] Terminer l'examen en lecture seule des paramètres Supabase Auth.
-- [ ] Auditer les RPC restantes et confirmer les contrôles de statut actif pour toutes les actions joueur.
+- [ ] Faire corriger de façon cohérente le contrôle du statut actif dans les cinq RPC de match identifiées, puis tester avec comptes actifs/suspendus avant tout déploiement.
+- [ ] Étudier le durcissement `search_path=''` des fonctions SECURITY DEFINER avec noms qualifiés, après tests de non-régression.
+- [ ] Obtenir les fichiers sources des 11 migrations enregistrées pour comparer l'historique à l'état réel ; aucun dossier de migrations n'apparaît dans l'arborescence GitHub `main` consultée.
 - [ ] Évaluer la minimisation de l'accès organisateur à profile_private.
 - [ ] Évaluer le risque d'énumération des pseudos et codes de parrainage avant authentification.
 - [ ] Distinguer risque confirmé, risque théorique et faux positif.
