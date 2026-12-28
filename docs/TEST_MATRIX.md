@@ -21,6 +21,9 @@ Cette matrice distingue les vérifications statiques effectuées des essais qui 
 | S-11 | Site public | Non confirmé | L'outil de navigation n'a pas pu ouvrir l'URL; cela ne prouve pas une panne |
 | S-12 | Auth détaillée | Non testé | Paramètres non exposés par les outils utilisés |
 
+
+| S-13 | Tests automatisés versionnés | Non trouvés | Arbre GitHub consulté : pas de package.json, de dossier tests ni de workflow CI visible. Les tests antérieurs annoncés ne sont donc pas reproductibles depuis le dépôt actuel. |
+
 ## Tests à exécuter dans un vrai navigateur
 
 ### PWA
