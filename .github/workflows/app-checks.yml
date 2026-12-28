@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'app.js'
+      - 'app.css'
+      - 'index.html'
+      - 'manifest.webmanifest'
       - 'tests/**'
       - '.github/workflows/app-checks.yml'
   pull_request:
