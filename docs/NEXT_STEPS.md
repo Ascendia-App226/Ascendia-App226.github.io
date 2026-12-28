@@ -30,3 +30,10 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 
 ## Limites
 Les tâches de cette liste ne constituent pas une autorisation de mettre en service des mécanismes de paiement, d'inscription payante ou de récompenses. Les aspects réglementaires, d'âge, financiers et de protection des utilisateurs nécessitent des validations appropriées distinctes.
+
+## Renouvellement des sessions
+- [x] Reproduire le risque de renouvellements simultanés : 3 appels concurrents provoquaient 3 requêtes de refresh dans l'ancienne logique.
+- [x] Mutualiser les renouvellements par refresh token sur une branche dédiée.
+- [x] Empêcher un ancien renouvellement de restaurer une session déconnectée ou d'écraser une nouvelle connexion.
+- [ ] Tester les erreurs réseau et les refus Auth dans un navigateur.
+- [ ] Tester la connexion, l'expiration et la déconnexion sur Android avant fusion.
