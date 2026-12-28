@@ -53,3 +53,8 @@
 - Ne pas marquer un test manuel comme réussi sans résultat observable.
 - Ne jamais inclure de jeton, secret, identifiant personnel, numéro de téléphone ou capture contenant des données privées.
 - Les tests d'accès croisés doivent utiliser des comptes de test autorisés et des données non sensibles.
+
+
+| SEC-08 | Privilèges PostgreSQL | anon/authenticated/service_role n'ont pas CREATE sur public ; seuls postgres l'a | Confirmé par requête SQL en lecture seule |
+| SEC-09 | RPC match | Les sept RPC joueur vérifient auth.uid() et l'appartenance au match ; cinq n'ont pas de contrôle explicite du statut actif | Confirmé par lecture des définitions ; impact runtime à tester |
+| SEC-10 | SECURITY DEFINER | search_path=public observé sur les fonctions examinées | Durcissement recommandé ; pas une exploitation démontrée, CREATE public refusé aux rôles API |
