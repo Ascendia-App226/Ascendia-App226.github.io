@@ -97,3 +97,11 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - `match_reminders` a RLS activé sans policy et aucun privilège direct anon/authenticated n'a été observé dans l'audit précédent. Cela bloque l'accès API direct pour ces rôles, mais doit rester documenté.
 - Les annonces sont lisibles par tous les utilisateurs authentifiés, y compris les comptes qui pourraient être suspendus mais dont la session reste valide. L'accès est en lecture seule pour les joueurs selon les privilèges directs observés. Évaluer si la suspension doit couper immédiatement cette lecture.
 - Aucun changement RLS, Storage, grant ou donnée effectué. Les constats sont basés sur les policies et privilèges déclarés, pas sur des essais d'accès avec plusieurs comptes.
+
+### Fonctions automatiques et rappels — 28 décembre 2026
+- Inspection des définitions de `apply_forfeits()`, `auto_confirm_scores()`, `send_match_reminders()` et `contains_banned_word()`. Les tâches automatiques examinées ne sont pas exécutables par anon/authenticated.
+- `apply_forfeits()` détermine la présence d'un joueur à partir de l'existence d'au moins un message envoyé dans le chat du match. C'est une règle métier à confirmer : un message prouve une interaction dans l'application, pas nécessairement que le match a été joué. Aucun changement appliqué.
+- `auto_confirm_scores()` valide automatiquement les scores en attente après le délai configuré. Le comportement dépend du paramètre et doit être testé avec des scénarios de contestation/absence avant toute mise en service fonctionnelle.
+- `send_match_reminders()` vérifie les rappels existants avant insertion. Une clé primaire composite unique sur `(match_id, kind)` empêche les doublons persistants même en cas de concurrence. Le comportement en cas de conflit concurrent mérite un test, mais l'intégrité est protégée par l'index unique.
+- `match_reminders` a RLS activé sans policy ; les utilisateurs API n'ont pas de droits directs observés. La fonction privilégiée insère les rappels côté serveur.
+- Aucun changement de fonction, de contrainte, de planification ou de donnée effectué.
