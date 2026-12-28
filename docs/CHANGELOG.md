@@ -20,3 +20,10 @@ Pour chaque nouvelle entrée, préciser :
 - commit GitHub si disponible.
 
 Ne consigner que les changements réellement effectués. Ne pas confondre une proposition avec une modification.
+
+## 28 décembre 2026 — Renouvellement de session (branche de travail)
+- Ajout d'un renouvellement mutualisé du jeton : les requêtes concurrentes partageant le même refresh token attendent une seule requête Auth.
+- Un résultat de renouvellement ancien ne peut plus restaurer une session après déconnexion ni écraser une nouvelle connexion.
+- Le changement reste isolé sur `feature/auth-refresh-single-flight`, sans modification de `main` ni des paramètres Supabase.
+- Tests locaux simulés : 4 appels concurrents = 1 renouvellement ; déconnexion pendant renouvellement ; nouvelle connexion pendant un ancien renouvellement. Tous réussis.
+- À compléter : test navigateur réel, erreur réseau et rejet Auth, avant fusion.
