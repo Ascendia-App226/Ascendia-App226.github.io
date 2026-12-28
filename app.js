@@ -1154,7 +1154,7 @@
         } else {
           standings.forEach(function (r, i) {
             body.appendChild(el('div', { class: 'item' },
-              el('div', { class: 'row-between' },
+              el('div', { class: 'row-actions' },
                 el('div', { class: 't', text: (i + 1) + '. ' + r.pseudo + (r.player_id === SB.user().id ? ' · Toi' : '') }),
                 el('b', { text: String(r.points) + ' pts' })),
               el('div', { class: 'd', text: r.played + ' MJ · ' + r.wins + ' V · ' + r.draws + ' N · ' + r.losses + ' D · Diff. ' + r.goal_diff })));
@@ -1195,7 +1195,7 @@
           body.appendChild(el('div', { class: 'item' },
             el('div', { class: 'row-between' },
               el('div', { class: 't', text: 'Journée ' + m.round }),
-              el('span', { class: 'badge', text: status })),
+              el('span', { class: 'tag', text: status })),
             el('div', { class: 'name', text: 'vs ' + ((opponent && opponent.pseudo) || 'Adversaire') }),
             el('div', { class: 't', text: score }),
             el('div', { class: 'd', text: 'Date limite : ' + fmtDate(m.deadline_at) })));
