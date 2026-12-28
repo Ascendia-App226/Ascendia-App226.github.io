@@ -80,8 +80,8 @@ L'historique Supabase expose 11 versions de migration (`20261222155038` à `2026
 - Le commit documentaire ultérieur ne modifie ni le code applicatif ni les tests.
 - Rendu réel sur Android : toujours en attente.
 
-| UI-SEASON-01 | Interface | Détection automatique des fêtes et événements datés | En attente CI | Test statique du script embarqué |
-| UI-SEASON-02 | Interface | Un décor distinct pour chaque événement | En attente CI | Test statique CSS |
-| UI-SEASON-03 | Accessibilité | Décor non interactif et animation désactivable | En attente CI | Test statique CSS ; appareil réel à tester |
+| UI-EVENT-01 | Interface | Détection automatique des fêtes et événements datés | Réussi dans GitHub Actions | Test statique du script embarqué |
+| UI-EVENT-02 | Interface | Un décor distinct pour chaque événement | Réussi dans GitHub Actions | Test statique CSS |
+| UI-EVENT-03 | Accessibilité | Décor non interactif et animation désactivable | Réussi dans GitHub Actions | Test statique CSS ; appareil réel à tester |
 
-| UI-EVENT-04 | Interface | Retour au thème neutre hors événement | Ajouté, CI à confirmer | Test statique |
+| UI-EVENT-04 | Interface | Retour au thème neutre hors événement | Réussi dans GitHub Actions | Test statique |
