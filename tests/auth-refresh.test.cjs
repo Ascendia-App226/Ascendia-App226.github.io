@@ -165,3 +165,28 @@ test('un ancien refresh refusé ne supprime pas la nouvelle session', async () =
   assert.equal(SB.hasSession(), true);
   assert.equal(SB.user().id, 'b');
 });
+
+test('un ancien logout ne déconnecte pas un compte connecté entre-temps', async () => {
+  const logoutGate = deferred();
+  const session = { access_token: 'old-a', refresh_token: 'r-a', expires_at: 3600, user: { id: 'a' } };
+  const { SB } = loadClient(session, async (url, options) => {
+    if (String(url).includes('/auth/v1/logout')) {
+      assert.equal(options.token, 'old-a');
+      await logoutGate.promise;
+      return response({});
+    }
+    if (String(url).includes('grant_type=password')) {
+      return response({ access_token: 'new-b', refresh_token: 'r-b', expires_in: 3600, user: { id: 'b' } });
+    }
+    return response([]);
+  });
+
+  const logout = SB.signOut();
+  await Promise.resolve();
+  await SB.signIn('b@example.test', 'password');
+  logoutGate.resolve();
+  await logout;
+
+  assert.equal(SB.hasSession(), true);
+  assert.equal(SB.user().id, 'b');
+});
