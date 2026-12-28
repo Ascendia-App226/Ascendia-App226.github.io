@@ -68,3 +68,13 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - Leur exécution par `anon` permet néanmoins des appels automatisés répétés hors du parcours normal et donc l'énumération de pseudos ou de codes.
 - Piste de correction à évaluer : validation côté serveur avec limitation de débit et protection anti-automatisation, tout en conservant une expérience d'inscription utilisable. Ne pas simplement retirer l'accès anon sans remplacer le parcours, car le formulaire appelle ces RPC avant authentification.
 - Aucun changement de privilège ou de fonction n'a été appliqué.
+
+## Revue complémentaire des RPC SECURITY DEFINER — 28 décembre 2026
+- Inventaire en lecture seule : 38 fonctions `SECURITY DEFINER` dans le schéma public.
+- Les fonctions d'arrière-plan (`apply_forfeits`, `auto_confirm_payouts`, `auto_confirm_scores`, `send_match_reminders`) ne sont pas exécutables par `anon` ni `authenticated` selon les privilèges SQL observés.
+- Les RPC de match examinées (`request_extension`, `accept_extension`, `decline_extension`, `submit_score`, `confirm_score`, `dispute_score`, `send_match_message`, `confirm_payout_received`, `report_payout_missing`, `choose_leftover_option`, `decline_promotion`) vérifient l'authentification et/ou l'appartenance de la ligne à `auth.uid()`. Les opérations de décision organisateur (`resolve_dispute`) vérifient `is_organizer()`.
+- `send_match_message` vérifie le statut actif, la longueur, les mots interdits et une limite de 20 messages par minute.
+- `my_pools` ne renvoie que les pools associés à `auth.uid()`; `pool_standings` vérifie que la poule appartient au joueur ou que l'appelant est organisateur.
+- Aucun contournement d'autorisation évident n'a été identifié dans les définitions inspectées. Cela ne constitue pas une preuve formelle : tests d'accès croisés avec deux comptes dédiés et revue des fonctions internes encore nécessaires.
+- Le point d'exposition le plus clair reste l'exécution anonyme de `pseudo_available` et `referral_code_valid`, documentée ci-dessus.
+- Aucun changement de base ni de privilège n'a été effectué.
