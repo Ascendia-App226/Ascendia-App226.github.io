@@ -23,3 +23,11 @@ test('les animations respectent la préférence de réduction du mouvement', () 
   assert.match(theme, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(theme, /transition-duration: \.01ms !important/);
 });
+
+test('les couleurs de lancement et de la PWA correspondent au thème', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const manifest = await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8');
+  assert.match(html, /name="theme-color" content="#11152F"/);
+  assert.match(manifest, /"background_color": "#11152F"/);
+  assert.match(manifest, /"theme_color": "#11152F"/);
+});
