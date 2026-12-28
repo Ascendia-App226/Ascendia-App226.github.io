@@ -128,3 +128,12 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - À l'inverse, `submit_score` et `send_match_message` vérifient explicitement `profiles.status = 'active'`.
 - Cette liste remplace la formulation plus générale précédente : les cinq fonctions nommées sont les cas confirmés dans les définitions consultées. L'impact réel dépend du maintien ou de la révocation des sessions après suspension ; aucun essai d'appel avec un compte suspendu n'a été effectué.
 - Aucun correctif ni appel RPC de mutation n'a été exécuté.
+
+
+### Complément audit RPC et schéma public — 28 décembre 2026
+- Nouvelle lecture des droits PostgreSQL : `anon`, `authenticated` et `service_role` ont USAGE sur `public` mais aucun n'a le privilège CREATE. Seul `postgres` peut créer dans ce schéma.
+- Les RPC de match examinées sont exécutables par `authenticated` mais pas par `anon`. L'accès est donc réservé aux sessions authentifiées, puis contrôlé dans le corps de chaque fonction.
+- Les sept fonctions joueur de match recensées vérifient toutes `auth.uid()` et l'appartenance au match. Cinq ne vérifient pas explicitement que le profil est actif : `accept_extension`, `confirm_score`, `decline_extension`, `dispute_score` et `request_extension`. Deux vérifient le statut actif : `submit_score` et `send_match_message`.
+- La liste précédente est confirmée par une requête ciblée sur les définitions actuelles. L'exposition EXECUTE à `authenticated` n'est pas à elle seule une faille : l'identité, l'appartenance et les validations internes restent essentielles. Le point à corriger en priorité est la cohérence du contrôle de suspension.
+- Les fonctions `SECURITY DEFINER` examinées fixent `search_path=public`. La documentation Supabase recommande `search_path=''` et des noms de tables/fonctions qualifiés. L'absence de CREATE pour les rôles API réduit le risque de substitution d'objets par un utilisateur ordinaire, mais ne remplace pas cette défense en profondeur.
+- Aucune mutation SQL, modification de privilège, appel RPC métier ou changement de production n'a été effectué.
