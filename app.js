@@ -480,8 +480,14 @@
       return r;
     },
     signOut: async function () {
-      try { if (session) await raw('/auth/v1/logout', { method: 'POST', token: session.access_token }); } catch (e) { /* ignoré */ }
-      save(null);
+      var sessionAtStart = session;
+      try {
+        if (sessionAtStart) {
+          await raw('/auth/v1/logout', { method: 'POST', token: sessionAtStart.access_token });
+        }
+      } catch (e) { /* ignoré */ }
+      /* Un ancien logout ne doit pas déconnecter un compte connecté entre-temps. */
+      if (session === sessionAtStart) save(null);
     },
 
     select: function (table, query) {
