@@ -20,7 +20,7 @@
 | CI-MC-02 | Centre de matchs | Mes matchs filtre les deux côtés sur l'utilisateur connecté | Réussi dans la suite Node | Test statique, pas un test RLS |
 | CI-MC-03 | Centre de matchs | Relations de profils liées aux clés étrangères réelles | Réussi dans la suite Node | Test statique |
 | CI-MC-04 | Centre de matchs | Les deux vues ne contiennent pas d'appel d'écriture Supabase | Réussi dans la suite Node | Test statique, périmètre limité au bloc testé |
-| CI-JS-01 | Frontend | Vérification de syntaxe node --check app.js | Réussi dans une exécution CI antérieure | À relancer après toute modification du code applicatif |
+| CI-JS-01 | Frontend | Vérification de syntaxe node --check app.js | Réussi sur la tête actuelle de la PR #8 (9c07a500) | À relancer après toute modification du code applicatif |
 
 ## Vérifications de sécurité en lecture seule
 
@@ -58,3 +58,13 @@
 | SEC-08 | Privilèges PostgreSQL | anon/authenticated/service_role n'ont pas CREATE sur public ; seuls postgres l'a | Confirmé par requête SQL en lecture seule |
 | SEC-09 | RPC match | Les sept RPC joueur vérifient auth.uid() et l'appartenance au match ; cinq n'ont pas de contrôle explicite du statut actif | Confirmé par lecture des définitions ; impact runtime à tester |
 | SEC-10 | SECURITY DEFINER | search_path=public observé sur les fonctions examinées | Durcissement recommandé ; pas une exploitation démontrée, CREATE public refusé aux rôles API |
+
+
+## État des PR et de la CI — 28 décembre 2026
+
+| PR | Commit de tête contrôlé | Exécution GitHub Actions | État PR |
+|---|---|---|---|
+| #7 Service worker v5 | `34b48e3568c35aded68ab82fddec99632d537d4c` | `52372316831` : succès | Ouverte, brouillon, non fusionnée |
+| #8 Centre de matchs | `9c07a50074403222aee4e2d48a6be232373c5e67` | `52379521761` : succès, syntaxe et tests Node réussis | Ouverte, brouillon, non fusionnée |
+
+L'historique Supabase expose 11 versions de migration (`20261222155038` à `20261227102600`). Les fichiers SQL correspondants n'ont pas été retrouvés dans le dépôt consulté : la comparaison complète entre migrations et schéma courant reste non effectuée.
