@@ -37,3 +37,12 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] Exclure les réponses opaques du cache dynamique et tolérer les erreurs d'écriture cache.
 - [x] Invalider l'ancien cache via `asc-v5`.
 - [ ] Tester l'installation, la mise à jour du worker et le mode avion sur Android réel.
+
+
+## Audit RPC et tests reproductibles
+- [x] Comparer les noms des RPC utilisées par le frontend principal au schéma Supabase actuel.
+- [x] Vérifier en lecture seule les contrôles d'autorisation des principales RPC sensibles examinées.
+- [x] Ajouter des tests Node versionnés pour le service worker et un workflow CI dans la PR #7.
+- [ ] Confirmer l'exécution CI de la PR #7.
+- [ ] Reconstituer ou retrouver les 11 fichiers SQL de migration pour permettre une comparaison détaillée avec la base.
+- [ ] Étudier la limitation anti-énumération de `pseudo_available` et `referral_code_valid`.
