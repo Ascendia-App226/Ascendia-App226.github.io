@@ -16,7 +16,7 @@ test('les routes Ma poule et Mes matchs existent', () => {
 test('Mes matchs filtre les deux côtés sur le joueur connecté', () => {
   assert.match(block, /var uid = SB\.user\(\)\.id/);
   assert.ok(block.includes("&or=(player_a.eq.' + uid + ',player_b.eq.' + uid + ')"));
-  assert.ok(block.includes('&pool_id=eq.' + entry.pool_id'));
+  assert.ok(block.includes("&pool_id=eq.' + entry.pool_id +"));
 });
 
 test('les relations des profils adverses utilisent les contraintes réelles', () => {
