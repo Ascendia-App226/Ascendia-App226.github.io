@@ -22,7 +22,7 @@ Cette matrice distingue les vérifications statiques effectuées des essais qui 
 | S-12 | Auth détaillée | Non testé | Paramètres non exposés par les outils utilisés |
 
 
-| S-13 | Tests automatisés versionnés | Ajoutés dans la PR #7 | `tests/service-worker.test.mjs` et workflow GitHub Actions ajoutés; exécution CI à confirmer. |
+| S-13 | Tests automatisés versionnés | Réussis dans la PR #7 | `tests/service-worker.test.mjs` et workflow GitHub Actions ; exécution du commit corrigé réussie. |
 
 ## Tests à exécuter dans un vrai navigateur
 
