@@ -15,6 +15,7 @@ Matrice de vérifications locales pour les évolutions de session. Les tests sim
 | AUTH-07 | Erreur réseau pendant le refresh | Réussi | Test Node : la session est conservée |
 | AUTH-08 | Erreur Auth 5xx | Réussi | Test Node : la session est conservée |
 | AUTH-09 | Ancien refresh refusé après une nouvelle connexion | À exécuter | Test Node ajouté, CI à confirmer |
+| AUTH-10 | Ancien logout terminé après une nouvelle connexion | À exécuter | Test Node ajouté, CI à confirmer |
 
 Les tests AUTH-01 à AUTH-04 et AUTH-06 à AUTH-08 valident la logique isolément, pas l'intégration complète avec Supabase Auth.
 
