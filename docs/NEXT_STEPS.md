@@ -30,3 +30,10 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 
 ## Limites
 Les tâches de cette liste ne constituent pas une autorisation de mettre en service des mécanismes de paiement, d'inscription payante ou de récompenses. Les aspects réglementaires, d'âge, financiers et de protection des utilisateurs nécessitent des validations appropriées distinctes.
+
+## Correctif service worker v5
+- [x] Ne pas mettre en cache les réponses HTTP en erreur.
+- [x] Réserver le fallback HTML aux navigations.
+- [x] Exclure les réponses opaques du cache dynamique et tolérer les erreurs d'écriture cache.
+- [x] Invalider l'ancien cache via `asc-v5`.
+- [ ] Tester l'installation, la mise à jour du worker et le mode avion sur Android réel.
