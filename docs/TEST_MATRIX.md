@@ -1,0 +1,55 @@
+# Ascendia — Matrice de vérification
+
+État consolidé le 28 décembre 2026. « Réussi » signifie qu'un résultat automatisé ou une lecture ciblée a été observé. Cela ne signifie pas que le parcours complet a été validé en production.
+
+## Tests automatisés
+
+| ID | Domaine | Vérification | Résultat observé | Limite |
+|---|---|---|---|---|
+| CI-SW-01 | Service worker | Réponses 404 non mises en cache | Réussi dans la suite Node | Cache API simulée |
+| CI-SW-02 | Service worker | Réponses 200 mises en cache selon les règles | Réussi dans la suite Node | Cache API simulée |
+| CI-SW-03 | Service worker | CSS absent hors ligne ne reçoit pas le fallback HTML | Réussi dans la suite Node | Simulation locale |
+| CI-SW-04 | Service worker | JS absent hors ligne ne reçoit pas le fallback HTML | Réussi dans la suite Node | Simulation locale |
+| CI-SW-05 | Service worker | Navigation hors ligne utilise le fallback prévu | Réussi dans la suite Node | Simulation locale |
+| CI-SW-06 | Service worker | Requêtes Supabase exclues du cache | Réussi dans la suite Node | Simulation locale |
+| CI-SW-07 | Service worker | Requêtes POST exclues du cache | Réussi dans la suite Node | Simulation locale |
+| CI-SW-08 | Service worker | Réponse opaque non mise en cache | Réussi dans GitHub Actions | Simulation locale |
+| CI-SW-09 | Service worker | Échec d'écriture Cache API ne bloque pas la réponse réseau | Réussi dans GitHub Actions | Simulation locale |
+| CI-SW-10 | Service worker | URL Google Fonts contenant supabase.co traitée comme Google Fonts | Réussi dans GitHub Actions | Simulation locale |
+| CI-MC-01 | Centre de matchs | Routes Ma poule et Mes matchs présentes | Réussi dans la suite Node | Test statique du code |
+| CI-MC-02 | Centre de matchs | Mes matchs filtre les deux côtés sur l'utilisateur connecté | Réussi dans la suite Node | Test statique, pas un test RLS |
+| CI-MC-03 | Centre de matchs | Relations de profils liées aux clés étrangères réelles | Réussi dans la suite Node | Test statique |
+| CI-MC-04 | Centre de matchs | Les deux vues ne contiennent pas d'appel d'écriture Supabase | Réussi dans la suite Node | Test statique, périmètre limité au bloc testé |
+| CI-JS-01 | Frontend | Vérification de syntaxe node --check app.js | Réussi dans une exécution CI antérieure | À relancer après toute modification du code applicatif |
+
+## Vérifications de sécurité en lecture seule
+
+| ID | Domaine | Résultat observé | Statut |
+|---|---|---|---|
+| SEC-01 | RLS | RLS activé sur les 18 tables publiques examinées | Confirmé par inspection |
+| SEC-02 | RPC publiques | pseudo_available et referral_code_valid exécutables par anon | Exposition confirmée ; impact à limiter sans casser l'inscription |
+| SEC-03 | Statut joueur | Plusieurs RPC de match ne vérifient pas explicitement profiles.status = active | À tester avec un compte suspendu autorisé |
+| SEC-04 | Sessions | Session frontend stockée dans localStorage | Confirmé par inspection statique |
+| SEC-05 | Refresh token | Risque de renouvellements concurrents identifié | Hypothèse à reproduire |
+| SEC-06 | Migrations | 11 versions enregistrées côté Supabase, sources SQL non retrouvées dans le dépôt consulté | Comparaison non faite |
+| SEC-07 | Auth | Paramètres Auth détaillés non accessibles avec les outils utilisés | Non vérifié |
+
+## Tests manuels encore requis
+
+| ID | Domaine | Action nécessaire | État |
+|---|---|---|---|
+| MAN-01 | PWA | Installer depuis Chrome sur Android et vérifier le lancement | En attente |
+| MAN-02 | Hors ligne | Charger le site, couper le réseau, vérifier les vues et ressources disponibles | En attente |
+| MAN-03 | Centre de matchs | Tester Ma poule et Mes matchs avec deux comptes de test autorisés | En attente |
+| MAN-04 | Autorisations | Vérifier l'accès aux données entre deux comptes et deux rôles dans un environnement de test | En attente |
+| MAN-05 | Suspension | Vérifier qu'un compte suspendu ne peut plus effectuer d'action protégée | En attente |
+| MAN-06 | Public | Vérifier l'accès réel au site et les ressources depuis un navigateur | En attente |
+| MAN-07 | Restauration | Exécuter un exercice documenté de restauration de sauvegarde | En attente |
+
+## Règles de preuve
+
+- Ne pas transformer un test statique en preuve de sécurité runtime.
+- Ne pas présenter une simulation Node comme un test Android ou navigateur réel.
+- Ne pas marquer un test manuel comme réussi sans résultat observable.
+- Ne jamais inclure de jeton, secret, identifiant personnel, numéro de téléphone ou capture contenant des données privées.
+- Les tests d'accès croisés doivent utiliser des comptes de test autorisés et des données non sensibles.
