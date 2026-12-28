@@ -30,3 +30,12 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Correctif du service worker préparé sur maintenance/sw-cache-success-only, avec vérification response.ok avant mise en cache.
 - Pull request brouillon #1 ouverte, non fusionnée et non déployée : https://github.com/Ascendia-App226/Ascendia-App226.github.io/pull/1
 - Tests réels Android, navigateur, photo et multi-compte non réalisés.
+
+
+## 28 décembre 2026 — Correctif PWA (branche de maintenance)
+- Passage du cache du service worker de `asc-v4` à `asc-v5` afin d'écarter les anciennes entrées éventuellement erronées.
+- Mise en cache uniquement des réponses HTTP réussies et non opaques ; les erreurs de cache ne bloquent pas une réponse réseau valide.
+- Le fallback `index.html` est désormais réservé aux navigations. Une ressource absente hors ligne ne reçoit plus du HTML à la place de son CSS/JavaScript.
+- Les requêtes Supabase et les méthodes autres que GET restent hors cache.
+- Tests automatisés avec mocks Node : 404 non mis en cache, 200 mis en cache, CSS disponible hors ligne, ressource JS absente en erreur réseau, navigation de secours, contournement Supabase et POST non intercepté. Tous réussis.
+- Test réel sur navigateur Android et mode avion encore à effectuer.
