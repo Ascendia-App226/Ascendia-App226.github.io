@@ -35,7 +35,7 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] Reproduire le risque de renouvellements simultanés : 3 appels concurrents provoquaient 3 requêtes de refresh dans l'ancienne logique.
 - [x] Mutualiser les renouvellements par refresh token sur une branche dédiée.
 - [x] Empêcher un ancien renouvellement de restaurer une session déconnectée ou d'écraser une nouvelle connexion.
-- [ ] Tester les erreurs réseau et les refus Auth dans un navigateur.
+- [x] Tester les erreurs réseau et les refus Auth avec les tests Node/GitHub Actions (simulation, pas navigateur réel).
 - [ ] Tester la connexion, l'expiration et la déconnexion sur Android avant fusion.
 
 
@@ -43,5 +43,5 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] Isoler les promesses de renouvellement par refresh token.
 - [x] Ajouter des tests Node reproductibles pour les scénarios de concurrence et d'erreur.
 - [x] Ajouter l'exécution automatique des tests dans GitHub Actions.
-- [ ] Vérifier le résultat du workflow sur la PR #6.
+- [x] Vérifier le workflow GitHub Actions sur la PR #6 : 8 tests réussis, 0 échec.
 - [ ] Effectuer les essais navigateur Android et Auth réel avant toute fusion.
