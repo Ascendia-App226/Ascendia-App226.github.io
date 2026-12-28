@@ -1,5 +1,5 @@
 /* Ascendia - service worker : lance l'appli vite et garde l'essentiel hors connexion */
-var CACHE = 'asc-v4';
+var CACHE = 'asc-v5';
 var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'logo.png', 'icon-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', function (e) {
@@ -12,38 +12,51 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+function cacheSuccessfulResponse(request, response) {
+  if (!response.ok || response.type === 'opaque') return Promise.resolve(response);
+
+  var copy = response.clone();
+  return caches.open(CACHE)
+    .then(function (cache) { return cache.put(request, copy); })
+    .catch(function () {
+      /* Une erreur de cache ne doit pas bloquer une réponse réseau valide. */
+    })
+    .then(function () { return response; });
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
+
   var url = new URL(req.url);
-  if (url.hostname.indexOf('supabase.co') >= 0) return; /* jamais de cache sur les données */
+  var isSupabase = url.hostname === 'supabase.co' || url.hostname.endsWith('.supabase.co');
+  if (isSupabase) return; /* jamais de cache sur les données Supabase */
 
   if (url.origin === location.origin) {
-    /* réseau d'abord (mises à jour immédiates), cache en secours */
+    /* Réseau d'abord, cache en secours. Le HTML de secours est réservé aux navigations. */
     e.respondWith(
-      fetch(req).then(function (res) {
-        /* Ne jamais conserver une réponse HTTP en erreur (404, 500, etc.). */
-        if (res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return caches.match(req).then(function (r) { return r || caches.match('index.html'); }); })
+      fetch(req)
+        .then(function (res) { return cacheSuccessfulResponse(req, res); })
+        .catch(function () {
+          return caches.match(req).then(function (cached) {
+            if (cached) return cached;
+            if (req.mode === 'navigate') return caches.match('./index.html');
+            return Response.error();
+          });
+        })
     );
     return;
   }
 
-  /* polices : cache d'abord */
-  if (url.hostname.indexOf('fonts.g') >= 0) {
-    e.respondWith(caches.match(req).then(function (hit) {
-      return hit || fetch(req).then(function (res) {
-        /* Les polices ne sont mises en cache qu'après une réponse réussie. */
-        if (res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      });
-    }));
+  /* Polices Google : cache d'abord, puis réseau. */
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    e.respondWith(
+      caches.match(req).then(function (hit) {
+        if (hit) return hit;
+        return fetch(req).then(function (res) {
+          return cacheSuccessfulResponse(req, res);
+        });
+      })
+    );
   }
 });
