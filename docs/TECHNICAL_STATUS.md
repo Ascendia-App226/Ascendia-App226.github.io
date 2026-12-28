@@ -51,3 +51,11 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - La réponse ne met à jour la session que si le refresh token est toujours celui de la session active. Cela évite qu'une réponse retardée rétablisse une session après déconnexion ou écrase une nouvelle connexion.
 - Tests simulés réussis pour les appels concurrents, la déconnexion pendant le refresh et le changement de compte pendant un refresh.
 - Aucun test réel Auth/Supabase ni navigateur Android effectué. Branche non fusionnée.
+
+
+## Revue complémentaire du renouvellement — 28 décembre 2026
+- Défaut repéré dans la première version de la PR : une variable globale de promesse pouvait faire attendre à une session la requête de renouvellement d'une autre session.
+- Correction appliquée sur `feature/auth-refresh-single-flight` : registre de promesses distinct par refresh token ; chaque appel attend désormais la promesse associée à son propre jeton.
+- Ajout d'un test Node reproductible pour les appels concurrents, le changement de session pendant un refresh, les erreurs réseau et les refus Auth 4xx.
+- Ajout d'un workflow GitHub Actions pour exécuter ces tests. Résultat d'exécution à confirmer.
+- Aucun changement sur `main`, aucune modification de configuration Supabase.
