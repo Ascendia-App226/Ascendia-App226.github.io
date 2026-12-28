@@ -25,3 +25,10 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Ajout des vues joueur en lecture seule `Ma poule` et `Mes matchs` sur une branche issue du `main` courant.
 - La requête `Mes matchs` filtre explicitement les lignes où le joueur connecté est `player_a` ou `player_b`, en plus du filtre de poule.
 - Contrôles navigateur, relations PostgREST et affichage Android encore à effectuer ; aucune donnée de production modifiée.
+
+## 28 décembre 2026 — Vérifications du centre de matchs
+- Ajout d'un workflow GitHub Actions dédié : `node --check app.js` et tests Node du centre de matchs.
+- Exécution CI du commit `9d1ac4ca7c0fac8cae8b72577911fd3df864183e` : succès ; analyse syntaxique et 4 tests de régression réussis.
+- Vérification en lecture seule du schéma Supabase : les deux contraintes `matches_player_a_fkey` et `matches_player_b_fkey` existent et pointent vers `profiles(id)`.
+- Point de sécurité à ne pas confondre : la politique RLS `matches_read` autorise aussi les membres d'une même poule via `my_pools()`. Le filtre de `Mes matchs` limite l'affichage côté application, mais ne constitue pas une isolation RLS des matchs entre membres d'une poule.
+- Les essais avec deux sessions réelles et le rendu Android restent à faire. Aucun changement de politique RLS ni de données Supabase.
