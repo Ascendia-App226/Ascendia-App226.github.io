@@ -51,3 +51,10 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - La révocation simple d'anon risquerait de casser le parcours actuel ; une correction doit adapter le flux d'inscription et conserver la validation serveur.
 - Aucun changement SQL, Auth ou frontend effectué. Analyse consignée dans `docs/TECHNICAL_STATUS.md`.
 - Commit précédent de documentation sur l'audit poules/classements : `07f3c0a4f5bb491979559a99c657ed62529d888c`.
+
+## 28 décembre 2026 — Revue des RPC de match
+- Inspection des fonctions de score, litige, report, messagerie et administration de statut.
+- Contrôles d'appartenance au match et d'organisateur présents dans les fonctions examinées.
+- Incohérence documentée : certaines RPC de match mutantes ne revérifient pas le statut actif du compte, contrairement à `submit_score` et `send_match_message`. Risque conditionnel si une session reste valide après suspension.
+- Correction proposée à l'étude : vérification serveur du statut dans toutes les RPC joueur concernées, puis tests avec comptes actifs/suspendus/non authentifiés.
+- Aucun changement SQL ou production. Détail dans `docs/TECHNICAL_STATUS.md`.
