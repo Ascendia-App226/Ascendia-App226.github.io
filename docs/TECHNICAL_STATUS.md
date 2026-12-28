@@ -44,3 +44,10 @@
 
 ## Règle de mise à jour
 Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, les limites et les corrections confirmées. Supprimer ou marquer obsolète un constat uniquement après vérification.
+
+## Renouvellement de session — branche `feature/auth-refresh-single-flight`
+- Le code initial pouvait déclencher plusieurs appels `grant_type=refresh_token` lorsque plusieurs requêtes arrivaient pendant la fenêtre d'expiration. Un test simulé a reproduit 3 appels pour 3 requêtes simultanées.
+- Une correction dédiée mutualise la requête en cours par refresh token.
+- La réponse ne met à jour la session que si le refresh token est toujours celui de la session active. Cela évite qu'une réponse retardée rétablisse une session après déconnexion ou écrase une nouvelle connexion.
+- Tests simulés réussis pour les appels concurrents, la déconnexion pendant le refresh et le changement de compte pendant un refresh.
+- Aucun test réel Auth/Supabase ni navigateur Android effectué. Branche non fusionnée.
