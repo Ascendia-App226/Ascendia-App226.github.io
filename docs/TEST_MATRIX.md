@@ -85,10 +85,10 @@ L'historique Supabase expose 11 versions de migration (`20261222155038` à `2026
 
 | ID | Domaine | Vérification | État |
 |---|---|---|---|
-| AUTH-REFRESH-01 | Auth frontend | Plusieurs appels simultanés dans un onglet partagent un seul renouvellement | Test ajouté ; CI en attente |
-| AUTH-REFRESH-02 | Auth multi-onglets | Le verrou Web Locks sérialise les renouvellements et le second onglet relit la session mise à jour | Test ajouté ; CI en attente |
-| AUTH-REFRESH-03 | Auth multi-onglets | Une session déjà renouvelée est réutilisée sans nouvel appel réseau | Test ajouté ; CI en attente |
-| AUTH-REFRESH-04 | Auth multi-onglets | Une rotation concurrente en échec ne détruit pas une session récente et valide | Test ajouté ; CI en attente |
+| AUTH-REFRESH-01 | Auth frontend | Plusieurs appels simultanés dans un onglet partagent un seul renouvellement | Réussi dans CI `52393693403` |
+| AUTH-REFRESH-02 | Auth multi-onglets | Le verrou Web Locks sérialise les renouvellements et le second onglet relit la session mise à jour | Réussi dans CI `52393693403` |
+| AUTH-REFRESH-03 | Auth multi-onglets | Une session déjà renouvelée est réutilisée sans nouvel appel réseau | Réussi dans CI `52393693403` |
+| AUTH-REFRESH-04 | Auth multi-onglets | Une rotation concurrente en échec ne détruit pas une session récente et valide | Réussi dans CI `52393693403` |
 | AUTH-REFRESH-05 | Compatibilité navigateur | Sans Web Locks, vérifier le repli et documenter l'absence de verrou inter-onglets garanti | À tester sur navigateur réel |
 
 La couverture automatisée est lancée sur la branche dédiée `fix/auth-refresh-coordination`. Elle ne remplace pas les essais multi-onglets réels.
