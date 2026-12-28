@@ -1,0 +1,25 @@
+name: Auth refresh tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'tests/auth-refresh.test.cjs'
+      - '.github/workflows/auth-refresh-tests.yml'
+  push:
+    branches: [feature/auth-refresh-single-flight]
+    paths:
+      - 'app.js'
+      - 'tests/auth-refresh.test.cjs'
+      - '.github/workflows/auth-refresh-tests.yml'
+
+jobs:
+  auth-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/auth-refresh.test.cjs
