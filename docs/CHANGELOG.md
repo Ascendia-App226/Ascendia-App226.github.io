@@ -20,3 +20,9 @@ Pour chaque nouvelle entrée, préciser :
 - commit GitHub si disponible.
 
 Ne consigner que les changements réellement effectués. Ne pas confondre une proposition avec une modification.
+
+## 28 décembre 2026 — Reprise technique
+- Ajout sur branche dédiée de deux vues joueur en lecture seule : `Ma poule` (classement via `pool_standings`) et `Mes matchs` (journées, adversaire, score et échéance).
+- Les vues filtrent d'abord la saison dont le statut est `playing` et n'exposent aucune action d'écriture.
+- Contrôle syntaxique JavaScript par analyse V8 réussi. Les tests d'interface et les requêtes en session réelle restent à effectuer.
+- Le correctif du service worker reste séparé sur `maintenance/sw-cache-success-only`, non fusionné et non validé sur navigateur.
