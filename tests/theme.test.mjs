@@ -31,3 +31,9 @@ test('les couleurs de lancement et de la PWA correspondent au thème', async () 
   assert.match(manifest, /"background_color": "#11152F"/);
   assert.match(manifest, /"theme_color": "#11152F"/);
 });
+
+test('les contrôles de formulaire utilisent aussi la palette indigo et perle', () => {
+  assert.match(css, /\.input::placeholder\s*\{[^}]*rgba\(236, 238, 245, 0\.48\)/);
+  assert.match(css, /\.check input\s*\{[^}]*accent-color: #DDE2F0/);
+  assert.doesNotMatch(css, /rgba\(243, 233, 220, 0\.4\)|accent-color: #F3E9DC/);
+});
