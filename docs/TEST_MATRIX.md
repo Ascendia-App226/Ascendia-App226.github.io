@@ -95,3 +95,10 @@ Contrôle en lecture seule du code `app.js` sur `main` et des fonctions PostgreS
 - Aucun changement de schéma, de données ou de configuration Supabase n'a été effectué.
 
 Ce contrôle confirme l'existence et certains contrôles d'accès des fonctions examinées. Il ne remplace pas des tests avec des sessions réelles distinctes ni une revue exhaustive de toutes les fonctions SECURITY DEFINER.
+
+## Revue SQL des RPC SECURITY DEFINER — 28 décembre 2026
+- [x] Inventorier les 38 fonctions SECURITY DEFINER du schéma public.
+- [x] Vérifier les privilèges anon/authenticated pour ces fonctions.
+- [x] Examiner les définitions des principales RPC joueur, match, classement et organisateur.
+- [ ] Tester les autorisations croisées avec deux comptes de test dédiés.
+- [ ] Revoir séparément les fonctions internes appelées par les RPC et les tâches planifiées.
