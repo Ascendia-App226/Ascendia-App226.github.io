@@ -25,6 +25,7 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 - [ ] Établir une stratégie de sauvegarde et de restauration vérifiable.
 - [ ] Documenter les environnements et la procédure de déploiement.
 - [ ] Évaluer MFA et la sécurité des comptes organisateurs.
+- [ ] Reproduire le risque de renouvellement concurrent des sessions observé dans `app.js`, puis concevoir un correctif multi-onglets avant de modifier le mécanisme.
 - [ ] Documenter la surveillance et la gestion des incidents.
 
 ## Conditions avant toute modification
@@ -44,3 +45,13 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] Historique Supabase relu : 11 migrations enregistrées, de `20261222155038` à `20261227102600`. Les sources SQL ne sont toujours pas présentes dans l'arborescence GitHub consultée, donc la comparaison complète n'est pas possible.
 - [ ] Tests réels Android, multi-comptes et restauration : toujours en attente d'un appareil, de comptes de test et d'un environnement adapté.
 - Les deux PR restent ouvertes, en brouillon et non fusionnées. Aucun déploiement ni changement Supabase n'a été effectué.
+
+
+## Recontrôle des têtes actuelles — 28 décembre 2026
+- [x] PR #7 — tête `34b48e3568c35aded68ab82fddec99632d537d4c`, workflow `52372316831` : succès.
+- [x] PR #8 — tête `6223bd3ad28a48fa34d2ca287b8134967b5bc2bb`, workflow `52380513797` : succès.
+- [x] PR #9 — tête `c33f8cd2169793093d5347a194e7d8872f38fb57`, workflow `52388569418` : succès.
+- [x] PR #10 — tête `1258e5f9f44d68b86526dbddde8038627d31819b`, workflow `52391914078` : succès.
+- Les quatre PR sont toujours ouvertes, en brouillon et non fusionnées au dernier contrôle.
+- Aucun de ces résultats ne remplace les essais sur Android, les tests multi-comptes ou la validation runtime Supabase.
+- La vérification de l'URL publique par l'outil de consultation n'a pas abouti ; cela ne permet pas de conclure que le site est hors ligne. Le contrôle navigateur réel reste à faire.
