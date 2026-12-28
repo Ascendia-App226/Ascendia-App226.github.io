@@ -248,6 +248,9 @@
 
   Object.assign(T.fr, {
     tab_org: 'Orga',
+    channel_title: 'Chaîne WhatsApp Ascendia',
+    channel_text: 'Nouveautés, sondages et événements : rejoins la chaîne pour ne rien manquer.',
+    channel_btn: 'Rejoindre la chaîne',
     reserve_seat: 'Réserver ma place',
     reserved_pay: 'Place réservée. Paie {amount} FCFA pour la confirmer.',
     pay_how: 'Comment payer',
@@ -277,6 +280,9 @@
   });
   Object.assign(T.en, {
     tab_org: 'Admin',
+    channel_title: 'Ascendia WhatsApp channel',
+    channel_text: 'News, polls and events: join the channel so you miss nothing.',
+    channel_btn: 'Join the channel',
     reserve_seat: 'Reserve my spot',
     reserved_pay: 'Spot reserved. Pay {amount} FCFA to confirm it.',
     pay_how: 'How to pay',
@@ -478,8 +484,9 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.2.1';
+  var VERSION = '0.3.0';
   var EMAIL_DOMAIN = 'ascendia-app226.github.io';
+  var CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9mvim002T2zceiWE2G';
   var t = function (k, v) { return I18N.t(k, v); };
 
   var PSEUDO_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{2,19}$/;
@@ -558,11 +565,16 @@
     Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
     return n;
   }
+  var GEMS = {"ambre":[[-0.22,"32,5 48.8,27.4 49.8,28.9 50.7,30.5 51.5,32.2 52.1,33.9 52.5,35.6 52.8,37.4 53,39.3 53,41.1 52.8,42.9 52.5,44.7 52,46.4 51.4,48.1 50.6,49.8 49.7,51.4 48.6,52.9 47.4,54.3 46.1,55.5 44.7,56.7 43.2,57.7 41.7,58.7 40,59.4 38.3,60 36.5,60.5 34.7,60.8 32.9,61 31.1,61 29.3,60.8 27.5,60.5 25.7,60 24,59.4 22.3,58.7 20.8,57.7 19.3,56.7 17.9,55.5 16.6,54.3 15.4,52.9 14.3,51.4 13.4,49.8 12.6,48.1 12,46.4 11.5,44.7 11.2,42.9 11,41.1 11,39.3 11.2,37.4 11.5,35.6 11.9,33.9 12.5,32.2 13.3,30.5 14.2,28.9 15.2,27.4"],[0.12,"29.5,15.9 41.3,31.6 42,32.7 42.6,33.8 43.1,34.9 43.6,36.1 43.9,37.4 44.1,38.6 44.2,39.9 44.2,41.2 44.1,42.4 43.8,43.7 43.5,44.9 43,46.1 42.5,47.3 41.9,48.4 41.1,49.4 40.3,50.4 39.4,51.3 38.4,52.1 37.4,52.8 36.3,53.5 35.1,54 33.9,54.4 32.7,54.8 31.4,55 30.1,55.1 28.9,55.1 27.6,55 26.3,54.8 25.1,54.4 23.9,54 22.7,53.5 21.6,52.8 20.6,52.1 19.6,51.3 18.7,50.4 17.9,49.4 17.1,48.4 16.5,47.3 16,46.1 15.5,44.9 15.2,43.7 14.9,42.4 14.8,41.2 14.8,39.9 14.9,38.6 15.1,37.4 15.4,36.1 15.9,34.9 16.4,33.8 17,32.7 17.7,31.6"],[0.32,"27.5,26 34.6,35.4 35,36.1 35.4,36.7 35.7,37.4 35.9,38.1 36.1,38.9 36.3,39.6 36.3,40.4 36.3,41.2 36.2,41.9 36.1,42.7 35.9,43.4 35.6,44.1 35.3,44.8 34.9,45.5 34.5,46.1 34,46.7 33.4,47.2 32.8,47.7 32.2,48.2 31.6,48.5 30.9,48.9 30.1,49.1 29.4,49.3 28.6,49.5 27.9,49.5 27.1,49.5 26.4,49.5 25.6,49.3 24.9,49.1 24.1,48.9 23.4,48.5 22.8,48.2 22.2,47.7 21.6,47.2 21,46.7 20.5,46.1 20.1,45.5 19.7,44.8 19.4,44.1 19.1,43.4 18.9,42.7 18.8,41.9 18.7,41.2 18.7,40.4 18.7,39.6 18.9,38.9 19.1,38.1 19.3,37.4 19.6,36.7 20,36.1 20.4,35.4"],[0.88,"23,26.6 24.6,27 25.8,28.1 26.4,29.6 26.2,31.2 25.3,32.5 23.8,33.3 22.2,33.3 20.7,32.5 19.8,31.2 19.6,29.6 20.2,28.1 21.4,27 23,26.6"],[0.55,"38,47.4 39,47.8 39.6,48.7 39.4,49.8 38.5,50.5 37.5,50.5 36.6,49.8 36.4,48.7 37,47.8 38,47.4"]],"jade":[[-0.05,"18,6 46,6 58,18 58,46 46,58 18,58 6,46 6,18"],[0.38,"18,6 46,6 42,14 22,14"],[0.12,"46,6 58,18 50,22 42,14"],[-0.12,"58,18 58,46 50,42 50,22"],[-0.3,"58,46 46,58 42,50 50,42"],[-0.38,"46,58 18,58 22,50 42,50"],[-0.22,"18,58 6,46 14,42 22,50"],[0.05,"6,46 6,18 14,22 14,42"],[0.26,"6,18 18,6 22,14 14,22"],[0.45,"22,14 42,14 38,22 26,22"],[0.2,"42,14 50,22 42,26 38,22"],[-0.02,"50,22 50,42 42,38 42,26"],[-0.18,"50,42 42,50 38,42 42,38"],[-0.26,"42,50 22,50 26,42 38,42"],[-0.1,"22,50 14,42 22,38 26,42"],[0.12,"14,42 14,22 22,26 22,38"],[0.32,"14,22 22,14 26,22 22,26"],[0.52,"26,22 38,22 42,26 42,38 38,42 26,42 22,38 22,26"],[0.85,"28,25 36,25 36,28 28,28"]],"saphir":[[0.46,"18,10 46,10 40,24 24,24"],[0.2,"6,24 18,10 24,24"],[-0.02,"46,10 58,24 40,24"],[-0.18,"6,24 24,24 32,57"],[0.12,"24,24 40,24 32,57"],[-0.38,"40,24 58,24 32,57"],[0.85,"22,14 30,14 27,19 21,19"]],"rubis":[[-0.3,"32,5 36.6,5.4 41,6.5 45.2,8.4 49,11 52.3,14.2 55,17.8 57.1,21.9 58.4,26.3 59,30.9 58.8,35.4 57.8,39.9 56.1,44.2 53.7,48.1 50.7,51.5 47.1,54.4 43.1,56.6 38.8,58.1 34.3,58.9 29.7,58.9 25.2,58.1 20.9,56.6 16.9,54.4 13.3,51.5 10.3,48.1 7.9,44.2 6.2,39.9 5.2,35.4 5,30.9 5.6,26.3 6.9,21.9 9,17.8 11.7,14.2 15,11 18.8,8.4 23,6.5 27.4,5.4 32,5"],[0.24,"32,5 37.3,5.5 42.3,7.1 47,9.6 51.1,12.9 42.6,21.4 40.3,19.5 37.7,18.1 34.9,17.3 32,17"],[-0.24,"51.1,12.9 54.4,17 56.9,21.7 58.5,26.7 59,32 47,32 46.7,29.1 45.9,26.3 44.5,23.7 42.6,21.4"],[-0.23,"59,32 58.5,37.3 56.9,42.3 54.4,47 51.1,51.1 42.6,42.6 44.5,40.3 45.9,37.7 46.7,34.9 47,32"],[-0.43,"51.1,51.1 47,54.4 42.3,56.9 37.3,58.5 32,59 32,47 34.9,46.7 37.7,45.9 40.3,44.5 42.6,42.6"],[-0.04,"32,59 26.7,58.5 21.7,56.9 17,54.4 12.9,51.1 21.4,42.6 23.7,44.5 26.3,45.9 29.1,46.7 32,47"],[0.04,"12.9,51.1 9.6,47 7.1,42.3 5.5,37.3 5,32 17,32 17.3,34.9 18.1,37.7 19.5,40.3 21.4,42.6"],[0.43,"5,32 5.5,26.7 7.1,21.7 9.6,17 12.9,12.9 21.4,21.4 19.5,23.7 18.1,26.3 17.3,29.1 17,32"],[0.23,"12.9,12.9 17,9.6 21.7,7.1 26.7,5.5 32,5 32,17 29.1,17.3 26.3,18.1 23.7,19.5 21.4,21.4"],[0.12,"37.7,18.1 41.1,20.1 43.9,22.9 45.9,26.3 39.4,28.9 38.3,27.1 36.9,25.7 35.1,24.6"],[-0.33,"45.9,26.3 46.9,30 46.9,34 45.9,37.7 39.4,35.1 39.9,33 39.9,31 39.4,28.9"],[-0.28,"45.9,37.7 43.9,41.1 41.1,43.9 37.7,45.9 35.1,39.4 36.9,38.3 38.3,36.9 39.4,35.1"],[-0.33,"37.7,45.9 34,46.9 30,46.9 26.3,45.9 28.9,39.4 31,39.9 33,39.9 35.1,39.4"],[0.12,"26.3,45.9 22.9,43.9 20.1,41.1 18.1,37.7 24.6,35.1 25.7,36.9 27.1,38.3 28.9,39.4"],[0.23,"18.1,37.7 17.1,34 17.1,30 18.1,26.3 24.6,28.9 24.1,31 24.1,33 24.6,35.1"],[0.52,"18.1,26.3 20.1,22.9 22.9,20.1 26.3,18.1 28.9,24.6 27.1,25.7 25.7,27.1 24.6,28.9"],[0.23,"26.3,18.1 30,17.1 34,17.1 37.7,18.1 35.1,24.6 33,24.1 31,24.1 28.9,24.6"],[0.5,"35.1,24.6 39.1,28.3 39.8,33.7 36.9,38.3 31.7,40 26.6,37.9 24.1,33 25.3,27.7 29.6,24.4 35.1,24.6"],[0.9,"28,26 33,25 32,29 27,30"]],"amethyste":[[-0.32,"6,58 6,40 13,36 13,58"],[0.0,"13,58 13,36 20,40 20,58"],[0.32,"6,40 13,28 20,40 13,36"],[-0.26,"44,58 44,42 51,38 51,58"],[0.06,"51,58 51,38 58,42 58,58"],[0.26,"44,42 51,30 58,42 51,38"],[-0.2,"22,26 32,22 32,58 22,58"],[0.12,"32,22 42,26 42,58 32,58"],[0.42,"22,26 32,6 32,22"],[0.22,"32,6 42,26 32,22"],[0.5,"25,32 28,30 28,46 25,48"]]};
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    var t0 = f >= 0 ? 255 : 0, k = Math.abs(f);
+    return 'rgb(' + Math.round(r + (t0 - r) * k) + ',' + Math.round(g + (t0 - g) * k) + ',' + Math.round(b + (t0 - b) * k) + ')';
+  }
   function gem(code, size) {
-    var s = svgEl('svg', { viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': 'true' });
+    var s = svgEl('svg', { viewBox: '0 0 64 64', width: size, height: size, 'aria-hidden': 'true' });
     var color = DIVS[{ ambre: 1, jade: 2, saphir: 3, rubis: 4, amethyste: 5 }[code]].color;
-    s.appendChild(svgEl('polygon', { points: SHAPES[code], fill: color }));
-    s.appendChild(svgEl('circle', { cx: 9, cy: 8, r: 2.4, fill: '#ffffff', opacity: 0.35 }));
+    (GEMS[code] || []).forEach(function (sh) { s.appendChild(svgEl('polygon', { points: sh[1], fill: shade(color, sh[0]) })); });
     return s;
   }
   function icon(name, size) {
@@ -763,6 +775,11 @@
     return el('div', null,
       el('main', { class: 'screen app' }, appHeader(), title ? el('h1', { class: 'title', text: title }) : null, children),
       tabs(current));
+  }
+
+  function channelCard() {
+    return el('div', { class: 'card channel' }, el('h2', { text: t('channel_title') }), el('p', { text: t('channel_text') }),
+      el('a', { class: 'btn btn-ghost', style: 'margin-top:12px', href: CHANNEL_URL, target: '_blank', rel: 'noopener', text: t('channel_btn') }));
   }
 
   /* ---------- accueil visiteur ---------- */
@@ -1089,10 +1106,11 @@
     var p = S.profile;
     var cards = [];
     var code = (DIVS[p.division_id] || DIVS[1]).code;
-    cards.push(el('div', { class: 'card division-card' }, gem(code, 56),
+    cards.push(el('div', { class: 'card division-card', style: '--dv:' + (DIVS[p.division_id] || DIVS[1]).color }, gem(code, 64),
       el('div', null, el('div', { class: 'sub', text: t('hello', { pseudo: p.pseudo }) }), el('div', { class: 'name', text: t('division_name', { name: divName(p.division_id) }) }))));
     var seasonCard = el('div', { class: 'card' }, el('p', { text: t('season_none') }));
     cards.push(seasonCard);
+    cards.push(channelCard());
     mount(appScreen('home', null, cards));
     try { await renderSeasonPanel(seasonCard); } catch (err) { logError(err, 'seasons'); }
   };
@@ -1100,7 +1118,7 @@
 
   routes['/info'] = authed(async function () {
     var list = el('div', { class: 'list' });
-    mount(appScreen('home', t('info'), [list, el('div', { class: 'spinner', role: 'status' })]));
+    mount(appScreen('home', t('info'), [channelCard(), el('div', { style: 'height:14px' }), list, el('div', { class: 'spinner', role: 'status' })]));
     var rows = [];
     try { rows = await SB.select('announcements', 'select=id,title,body,pinned,published_at&order=pinned.desc,published_at.desc&limit=30'); }
     catch (err) { logError(err, 'info'); }
@@ -1371,22 +1389,22 @@
       SB.select('payouts', 'select=id&status=in.(to_pay,disputed)&limit=100'),
       SB.select('season_entries', 'select=id&status=eq.refund_requested&limit=100')
     ]);
-    function tile(n, label, path, urgent) {
-      return el('button', { class: 'tile' + (urgent && n > 0 ? ' alert' : ''), onclick: function () { goto(path); } },
+    function tile(n, label, path, urgent, color) {
+      return el('button', { class: 'tile' + (urgent && n > 0 ? ' alert' : ''), style: 'border-top:3px solid ' + color, onclick: function () { goto(path); } },
         el('span', { class: 'n', text: String(n) }), el('span', { class: 'l', text: label }));
     }
-    function plain(label, path) {
-      return el('button', { class: 'tile', onclick: function () { goto(path); } }, el('span', { class: 'l', text: label }));
+    function plain(label, path, color) {
+      return el('button', { class: 'tile', style: 'border-top:3px solid ' + color, onclick: function () { goto(path); } }, el('span', { class: 'l', text: label }));
     }
     mount(orgScreen0([
       el('div', { class: 'tiles' },
-        tile(q[0].length, 'Comptes à valider', '/org/comptes', true),
-        tile(q[1].length, 'Paiements à confirmer', '/org/paiements', true),
-        tile(q[3].length + q[4].length, 'Gains et remboursements', '/org/gains', true),
-        tile(q[2].length, 'Litiges ouverts (bientôt)', '/org', false),
-        plain('Saisons', '/org/saisons'),
-        plain('Réglages et tarifs', '/org/reglages'),
-        plain('Annonces', '/org/annonces'))
+        tile(q[0].length, 'Comptes à valider', '/org/comptes', true, '#FFB000'),
+        tile(q[1].length, 'Paiements à confirmer', '/org/paiements', true, '#00A878'),
+        tile(q[3].length + q[4].length, 'Gains et remboursements', '/org/gains', true, '#2F6BFF'),
+        tile(q[2].length, 'Litiges ouverts (bientôt)', '/org', false, '#E0245E'),
+        plain('Saisons', '/org/saisons', '#9B5DE5'),
+        plain('Réglages et tarifs', '/org/reglages', '#FFB000'),
+        plain('Annonces', '/org/annonces', '#00A878'))
     ]));
   });
   function orgScreen0(body) { return appScreen('org', 'Espace organisateur', body); }
