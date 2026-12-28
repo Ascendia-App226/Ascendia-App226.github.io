@@ -1193,7 +1193,7 @@
             resolved: 'Décision rendue'
           }[m.status] || m.status;
           body.appendChild(el('div', { class: 'item' },
-            el('div', { class: 'row-between' },
+            el('div', { class: 'btn-row' },
               el('div', { class: 't', text: 'Journée ' + m.round }),
               el('span', { class: 'tag', text: status })),
             el('div', { class: 'name', text: 'vs ' + ((opponent && opponent.pseudo) || 'Adversaire') }),
