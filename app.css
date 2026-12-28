@@ -103,7 +103,7 @@ a { color: var(--perle); }
   width: 100%; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ligne);
   background: var(--nuit-2); color: var(--perle); font-size: 16px;
 }
-.input::placeholder { color: rgba(243, 233, 220, 0.4); }
+.input::placeholder { color: rgba(236, 238, 245, 0.48); }
 .input[aria-invalid="true"] { border-color: var(--erreur); }
 .input-row { display: flex; gap: 8px; }
 .input-row .input { flex: 1; }
@@ -118,7 +118,7 @@ a { color: var(--perle); }
 }
 .seg button[aria-pressed="true"] { border-color: var(--perle); background: var(--nuit-3); }
 .check { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; }
-.check input { width: 22px; height: 22px; margin-top: 1px; accent-color: #F3E9DC; }
+.check input { width: 22px; height: 22px; margin-top: 1px; accent-color: #DDE2F0; }
 .actions { display: grid; gap: 10px; margin-top: 22px; }
 .link-row { text-align: center; font-size: 14.5px; color: var(--perle-dim); margin-top: 14px; }
 .link-row button { background: none; border: none; color: var(--perle); text-decoration: underline; cursor: pointer; padding: 6px; }
