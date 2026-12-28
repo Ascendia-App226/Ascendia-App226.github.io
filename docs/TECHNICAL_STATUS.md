@@ -29,6 +29,17 @@
 - Deux clés étrangères sans index correspondant ont été observées : `audit_log.actor` et `profile_private.referred_by`.
 - 20 index ont été signalés comme inutilisés par le conseiller. Ne pas les supprimer sans analyse de charge et d'usage.
 
+### Audit complémentaire des poules et classements — 28 décembre 2026
+- `my_pools()` est SECURITY DEFINER, exécutable par authenticated mais pas par anon. Son corps ne retourne que les `pool_id` des lignes `season_entries` dont `player_id = auth.uid()`. Sans utilisateur authentifié, le filtre ne peut pas correspondre à un joueur.
+- `pool_standings(p_pool)` est SECURITY DEFINER, exécutable par authenticated mais pas par anon. Avant de déléguer le calcul, il vérifie que la poule figure dans `my_pools()` ou que `is_organizer()` est vrai.
+- `pool_standings_core(p_pool)` est également SECURITY DEFINER, mais n'est exécutable ni par anon ni par authenticated. Elle n'est donc pas directement exposée comme RPC aux joueurs ; elle est appelée par le wrapper protégé.
+- Le calcul du classement lit uniquement les entrées et matchs du `p_pool` demandé et ne renvoie que l'identifiant joueur, le pseudo et les statistiques de match.
+- Les policies SELECT observées sont cohérentes avec une visibilité partagée au sein d'une poule : `pools_read` autorise les membres via `my_pools()`, `season_entries` autorise le joueur concerné ou les membres de sa poule, et `matches_read` autorise les participants, les membres de la poule ou l'organisateur.
+- Conséquence produit/sécurité : un membre d'une poule peut lire les matchs de toute cette poule, pas seulement ses propres matchs. Le filtre de la page `Mes matchs` est un filtre d'interface et non une barrière RLS. Cela paraît cohérent avec le calcul d'un classement collectif, mais doit être confirmé comme règle fonctionnelle souhaitée.
+- Les trois fonctions examinées fixent `search_path=public`. Les rôles anon et authenticated n'ont pas le privilège CREATE sur le schéma public lors de la vérification, ce qui réduit le risque d'injection d'objets par ces rôles. Une migration future pourra néanmoins préférer un search_path vide avec des références entièrement qualifiées, après analyse des dépendances.
+- Le conseiller Supabase a aussi signalé 30 fonctions SECURITY DEFINER accessibles par authenticated, dont `my_pools()` et `pool_standings()`. Cette alerte est générique : les deux fonctions ont été examinées et possèdent les contrôles décrits ci-dessus. Les autres fonctions restent à auditer individuellement.
+- Aucun changement de politique, de fonction ou de donnée Supabase n'a été effectué. Aucun test multi-session réel n'a été exécuté ; les comportements dépendant de auth.uid() restent à confirmer avec deux comptes de test autorisés.
+
 ### Frontend et PWA
 - Aucun `eval`, `new Function`, `document.write`, `innerHTML =` ou `insertAdjacentHTML` n'a été trouvé dans les recherches statiques précédentes. Cela ne constitue pas une preuve d'absence de XSS.
 - Le frontend conserve la session Supabase dans localStorage. Évaluer les implications XSS et la stratégie de session.
@@ -38,7 +49,7 @@
 - Le site public et le comportement sur appareil Android n'ont pas été validés lors de cet audit.
 
 ## Limites de vérification
-- Les constats ci-dessus sont issus d'une inspection statique et de requêtes de lecture. Ils ne remplacent pas un audit d'intrusion, des tests fonctionnels complets, un audit juridique ou un test réel sur plusieurs appareils.
+- Les constats ci-dessus sont issus d'une inspection statique, de requêtes de lecture et du conseiller Supabase. Ils ne remplacent pas un audit d'intrusion, des tests fonctionnels complets, un audit juridique ou un test réel sur plusieurs appareils.
 - La configuration Auth complète et la comparaison exhaustive migration/base n'étaient pas encore finalisées dans le bilan de session.
 - Aucun changement de production Supabase n'a été effectué pendant l'audit décrit ici.
 
