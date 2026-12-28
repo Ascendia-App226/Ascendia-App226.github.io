@@ -85,3 +85,23 @@ L'historique Supabase expose 11 versions de migration (`20261222155038` à `2026
 | UI-EVENT-03 | Accessibilité | Décor non interactif et animation désactivable | Réussi dans GitHub Actions | Test statique CSS ; appareil réel à tester |
 
 | UI-EVENT-04 | Interface | Retour au thème neutre hors événement | Réussi dans GitHub Actions | Test statique |
+
+
+## Contrôle des têtes actuelles — 28 décembre 2026
+
+| PR | Commit de tête | Workflow | Résultat CI |
+|---|---|---|---|
+| #7 Service worker | `34b48e3568c35aded68ab82fddec99632d537d4c` | `52372316831` | Succès |
+| #8 Centre de matchs | `6223bd3ad28a48fa34d2ca287b8134967b5bc2bb` | `52380513797` | Succès |
+| #9 Thème et accessibilité | `c33f8cd2169793093d5347a194e7d8872f38fb57` | `52388569418` | Succès |
+| #10 Décorations événementielles | `1258e5f9f44d68b86526dbddde8038627d31819b` | `52391914078` | Succès |
+
+Les contrôles automatisés des quatre têtes sont réussis. Les tests sur appareil Android, navigateur réel, sessions multiples et autorisations Supabase restent en attente. Les quatre PR sont ouvertes, en brouillon et non fusionnées au moment de ce relevé.
+
+## Contrôles complémentaires encore à effectuer
+
+| ID | Domaine | Vérification | État |
+|---|---|---|---|
+| AUTH-REFRESH-01 | Auth frontend | Reproduire plusieurs appels simultanés au renouvellement d'une session proche de l'expiration | À reproduire |
+| AUTH-REFRESH-02 | Auth multi-onglets | Vérifier le comportement lorsque plusieurs onglets partagent la même session | À reproduire |
+| PWA-PUBLIC-01 | Hébergement | Vérifier l'accès au site et le chargement des ressources dans un navigateur réel | En attente |
