@@ -43,5 +43,5 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 
 ## 28 décembre 2026 — Renforcement des tests PWA
 - Ajout de trois scénarios : réponse opaque non mise en cache, échec d'écriture Cache API sans perte de la réponse réseau, et contrôle d'un domaine de polices Google.
-- La première exécution des 10 tests a révélé une hypothèse erronée dans le test du domaine tiers (9 réussites, 1 échec). Le test a été corrigé ; le résultat CI du commit corrigé reste à confirmer.
+- La première exécution des 10 tests a révélé une hypothèse erronée dans le test du domaine tiers (9 réussites, 1 échec). Le test a été corrigé ; le commit corrigé `b6a6c4781c28067501af02eb7f08363880b5440b` a ensuite passé GitHub Actions (job `service-worker-tests`, succès).
 - Aucun changement de `main`, du service Supabase ou du déploiement public.
