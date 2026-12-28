@@ -32,7 +32,7 @@
 ### Frontend et PWA
 - Aucun `eval`, `new Function`, `document.write`, `innerHTML =` ou `insertAdjacentHTML` n'a été trouvé dans les recherches statiques précédentes. Cela ne constitue pas une preuve d'absence de XSS.
 - Le frontend conserve la session Supabase dans localStorage. Évaluer les implications XSS et la stratégie de session.
-- Un risque de course lors de renouvellements simultanés du refresh token a été identifié dans le code : plusieurs requêtes proches de l'expiration peuvent tenter le refresh en parallèle. Hypothèse à reproduire avant correction.
+- Un risque de course lors de renouvellements simultanés du refresh token a été identifié dans le code initial. Correction et tests automatisés présents sur `feature/auth-refresh-single-flight` ; `main` n'intègre pas encore cette correction.
 - Le service worker met en cache certaines réponses sans vérifier `response.ok`. Examiner le risque de mise en cache d'erreurs et tester toute modification hors ligne.
 - Aucun CSP meta tag n'a été trouvé dans l'inspection statique précédente.
 - Le site public et le comportement sur appareil Android n'ont pas été validés lors de cet audit.
@@ -56,6 +56,6 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 ## Revue complémentaire du renouvellement — 28 décembre 2026
 - Défaut repéré dans la première version de la PR : une variable globale de promesse pouvait faire attendre à une session la requête de renouvellement d'une autre session.
 - Correction appliquée sur `feature/auth-refresh-single-flight` : registre de promesses distinct par refresh token ; chaque appel attend désormais la promesse associée à son propre jeton.
-- Ajout d'un test Node reproductible pour les appels concurrents, le changement de session pendant un refresh, les erreurs réseau et les refus Auth 4xx.
-- Ajout d'un workflow GitHub Actions pour exécuter ces tests. Résultat d'exécution à confirmer.
+- Huit tests Node reproductibles couvrent les appels concurrents, le changement de session, la déconnexion, les erreurs réseau/Auth, un refus tardif de refresh et un logout tardif.
+- GitHub Actions : 8 réussites, 0 échec (run 52371126107).
 - Aucun changement sur `main`, aucune modification de configuration Supabase.
