@@ -113,3 +113,12 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - Les 2 fonctions anon sont les deux surfaces les plus clairement exposées à un usage d'énumération. La protection HaveIBeenPwned est un réglage Auth à examiner, mais l'outil disponible ne donne pas accès à son paramètre détaillé ; aucun changement n'a été fait.
 - Les index inutilisés et clés étrangères sans index sont des recommandations de performance. Aucune suppression ou création d'index n'a été faite sans analyse de charge.
 - Le contrôle Supabase a déclaré les catégories sécurité, performance et santé comme terminées. Cela ne remplace pas les essais réels avec des comptes de rôles différents.
+
+### Revue frontend Auth — 28 décembre 2026
+- Inspection de `app.js` sur `main` : l'application appelle directement les endpoints Supabase Auth via un petit wrapper REST maison (`signUp`, `signIn`, `signOut`, renouvellement du token). Le frontend ne contient pas actuellement d'intégration Google OAuth ni d'OTP email.
+- La session (access token, refresh token et utilisateur) est conservée dans `localStorage` sous la clé `asc.session`. C'est fonctionnel mais augmente l'impact potentiel d'une faille XSS ; aucune donnée de session ne doit être journalisée ni copiée dans les rapports.
+- Le renouvellement est déclenché lorsque le token expire dans moins de 60 secondes. La fonction `token()` n'utilise pas de promesse partagée/verrou : plusieurs requêtes simultanées peuvent tenter un renouvellement avec le même refresh token. C'est un risque de concurrence à reproduire avec des requêtes parallèles ; l'effet exact dépend aussi de la politique de rotation/réutilisation de Supabase Auth. Pas de correction appliquée.
+- Si le renouvellement échoue avec une erreur HTTP 4xx, la session locale est supprimée. Une erreur serveur laisse l'ancienne session en place et renvoie l'erreur à l'appelant.
+- Les routes principales protégées par `authed(..., ['active'])` filtrent les comptes actifs côté interface. Ce contrôle d'interface ne remplace pas les vérifications du statut dans chaque RPC sensible côté serveur.
+- Les paramètres Auth détaillés (durée de session, confirmation email, protection des mots de passe compromis, fournisseurs OAuth, SMTP) ne sont pas lisibles via les outils actuellement disponibles. Le tableau de bord Supabase signale toutefois la protection des mots de passe compromis désactivée.
+- Aucun changement Auth, session ou frontend effectué pendant cette revue.
