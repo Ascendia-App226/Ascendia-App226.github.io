@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 
 const SW_PATH = new URL('../sw.js', import.meta.url);
 
-async function createWorker({ network = async () => response(200), initialCache = {} } = {}) {
+async function createWorker({ network = async () => response(200), initialCache = {}, failCacheWrite = false } = {}) {
   const handlers = {};
   const store = new Map(Object.entries(initialCache));
   let cacheWrites = 0;
@@ -16,6 +16,7 @@ async function createWorker({ network = async () => response(200), initialCache 
       return {
         async put(request, value) {
           cacheWrites += 1;
+          if (failCacheWrite) throw new Error('cache unavailable');
           store.set(typeof request === 'string' ? request : request.url, value);
         },
         async addAll() {}
@@ -133,4 +134,29 @@ test('ne détourne pas les requêtes POST', async () => {
   const worker = await createWorker();
   const result = await worker.dispatch('https://ascendia.test/auth', { method: 'POST' });
   assert.equal(result.intercepted, false);
+});
+
+
+test('ne met pas une réponse opaque en cache', async () => {
+  const worker = await createWorker({ network: async () => response(0, 'opaque') });
+  await worker.dispatch('https://ascendia.test/cross-origin-resource');
+  assert.equal(worker.cacheWrites, 0);
+});
+
+test('une panne du cache ne bloque pas une réponse réseau valide', async () => {
+  const networkResponse = response(200);
+  const worker = await createWorker({
+    network: async () => networkResponse,
+    failCacheWrite: true
+  });
+  const result = await worker.dispatch('https://ascendia.test/app.js');
+  assert.equal(result.response, networkResponse);
+  assert.equal(worker.cacheWrites, 1);
+});
+
+test('un domaine contenant supabase.co mais non hébergé chez Supabase reste traité normalement', async () => {
+  const worker = await createWorker();
+  const result = await worker.dispatch('https://supabase.co.attacker.example/resource.js');
+  assert.equal(result.intercepted, true);
+  assert.equal(worker.networkCalls, 1);
 });
