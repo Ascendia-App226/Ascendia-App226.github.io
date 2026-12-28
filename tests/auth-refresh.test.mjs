@@ -139,3 +139,37 @@ test('si un renouvellement concurrent échoue après qu’un autre onglet a gagn
   });
   assert.equal(result.access_token, 'winner-access');
 });
+
+
+test('un renouvellement terminé après une déconnexion ne restaure pas la session', async () => {
+  const createCoordinator = loadCoordinatorFactory();
+  const coordinate = createCoordinator();
+  let stored = { access_token: 'old-access', refresh_token: 'old-refresh', expires_at: 1050 };
+  let signalStarted;
+  let releaseRefresh;
+  const started = new Promise(resolve => { signalStarted = resolve; });
+  const refreshGate = new Promise(resolve => { releaseRefresh = resolve; });
+  let saves = 0;
+  const pending = coordinate({
+    read: () => stored,
+    save: value => { saves++; stored = value; },
+    now: () => 1000,
+    refresh: async () => {
+      signalStarted();
+      await refreshGate;
+      return { access_token: 'resurrected-access', refresh_token: 'resurrected-refresh', expires_in: 3600 };
+    },
+    normalize: value => ({
+      access_token: value.access_token,
+      refresh_token: value.refresh_token,
+      expires_at: 4600
+    })
+  });
+  await started;
+  stored = null; // équivalent à la suppression immédiate par signOut
+  releaseRefresh();
+  const result = await pending;
+  assert.equal(result, null);
+  assert.equal(stored, null);
+  assert.equal(saves, 0);
+});
