@@ -46,3 +46,11 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [ ] Confirmer l'exécution CI de la PR #7.
 - [ ] Reconstituer ou retrouver les 11 fichiers SQL de migration pour permettre une comparaison détaillée avec la base.
 - [ ] Étudier la limitation anti-énumération de `pseudo_available` et `referral_code_valid`.
+
+
+## Revue des fonctions SECURITY DEFINER
+- [x] Inventorier les 38 fonctions et leurs privilèges anon/authenticated.
+- [x] Examiner les contrôles d'identité et d'appartenance dans les RPC joueur et match.
+- [x] Vérifier les contrôles organisateur dans les RPC d'administration examinées.
+- [ ] Tester les autorisations avec deux comptes bêta distincts.
+- [ ] Examiner les fonctions internes et les tâches planifiées séparément.
