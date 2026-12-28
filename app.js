@@ -399,21 +399,90 @@
     return data;
   }
 
-  async function token() {
-    if (!session) return null;
-    var now = Math.floor(Date.now() / 1000);
-    if (session.expires_at - now < 60) {
+  // Coordination du renouvellement : une seule requête par onglet,
+  // et verrou Web Locks partagé entre les onglets sur les navigateurs compatibles.
+  function createSessionRefreshCoordinator() {
+    var inFlight = null;
+    return async function (options) {
+      if (inFlight) return inFlight;
+      var pending = (async function () {
+        var refreshUnderLock = async function () {
+          // Toujours relire le stockage APRÈS avoir obtenu le verrou :
+          // un autre onglet a peut-être déjà renouvelé la session.
+          var current = options.read();
+          if (!current) return null;
+          if (Number(current.expires_at) - options.now() >= 60) {
+            options.save(current);
+            return current;
+          }
+          try {
+            var refreshed = await options.refresh(current.refresh_token);
+            var next = options.normalize(refreshed, current);
+            options.save(next);
+            return next;
+          } catch (error) {
+            // Si un autre contexte a gagné la course, réutiliser sa session valide.
+            var latest = options.read();
+            if (latest &&
+                latest.refresh_token !== current.refresh_token &&
+                Number(latest.expires_at) - options.now() >= 60) {
+              options.save(latest);
+              return latest;
+            }
+            if (error && error.status >= 400 && error.status < 500) options.save(null);
+            throw error;
+          }
+        };
+        if (options.locks && typeof options.locks.request === 'function') {
+          return options.locks.request('ascendia-auth-refresh', refreshUnderLock);
+        }
+        return refreshUnderLock();
+      })();
+      inFlight = pending;
       try {
-        var s = await raw('/auth/v1/token?grant_type=refresh_token', {
-          method: 'POST', body: { refresh_token: session.refresh_token }
-        });
-        save(normalize(s));
-      } catch (e) {
-        if (e.status >= 400 && e.status < 500) save(null);
-        throw e;
+        return await pending;
+      } finally {
+        if (inFlight === pending) inFlight = null;
       }
-    }
-    return session ? session.access_token : null;
+    };
+  }
+
+  var coordinateSessionRefresh = createSessionRefreshCoordinator();
+
+  function readStoredSession() {
+    try { return JSON.parse(localStorage.getItem(LS) || 'null'); }
+    catch (e) { return session; }
+  }
+
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('storage', function (event) {
+      if (event.key !== LS) return;
+      try { session = event.newValue ? JSON.parse(event.newValue) : null; }
+      catch (e) { session = null; }
+    });
+  }
+
+  async function token() {
+    var stored = readStoredSession();
+    if (stored) session = stored;
+    else if (!session) return null;
+    var current = await coordinateSessionRefresh({
+      read: readStoredSession,
+      save: save,
+      now: function () { return Math.floor(Date.now() / 1000); },
+      refresh: function (refreshToken) {
+        return raw('/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST', body: { refresh_token: refreshToken }
+        });
+      },
+      normalize: function (response, previous) {
+        var next = normalize(response);
+        if (!next.user && previous && previous.user) next.user = previous.user;
+        return next;
+      },
+      locks: typeof navigator !== 'undefined' ? navigator.locks : null
+    });
+    return current ? current.access_token : null;
   }
 
   async function authed(path, opt) {
