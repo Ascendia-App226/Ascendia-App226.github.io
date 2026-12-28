@@ -128,3 +128,9 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Relecture de l'historique Supabase : 11 versions de migration enregistrées ; les sources SQL ne figurent toujours pas dans le dépôt consulté.
 - Mise à jour de `docs/NEXT_STEPS.md` et `docs/TEST_MATRIX.md` pour refléter les états réellement vérifiés et les limites restantes.
 - Les PR #7 et #8 restent ouvertes, en brouillon et non fusionnées. Aucun changement de `main`, de Supabase ou du site public.
+
+## 28 décembre 2026 — Finitions d’accessibilité visuelle
+- Fichier : `app.css`.
+- Ajout d’un indicateur de focus clavier visible, d’un retour tactile léger, de la suppression du délai tactile non nécessaire et d’un état désactivé plus lisible.
+- Ajout de trois tests de régression dans `tests/accessibility-theme.test.mjs`.
+- Vérification automatisée attendue via GitHub Actions ; aucun test Android réel ni déploiement effectué.
