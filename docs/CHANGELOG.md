@@ -135,3 +135,11 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Ajout de trois tests de régression dans `tests/accessibility-theme.test.mjs`.
 - GitHub Actions `52386769673` : succès ; syntaxe JavaScript et suite complète de tests réussies.
 - Aucun test Android réel ni déploiement effectué.
+
+## 28 décembre 2026 — Décor saisonnier adaptatif
+- Fichiers : `index.html`, `app.css`.
+- Détection locale automatique de quatre périodes saisonnières et décor distinct, discret, limité à l’écran d’accueil.
+- Animation légère, désactivée si l’appareil demande une réduction des mouvements ; décor non interactif et adapté aux petits écrans.
+- Test de régression ajouté dans `tests/seasonal-theme.test.mjs`.
+- Les vérifications CI et le rendu réel sur Android restent à confirmer.
+- Aucun changement de production, de Supabase, de paiement ou de données.
