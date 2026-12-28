@@ -97,3 +97,11 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Relecture intégrale des sept fonctions joueur de match.
 - Confirmation : `accept_extension`, `confirm_score`, `decline_extension`, `dispute_score` et `request_extension` ne vérifient pas le statut actif du profil ; `submit_score` et `send_match_message` le vérifient.
 - Constat documentaire uniquement : aucun appel de mutation ni changement de base.
+
+
+## 28 décembre 2026 — Matrice de vérification
+- Création de `docs/TEST_MATRIX.md` pour distinguer les tests automatisés, les constats d'audit en lecture seule et les vérifications manuelles encore en attente.
+- Ajout des limites de preuve : les tests statiques ne prouvent pas le comportement runtime, et les simulations Node ne remplacent pas les essais Android ou multi-comptes.
+- Suppression d'une tâche dupliquée dans `docs/NEXT_STEPS.md` et lien vers la matrice.
+- Documentation uniquement ; aucun code applicatif, schéma Supabase, paramètre Auth ou déploiement modifié.
+- Commit de création de la matrice : `63b9440c03cc6ddcd28d295ba450e9f565cb654a` ; commit de mise à jour des prochaines étapes : `d3a209bc6f07aed27895d9f23ea021e7e7680794`.
