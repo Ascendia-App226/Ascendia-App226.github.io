@@ -43,3 +43,11 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Aucun changement de production Supabase, de policy RLS ou de fonction SQL. Les tests réels avec deux sessions et la confirmation de la règle de visibilité restent en attente.
 - Commit de documentation : `07f3c0a4f5bb491979559a99c657ed62529d888c`.
 
+
+## 28 décembre 2026 — Vérification des validations publiques d'inscription
+- Inspection des fonctions SQL `pseudo_available` et `referral_code_valid` ainsi que de leurs appels dans `app.js`.
+- Confirmation : elles sont appelables par anon et renvoient un booléen. Elles servent à la validation préalable du pseudo et du code de parrainage avant authentification.
+- Risque documenté : tests répétés possibles de pseudos et codes, sans limitation de débit constatée dans le corps SQL.
+- La révocation simple d'anon risquerait de casser le parcours actuel ; une correction doit adapter le flux d'inscription et conserver la validation serveur.
+- Aucun changement SQL, Auth ou frontend effectué. Analyse consignée dans `docs/TECHNICAL_STATUS.md`.
+- Commit précédent de documentation sur l'audit poules/classements : `07f3c0a4f5bb491979559a99c657ed62529d888c`.
