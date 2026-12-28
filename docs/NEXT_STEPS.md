@@ -11,7 +11,7 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 - [ ] Évaluer la minimisation de l'accès organisateur à profile_private.
 - [ ] Évaluer le risque d'énumération des pseudos et codes de parrainage avant authentification.
 - [ ] Distinguer risque confirmé, risque théorique et faux positif.
-- [ ] Vérifier l'état actuel de la branche main et les commits récents avant toute intervention.
+- [x] Vérifier l'état actuel des PR #7 et #8 et leurs commits de tête : les deux restent ouvertes, en brouillon, non fusionnées et fusionnables au contrôle du 28 décembre 2026.
 
 ## Priorité 2 — Tests non destructifs
 - [ ] Vérifier l'accessibilité publique du site.
@@ -36,3 +36,11 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 
 ## Limites
 Les tâches de cette liste ne constituent pas une autorisation de mettre en service des mécanismes de paiement, d'inscription payante ou de récompenses. Les aspects réglementaires, d'âge, financiers et de protection des utilisateurs nécessitent des validations appropriées distinctes.
+
+
+## Contrôle CI consolidé — 28 décembre 2026
+- [x] PR #7 : workflow `Ascendia checks`, exécution `52372316831`, terminée avec succès sur le commit de tête `34b48e3568c35aded68ab82fddec99632d537d4c`.
+- [x] PR #8 : workflow `Ascendia app checks`, exécution `52379521761`, terminée avec succès sur le commit de tête `9c07a50074403222aee4e2d48a6be232373c5e67` ; les étapes de syntaxe JavaScript et de tests Node sont réussies.
+- [x] Historique Supabase relu : 11 migrations enregistrées, de `20261222155038` à `20261227102600`. Les sources SQL ne sont toujours pas présentes dans l'arborescence GitHub consultée, donc la comparaison complète n'est pas possible.
+- [ ] Tests réels Android, multi-comptes et restauration : toujours en attente d'un appareil, de comptes de test et d'un environnement adapté.
+- Les deux PR restent ouvertes, en brouillon et non fusionnées. Aucun déploiement ni changement Supabase n'a été effectué.
