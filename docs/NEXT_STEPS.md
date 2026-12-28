@@ -30,3 +30,11 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 
 ## Limites
 Les tâches de cette liste ne constituent pas une autorisation de mettre en service des mécanismes de paiement, d'inscription payante ou de récompenses. Les aspects réglementaires, d'âge, financiers et de protection des utilisateurs nécessitent des validations appropriées distinctes.
+
+## Suite après la bêta analytique
+- [ ] Tester visuellement les courbes, les pourcentages et le logo sur Android.
+- [ ] Brancher les statistiques joueur sur des résultats réellement confirmés, après validation des RPC et politiques RLS.
+- [ ] Brancher les courbes organisateur sur les agrégats réels non financiers (joueurs, saisons, matchs), avec filtres temporels.
+- [ ] Construire un calendrier événementiel administrable, avec dates annuelles officielles et dates lunaires confirmées pour Ramadan et Tabaski.
+- [ ] Revoir les décorations par fête pour obtenir des animations distinctes, lisibles et respectueuses de l'identité Ascendia.
+- [ ] Reprendre séparément les PR #1 (service worker) et #2 (vues poule/match) : revue technique et tests requis avant fusion.
