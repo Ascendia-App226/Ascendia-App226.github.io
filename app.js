@@ -1123,9 +1123,11 @@
 
   /* ---------- compétition : vues joueur en lecture seule ---------- */
   async function currentPaidEntry() {
+    var seasons = await SB.select('seasons', 'select=id&status=eq.playing&order=number.desc&limit=1');
+    if (!seasons.length) return null;
     var rows = await SB.select('season_entries',
-      'select=id,season_id,pool_id,division_id,status&player_id=eq.' + SB.user().id +
-      '&status=eq.paid&order=season_id.desc&limit=1');
+      'select=id,season_id,pool_id,division_id,status&season_id=eq.' + seasons[0].id +
+      '&player_id=eq.' + SB.user().id + '&status=eq.paid&limit=1');
     return rows[0] || null;
   }
   function competitionError(box, err) {
@@ -1141,7 +1143,7 @@
         body.appendChild(el('p', { class: 'info-box', text: 'Aucune poule ne t’est encore attribuée pour la saison en cours.' }));
       } else {
         var poolRows = await SB.select('pools',
-          'select=id,number,division_id,season_id& id=eq.' + entry.pool_id);
+          'select=id,number,division_id,season_id&id=eq.' + entry.pool_id);
         var pool = poolRows[0] || {};
         var standings = await SB.rpc('pool_standings', { p_pool: entry.pool_id });
         body.appendChild(el('div', { class: 'card' },
