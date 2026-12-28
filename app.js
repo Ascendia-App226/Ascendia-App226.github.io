@@ -1174,10 +1174,12 @@
       if (!entry || !entry.pool_id) {
         body.appendChild(el('p', { class: 'info-box', text: 'Tes matchs apparaîtront ici lorsqu’une poule te sera attribuée.' }));
       } else {
+        var uid = SB.user().id;
         var rows = await SB.select('matches',
           'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,' +
           'playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo)' +
-          '&pool_id=eq.' + entry.pool_id + '&order=round.asc');
+          '&pool_id=eq.' + entry.pool_id + '&or=(player_a.eq.' + uid + ',player_b.eq.' + uid + ')' +
+          '&order=round.asc');
         if (!rows.length) body.appendChild(el('p', { class: 'info-box', text: 'Aucun match n’est encore disponible.' }));
         rows.forEach(function (m) {
           var mineA = m.player_a === SB.user().id;
