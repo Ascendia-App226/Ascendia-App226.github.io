@@ -120,3 +120,11 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Le job `app-checks` est terminé avec succès : installation de Node, contrôle `node --check app.js` et exécution de `node --test tests/*.test.mjs`.
 - Aucun avis de revue GitHub ni fil de commentaire de revue n'est enregistré sur la PR #8 au moment du contrôle.
 - Cette réussite confirme les contrôles automatisés configurés, pas le rendu navigateur/Android, le comportement multi-comptes ou la sécurité runtime Supabase.
+
+
+## 28 décembre 2026 — Consolidation finale des vérifications CI
+- Recontrôle de la tête de PR #7 : workflow `Ascendia checks` (exécution `52372316831`) terminé avec succès sur `34b48e3568c35aded68ab82fddec99632d537d4c`.
+- Recontrôle de la tête de PR #8 : workflow `Ascendia app checks` (exécution `52379521761`) terminé avec succès sur `9c07a50074403222aee4e2d48a6be232373c5e67`, y compris `node --check app.js` et `node --test tests/*.test.mjs`.
+- Relecture de l'historique Supabase : 11 versions de migration enregistrées ; les sources SQL ne figurent toujours pas dans le dépôt consulté.
+- Mise à jour de `docs/NEXT_STEPS.md` et `docs/TEST_MATRIX.md` pour refléter les états réellement vérifiés et les limites restantes.
+- Les PR #7 et #8 restent ouvertes, en brouillon et non fusionnées. Aucun changement de `main`, de Supabase ou du site public.
