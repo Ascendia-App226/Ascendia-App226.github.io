@@ -44,3 +44,13 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] Historique Supabase relu : 11 migrations enregistrées, de `20261222155038` à `20261227102600`. Les sources SQL ne sont toujours pas présentes dans l'arborescence GitHub consultée, donc la comparaison complète n'est pas possible.
 - [ ] Tests réels Android, multi-comptes et restauration : toujours en attente d'un appareil, de comptes de test et d'un environnement adapté.
 - Les deux PR restent ouvertes, en brouillon et non fusionnées. Aucun déploiement ni changement Supabase n'a été effectué.
+
+
+## Contrôle du renouvellement de session — 28 décembre 2026
+- [x] Correctif isolé sur la branche `fix/auth-refresh-coordination` : coordination des appels simultanés dans un onglet.
+- [x] Utilisation du verrou navigateur Web Locks lorsqu'il est disponible ; relecture de la session persistée après acquisition du verrou pour éviter un second refresh si un autre onglet a déjà renouvelé le jeton.
+- [x] Synchronisation de l'état local lors des changements de session provenant d'un autre onglet.
+- [x] Ajout de tests de régression pour les appels simultanés, deux onglets sérialisés, la réutilisation d'une session fraîche et la récupération après une rotation concurrente.
+- [ ] CI GitHub Actions en attente sur le commit `ead2645e0aafcfbc2d77752447d137b7af7f66f5`.
+- [ ] Vérifier le comportement sur un navigateur Android réel et sur un navigateur ne prenant pas en charge Web Locks. Sans Web Locks, la protection garantie est limitée aux appels simultanés du même onglet.
+- Aucun changement de production ou de Supabase.
