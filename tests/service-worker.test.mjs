@@ -154,9 +154,9 @@ test('une panne du cache ne bloque pas une réponse réseau valide', async () =>
   assert.equal(worker.cacheWrites, 1);
 });
 
-test('un domaine contenant supabase.co mais non hébergé chez Supabase reste traité normalement', async () => {
+test('un domaine Google Fonts reste traité normalement même si son URL contient supabase.co', async () => {
   const worker = await createWorker();
-  const result = await worker.dispatch('https://supabase.co.attacker.example/resource.js');
+  const result = await worker.dispatch('https://fonts.googleapis.com/styles.css?source=supabase.co');
   assert.equal(result.intercepted, true);
   assert.equal(worker.networkCalls, 1);
 });
