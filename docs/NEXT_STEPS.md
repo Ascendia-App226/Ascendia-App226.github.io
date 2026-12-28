@@ -43,3 +43,16 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [ ] Tester les scénarios d'erreur, les permissions et les états vides sans déclencher d'opérations financières.
 ### Correctif en attente
 - Le service worker corrigé est sur maintenance/sw-cache-success-only. Il reste à relire, tester sur navigateur, puis faire approuver avant toute fusion dans main.
+
+## Résultats de la revue complémentaire du 28 décembre 2026
+- [x] Vérifier la branche principale et les fichiers présents : dépôt public, branche par défaut main, fichiers principaux présents, aucun doublon suffixé à la racine.
+- [x] Confirmer la version source : 0.3.0 dans app.js; le déploiement public reste à confirmer.
+- [x] Inventorier les RPC appelées par le frontend : aucune RPC de poule, match ou score n'est encore appelée.
+- [x] Vérifier les définitions de confirm_score, dispute_score, pool_standings et les deux RPC accessibles à anon.
+- [x] Inventorier les 11 migrations connues dans Supabase.
+- [ ] Récupérer et versionner proprement les migrations source, puis comparer avec le schéma réel.
+- [ ] Ajouter une protection anti-concurrence au renouvellement de session après création de tests automatisés.
+- [ ] Vérifier les limites et erreurs de la compression photo.
+- [ ] Effectuer les tests réels navigateur/Android, photo et multi-compte.
+- [ ] Faire relire les fonctions SECURITY DEFINER restantes par une personne compétente.
+- [ ] Décider avec validation appropriée si l'accès anonyme aux deux fonctions de vérification est nécessaire.
