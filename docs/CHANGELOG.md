@@ -105,3 +105,11 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Suppression d'une tâche dupliquée dans `docs/NEXT_STEPS.md` et lien vers la matrice.
 - Documentation uniquement ; aucun code applicatif, schéma Supabase, paramètre Auth ou déploiement modifié.
 - Commit de création de la matrice : `63b9440c03cc6ddcd28d295ba450e9f565cb654a` ; commit de mise à jour des prochaines étapes : `d3a209bc6f07aed27895d9f23ea021e7e7680794`.
+
+
+## 28 décembre 2026 — Vérification des privilèges et du contrôle de suspension
+- Vérification directe des privilèges de schéma : les rôles API n'ont pas CREATE sur public ; seul postgres l'a.
+- Reconfirmation sur les définitions actuelles : les sept RPC joueur de match vérifient auth.uid() et l'appartenance au match ; cinq ne contrôlent pas explicitement le statut actif, tandis que submit_score et send_match_message le font.
+- Nuance ajoutée : EXECUTE pour authenticated n'est pas automatiquement une vulnérabilité ; le contrôle interne de chaque RPC détermine le risque. Le défaut identifié concerne la cohérence de la suspension.
+- Recommandation de défense en profondeur : search_path vide et noms qualifiés pour les fonctions SECURITY DEFINER, après tests exhaustifs.
+- Audit strictement en lecture seule. Aucun changement de privilèges ou de fonction.
