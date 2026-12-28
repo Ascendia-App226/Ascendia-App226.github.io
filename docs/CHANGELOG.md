@@ -141,7 +141,7 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Détection locale automatique des fêtes et événements datés, avec un décor distinct et discret limité à l’écran d’accueil.
 - Animation légère, désactivée si l’appareil demande une réduction des mouvements ; décor non interactif et adapté aux petits écrans.
 - Tests de régression ajoutés dans `tests/event-decorations.test.mjs`.
-- CI GitHub Actions réussie sur le commit `88f05828aecb7c360f78a13c8535aaebd3915286` ; rendu réel sur Android toujours à tester.
+- CI GitHub Actions réussie sur la tête actuelle `1258e5f9f44d68b86526dbddde8038627d31819b` (exécution `52391914078`) ; rendu réel sur Android toujours à tester.
 - Aucun changement de production, de Supabase, de paiement ou de données.
 
 ## Correction de périmètre — Décorations par fêtes et événements
@@ -155,3 +155,12 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Renommage du fichier de test `tests/seasonal-theme.test.mjs` en `tests/event-decorations.test.mjs` pour refléter le périmètre validé : fêtes et événements, pas saisons.
 - Mise à jour de la matrice : les quatre contrôles statiques de la PR #10 sont marqués réussis après CI ; le test Android reste en attente.
 - Aucun changement de logique applicative, de Supabase ou de production.
+
+
+## 28 décembre 2026 — Recontrôle CI des branches
+- Vérification des têtes de PR #7 à #10 : les quatre workflows GitHub Actions associés sont terminés avec succès.
+- Commits et exécutions : #7 `34b48e3568c35aded68ab82fddec99632d537d4c` / `52372316831` ; #8 `6223bd3ad28a48fa34d2ca287b8134967b5bc2bb` / `52380513797` ; #9 `c33f8cd2169793093d5347a194e7d8872f38fb57` / `52388569418` ; #10 `1258e5f9f44d68b86526dbddde8038627d31819b` / `52391914078`.
+- Les quatre PR restent ouvertes, en brouillon et non fusionnées.
+- Inspection statique du client Auth : le renouvellement du jeton peut être lancé par plusieurs appels simultanés lorsque l'expiration approche. Le risque de concurrence reste à reproduire, notamment entre onglets, avant de concevoir un correctif.
+- La tentative de vérification de l'URL publique avec l'outil de consultation n'a pas permis d'obtenir la page ; aucune conclusion sur la disponibilité réelle du site n'est tirée.
+- Aucun changement de production, de Supabase, de données ou de mécanisme financier.
