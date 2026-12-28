@@ -417,6 +417,17 @@
           }
           try {
             var refreshed = await options.refresh(current.refresh_token);
+            // Ne jamais restaurer une session si une déconnexion ou une nouvelle
+            // connexion a modifié le stockage pendant la requête réseau.
+            var latest = options.read();
+            if (!latest) return null;
+            if (latest.refresh_token !== current.refresh_token) {
+              if (Number(latest.expires_at) - options.now() >= 60) {
+                options.save(latest);
+                return latest;
+              }
+              return null;
+            }
             var next = options.normalize(refreshed, current);
             options.save(next);
             return next;
@@ -506,8 +517,15 @@
       return r;
     },
     signOut: async function () {
-      try { if (session) await raw('/auth/v1/logout', { method: 'POST', token: session.access_token }); } catch (e) { /* ignoré */ }
+      var activeSession = session;
+      // Invalider localement immédiatement : un refresh encore en cours ne
+      // doit pas pouvoir rétablir la session après la déconnexion.
       save(null);
+      try {
+        if (activeSession) {
+          await raw('/auth/v1/logout', { method: 'POST', token: activeSession.access_token });
+        }
+      } catch (e) { /* la session locale reste déconnectée */ }
     },
 
     select: function (table, query) {
