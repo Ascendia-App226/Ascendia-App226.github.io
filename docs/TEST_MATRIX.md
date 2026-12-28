@@ -94,9 +94,9 @@ L'historique Supabase expose 11 versions de migration (`20261222155038` à `2026
 | #7 Service worker | `34b48e3568c35aded68ab82fddec99632d537d4c` | `52372316831` | Succès |
 | #8 Centre de matchs | `6223bd3ad28a48fa34d2ca287b8134967b5bc2bb` | `52380513797` | Succès |
 | #9 Thème et accessibilité | `c33f8cd2169793093d5347a194e7d8872f38fb57` | `52388569418` | Succès |
-| #10 Décorations événementielles | `1258e5f9f44d68b86526dbddde8038627d31819b` | `52391914078` | Succès |
+| #10 Décorations événementielles | Code testé : `1258e5f9f44d68b86526dbddde8038627d31819b` ; tête documentaire : `cdb52be0821ba074d25d28ca57e53ff366b79cb9` | `52391914078` sur le code testé | Succès |
 
-Les contrôles automatisés des quatre têtes sont réussis. Les tests sur appareil Android, navigateur réel, sessions multiples et autorisations Supabase restent en attente. Les quatre PR sont ouvertes, en brouillon et non fusionnées au moment de ce relevé.
+Les contrôles automatisés des quatre révisions de code sont réussis. La tête documentaire actuelle de la PR #10 n'a pas relancé la CI, car seuls des fichiers de documentation ont changé. Les tests sur appareil Android, navigateur réel, sessions multiples et autorisations Supabase restent en attente. Les quatre PR sont ouvertes, en brouillon et non fusionnées au moment de ce relevé.
 
 ## Contrôles complémentaires encore à effectuer
 
