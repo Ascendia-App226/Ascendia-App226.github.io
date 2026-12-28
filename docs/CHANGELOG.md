@@ -133,4 +133,5 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Fichier : `app.css`.
 - Ajout d’un indicateur de focus clavier visible, d’un retour tactile léger, de la suppression du délai tactile non nécessaire et d’un état désactivé plus lisible.
 - Ajout de trois tests de régression dans `tests/accessibility-theme.test.mjs`.
-- Vérification automatisée attendue via GitHub Actions ; aucun test Android réel ni déploiement effectué.
+- GitHub Actions `52386769673` : succès ; syntaxe JavaScript et suite complète de tests réussies.
+- Aucun test Android réel ni déploiement effectué.
