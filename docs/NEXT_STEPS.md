@@ -37,3 +37,11 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] Empêcher un ancien renouvellement de restaurer une session déconnectée ou d'écraser une nouvelle connexion.
 - [ ] Tester les erreurs réseau et les refus Auth dans un navigateur.
 - [ ] Tester la connexion, l'expiration et la déconnexion sur Android avant fusion.
+
+
+## Auth — suite des vérifications
+- [x] Isoler les promesses de renouvellement par refresh token.
+- [x] Ajouter des tests Node reproductibles pour les scénarios de concurrence et d'erreur.
+- [x] Ajouter l'exécution automatique des tests dans GitHub Actions.
+- [ ] Vérifier le résultat du workflow sur la PR #6.
+- [ ] Effectuer les essais navigateur Android et Auth réel avant toute fusion.
