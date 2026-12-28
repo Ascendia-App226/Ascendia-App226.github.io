@@ -13,6 +13,10 @@ test('les événements fixes sont détectés selon le calendrier', () => {
   }
 });
 
+test('les plages d’événements peuvent traverser le changement d’année', () => {
+  assert.match(html, /current >= first && current <= last[\s\S]*current >= first \|\| current <= last/);
+});
+
 test('les événements à dates mobiles peuvent être configurés avec leurs dates officielles', () => {
   assert.match(html, /var EVENT_OVERRIDES = \[\]/);
   assert.match(html, /new Date\(item\.start\)/);
