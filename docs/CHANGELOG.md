@@ -136,10 +136,16 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - GitHub Actions `52386769673` : succès ; syntaxe JavaScript et suite complète de tests réussies.
 - Aucun test Android réel ni déploiement effectué.
 
-## 28 décembre 2026 — Décor saisonnier adaptatif
+## 28 décembre 2026 — Décor événementiel adaptatif
 - Fichiers : `index.html`, `app.css`.
-- Détection locale automatique de quatre périodes saisonnières et décor distinct, discret, limité à l’écran d’accueil.
+- Détection locale automatique de événements du calendrier et décor distinct, discret, limité à l’écran d’accueil.
 - Animation légère, désactivée si l’appareil demande une réduction des mouvements ; décor non interactif et adapté aux petits écrans.
 - Test de régression ajouté dans `tests/seasonal-theme.test.mjs`.
 - Les vérifications CI et le rendu réel sur Android restent à confirmer.
 - Aucun changement de production, de Supabase, de paiement ou de données.
+
+## Correction de périmètre — Décorations par fêtes et événements
+- Remplacement de la logique saisonnière par une détection d'événements datés.
+- Événements fixes : Nouvel An, Saint-Valentin, Halloween et Noël.
+- Prévu pour les événements mobiles (fêtes lunaires, compétitions) via des dates officielles configurées, sans inventer leur calendrier.
+- Retour automatique à l'identité Ascendia neutre hors événement.
