@@ -1183,7 +1183,7 @@
           var mineA = m.player_a === SB.user().id;
           var opponent = mineA ? m.playerB : m.playerA;
           var score = m.score_a === null || m.score_b === null ? 'Score non saisi' :
-            String(m.score_a) + ' - ' + String(m.score_b);
+            String(mineA ? m.score_a : m.score_b) + ' - ' + String(mineA ? m.score_b : m.score_a);
           var status = {
             scheduled: 'À jouer',
             score_pending: 'Score à confirmer',
