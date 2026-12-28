@@ -85,8 +85,6 @@ test('un refresh ancien ne remplace pas la nouvelle session', async () => {
   await oldRequest;
   assert.equal(SB.user().id, 'b');
   assert.equal(SB.hasSession(), true);
-  const saved = JSON.parse((await Promise.resolve()).toString ? 'null' : 'null');
-  assert.equal(JSON.parse(globalThis.__unused || 'null'), null);
 });
 
 test('une erreur réseau ne détruit pas la session', async () => {
