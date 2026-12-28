@@ -63,3 +63,19 @@ Cette matrice distingue les vérifications statiques effectuées des essais qui 
 - Ne pas employer de données réelles de pièce d'identité, téléphone, adresse ou compte de paiement.
 - Ne pas considérer un contrôle statique comme un test fonctionnel.
 - Noter pour chaque essai : appareil/navigateur, version, étapes, résultat attendu, résultat observé et capture expurgée.
+
+
+## Vérifications automatisées du correctif PWA — 28 décembre 2026
+
+| ID | Scénario | Résultat | Méthode |
+|---|---|---|---|
+| PWA-01 | Une réponse HTTP 404 ne doit pas être mise en cache | Réussi | Test Node avec Cache API simulée |
+| PWA-02 | Une réponse HTTP 200 doit être mise en cache | Réussi | Test Node avec Cache API simulée |
+| PWA-03 | Une feuille CSS déjà mise en cache doit rester disponible hors ligne | Réussi | Test Node avec réseau simulé indisponible |
+| PWA-04 | Un fichier JS absent hors ligne ne doit pas recevoir index.html | Réussi | Test Node : réponse réseau en erreur |
+| PWA-05 | Une navigation hors ligne doit pouvoir utiliser index.html en cache | Réussi | Test Node avec navigation simulée |
+| PWA-06 | Les appels vers *.supabase.co ne doivent pas être interceptés | Réussi | Test Node : absence de respondWith |
+| PWA-07 | Les requêtes POST ne doivent pas être interceptées | Réussi | Test Node : absence de respondWith |
+| PWA-08 | Installation, activation et mode avion sur Android réel | En attente | Nécessite un navigateur/appareil réel |
+
+Les tests PWA-01 à PWA-07 valident la logique du script dans un environnement simulé. Ils ne prouvent pas le comportement d'un navigateur mobile réel.
