@@ -44,3 +44,15 @@
 
 ## Règle de mise à jour
 Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, les limites et les corrections confirmées. Supprimer ou marquer obsolète un constat uniquement après vérification.
+
+## Reprise du 28 décembre 2026 — Contrôles complémentaires
+- `main` est au commit `23b3955beab35770d53f7dfc7a8e3fdc6883a5cb`. La branche `maintenance/sw-cache-success-only` est en avance de trois commits (documentation et service worker) et n'est pas fusionnée.
+- Le service worker de cette branche vérifie `res.ok` avant ses deux opérations de mise en cache. Contrôle statique effectué ; aucun test navigateur réel.
+- Le frontend `main` déclare `VERSION = '0.3.0'`, mais l'état GitHub Pages public n'est pas confirmé.
+- Une branche `feature/match-center-readonly` ajoute des vues de lecture seule pour la poule et les matchs. Le code passe une analyse syntaxique V8. Aucune session réelle n'a permis de tester les requêtes PostgREST.
+- Les politiques RLS observées autorisent les joueurs à lire leurs matchs, leurs poules et les entrées de leur poule ; les fonctions de classement sont exposées aux utilisateurs connectés.
+- L'analyse des ACL confirme que les fonctions de maintenance système (`apply_forfeits`, `auto_confirm_scores`, `auto_confirm_payouts`, `send_match_reminders`, `cancel_unpaid_entries`) ne sont pas exécutables par `anon` ni `authenticated`.
+- Les deux fonctions publiques `pseudo_available` et `referral_code_valid` restent exécutables par `anon` et retournent un booléen. Le risque identifié est l'énumération par requêtes répétées, pas l'accès direct aux profils.
+- Les fonctions `SECURITY DEFINER` accessibles à `authenticated` montrent un contrôle d'identité dans leur définition lors du scan statique, mais leurs règles métier n'ont pas toutes fait l'objet d'une revue exhaustive.
+- Les paramètres Auth complets ne sont pas accessibles par les connecteurs utilisés ; l'alerte sur la protection des mots de passe compromis reste à vérifier dans le tableau de bord.
+- Les migrations SQL n'ont pas été retrouvées dans le dépôt GitHub consulté. La comparaison exhaustive migrations/schéma reste donc bloquée.
