@@ -105,3 +105,11 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - `send_match_reminders()` vérifie les rappels existants avant insertion. Une clé primaire composite unique sur `(match_id, kind)` empêche les doublons persistants même en cas de concurrence. Le comportement en cas de conflit concurrent mérite un test, mais l'intégrité est protégée par l'index unique.
 - `match_reminders` a RLS activé sans policy ; les utilisateurs API n'ont pas de droits directs observés. La fonction privilégiée insère les rappels côté serveur.
 - Aucun changement de fonction, de contrainte, de planification ou de donnée effectué.
+
+### Vérification finale du tableau de bord Supabase — 28 décembre 2026
+- Projet Supabase observé en état `ACTIVE_HEALTHY`, PostgreSQL 17.12, région EU West.
+- Le contrôle `get_issues` confirme les alertes déjà relevées : 2 fonctions SECURITY DEFINER accessibles à anon (`pseudo_available`, `referral_code_valid`), 30 accessibles à authenticated, protection des mots de passe compromis désactivée, 1 table RLS sans policy (`match_reminders`), 2 clés étrangères sans index couvrant et 20 index signalés inutilisés.
+- Le compteur de 30 fonctions est une alerte de lint sur l'exposition EXECUTE, pas 30 vulnérabilités prouvées. Les fonctions doivent être conservées accessibles si elles font partie de l'API voulue et si leur corps contrôle correctement l'identité, la propriété et le rôle.
+- Les 2 fonctions anon sont les deux surfaces les plus clairement exposées à un usage d'énumération. La protection HaveIBeenPwned est un réglage Auth à examiner, mais l'outil disponible ne donne pas accès à son paramètre détaillé ; aucun changement n'a été fait.
+- Les index inutilisés et clés étrangères sans index sont des recommandations de performance. Aucune suppression ou création d'index n'a été faite sans analyse de charge.
+- Le contrôle Supabase a déclaré les catégories sécurité, performance et santé comme terminées. Cela ne remplace pas les essais réels avec des comptes de rôles différents.
