@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - maintenance/sw-cache-v5-clean
 
 permissions:
   contents: read
