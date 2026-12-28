@@ -4,115 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0E0B24">
-<title>Ascendia | Mode bêta</title>
+<title>Ascendia | Bêta</title>
 <link rel="stylesheet" href="app.css">
 <style>
-.beta-wrap{max-width:480px;margin:auto;padding:18px 18px 110px;min-height:100dvh}
-.beta-banner{border:1px solid #FFB000;border-radius:14px;padding:12px 14px;background:#241d32;color:#ffe1a3;font-size:12px;margin:12px 0 18px}
-.beta-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.beta-brand{font-size:22px;font-weight:700;letter-spacing:.02em}
-.beta-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
-.beta-switch button,.beta-nav button{border:1px solid var(--ligne);background:var(--nuit-2);border-radius:12px;padding:11px 8px;color:var(--perle);font-weight:600}
-.beta-switch button[aria-pressed=true],.beta-nav button[aria-current=page]{background:var(--nuit-3);border-color:var(--amethyste)}
-.beta-title{font-size:23px;margin:18px 0 12px}
-.beta-sub{color:var(--perle-dim);font-size:13px;margin-bottom:14px}
-.beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.beta-stat,.beta-card{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:15px;padding:14px;margin:10px 0}
-.beta-stat strong{display:block;font-size:24px}
-.beta-stat span,.beta-muted{font-size:12px;color:var(--perle-dim)}
-.beta-card h3{font-size:15px;margin-bottom:8px}
-.beta-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ligne)}
-.beta-row:last-child{border-bottom:0}
-.beta-tag{font-size:11px;border:1px solid var(--ligne);border-radius:99px;padding:4px 8px;color:var(--perle-dim);white-space:nowrap}
-.beta-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.beta-actions button{width:auto;min-height:38px}
-.beta-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:rgba(14,11,36,.96);backdrop-filter:blur(12px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:7px;border-top:1px solid var(--ligne)}
-.beta-nav button{font-size:11px;padding:10px 3px}
-.beta-note{font-size:12px;color:var(--perle-dim);line-height:1.5;margin-top:20px}
-.beta-input{width:100%;background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;color:var(--perle);padding:12px;margin:6px 0}
-.beta-empty{padding:22px;text-align:center;color:var(--perle-dim);background:var(--nuit-2);border-radius:14px}
+:root{--bg:#0b091d;--panel:#171432;--panel2:#211d45;--ink:#f3e9dc;--muted:#aaa4c4;--line:rgba(243,233,220,.11);--amber:#ffb000;--jade:#00a878;--sapphire:#4380ff;--ruby:#ef527c;--amethyst:#aa79f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30215c 0%,#15112f 38%,var(--bg) 78%);color:var(--ink);font-family:Sora,system-ui,sans-serif;min-height:100vh}
+button,select,input{font:inherit}button{cursor:pointer}.app-shell{width:min(100%,490px);min-height:100dvh;margin:auto;padding:18px 17px calc(108px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden;opacity:.8}.flake{position:absolute;top:-24px;color:#eaf4ff;text-shadow:0 0 9px #b8dfff;animation:fall linear infinite;opacity:0}.flake:nth-child(1){left:5%;animation-duration:13s;animation-delay:-4s;font-size:11px}.flake:nth-child(2){left:18%;animation-duration:17s;animation-delay:-11s;font-size:7px}.flake:nth-child(3){left:31%;animation-duration:14s;animation-delay:-7s;font-size:13px}.flake:nth-child(4){left:47%;animation-duration:19s;animation-delay:-2s;font-size:8px}.flake:nth-child(5){left:63%;animation-duration:15s;animation-delay:-9s;font-size:10px}.flake:nth-child(6){left:79%;animation-duration:18s;animation-delay:-13s;font-size:12px}.flake:nth-child(7){left:92%;animation-duration:16s;animation-delay:-5s;font-size:7px}@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.7}90%{opacity:.55}100%{transform:translate3d(24px,110vh,0) rotate(260deg);opacity:0}}
+body[data-season="winter"] .ambient{display:block}body:not([data-season="winter"]) .ambient{display:none}
+body[data-season="winter"] .season-icon{filter:drop-shadow(0 0 5px #a8dfff)}body[data-season="winter"] .season-icon:after{content:"";position:absolute;top:-3px;right:-2px;width:7px;height:4px;border-radius:8px;background:#e8f6ff;box-shadow:0 1px 5px #9edbff}
+body[data-season="spring"]{background:radial-gradient(ellipse at 80% 0%,#30294f 0%,#171432 48%,#0b091d 85%)}body[data-season="summer"]{background:radial-gradient(ellipse at 80% 0%,#433052 0%,#171432 48%,#0b091d 85%)}body[data-season="autumn"]{background:radial-gradient(ellipse at 80% 0%,#49302f 0%,#171432 48%,#0b091d 85%)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 1px 18px}.brand-lockup{display:flex;align-items:center;gap:10px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#a77aff,#5140b8 58%,#28204c);display:grid;place-items:center;box-shadow:0 7px 22px #7453d344;color:white;font-size:19px;font-weight:900}.brand-name{font-size:20px;font-weight:850;letter-spacing:.02em}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}.status-pill{border:1px solid #aa79f54a;background:#aa79f51a;color:#d9c7ff;border-radius:99px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.1em}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#0c0a20aa;border:1px solid var(--line);padding:5px;border-radius:15px;margin-bottom:15px}.mode-switch button{border:0;background:transparent;color:#aaa4c4;border-radius:11px;padding:11px 7px;font-size:12px;font-weight:700}.mode-switch button[aria-pressed=true]{background:linear-gradient(110deg,#4d3c91,#29204e);color:white;box-shadow:0 4px 15px #0004}
+.demo-alert{display:flex;gap:10px;align-items:flex-start;border:1px solid #ffb00035;background:linear-gradient(110deg,#ffb00012,#ffb00005);border-radius:13px;padding:11px 13px;color:#e8d5ad;font-size:10px;line-height:1.55;margin-bottom:19px}.demo-alert b{color:#ffd47a}.alert-icon{font-size:17px}
+.welcome{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a77aff42;border-radius:22px;padding:19px;background:linear-gradient(135deg,#33275f 0%,#211a43 54%,#15122d 100%);box-shadow:0 16px 35px #05041155;margin-bottom:16px}.welcome:before{content:"";position:absolute;z-index:-1;width:180px;height:180px;right:-68px;top:-88px;border-radius:50%;border:1px solid #b69aff35;box-shadow:0 0 0 18px #b69aff08,0 0 0 40px #b69aff06}.welcome-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.17em;color:#c6b4f4;font-weight:800}.hello{font-size:23px;line-height:1.2;font-weight:850;margin:8px 0 5px}.welcome-copy{font-size:11px;color:#c4bddb}.avatar{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#f2c46e,#aa6e32);color:#251631;font-weight:900;font-size:18px;box-shadow:0 7px 20px #0004;border:2px solid #fff4}.rank-line{display:flex;align-items:center;gap:8px;margin-top:17px}.gem{width:9px;height:9px;transform:rotate(45deg);border-radius:2px;background:var(--sapphire);box-shadow:0 0 12px currentColor}.division{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.season-label{margin-left:auto;color:#c9c0e4;font-size:9px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:21px 2px 10px}.section-title{font-size:14px;font-weight:800}.section-link{border:0;background:none;color:#bda3ff;font-size:10px;font-weight:700;padding:4px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{position:relative;overflow:hidden;padding:14px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#211d43,#15122e);min-height:91px}.stat-card:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-28px;bottom:-36px;background:var(--accent);opacity:.12;filter:blur(5px)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#b7b0d0;font-size:10px}.stat-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:9px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:13px}.stat-value{font-size:25px;font-weight:850;letter-spacing:-.04em;margin-top:7px}.stat-caption{font-size:9px;color:#9d97b9}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#201c40eF,#15122eeF);padding:15px;margin-top:10px;box-shadow:0 9px 25px #05041125}.panel-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:11px}.tiny-tag{font-size:9px;padding:5px 8px;border-radius:99px;background:#aa79f51a;color:#cbb8ff;border:1px solid #aa79f533}.match-feature{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 11px;border-radius:13px;background:linear-gradient(100deg,#2a2451,#1a1736);border:1px solid #aa79f526}.team{text-align:center;flex:1;min-width:0}.team-badge{width:36px;height:36px;border-radius:12px;margin:0 auto 6px;display:grid;place-items:center;background:#302957;color:#ded2ff;font-size:13px;font-weight:900}.team-name{font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.versus{font-size:11px;color:#a99bcf;font-weight:900}.match-meta{text-align:center;color:#aaa4c4;font-size:9px;margin-top:11px}.progress-wrap{margin-top:14px}.progress-label{display:flex;justify-content:space-between;font-size:9px;color:#bcb5d4;margin-bottom:7px}.progress-track{height:7px;border-radius:99px;background:#0c0a20;overflow:hidden}.progress-fill{height:100%;width:68%;border-radius:99px;background:linear-gradient(90deg,#4380ff,#aa79f5);box-shadow:0 0 12px #aa79f566}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border-bottom:0}.row-main{min-width:0}.row-title{font-size:11px;font-weight:700}.row-sub{font-size:9px;color:#9d97b9;margin-top:4px}.pill{font-size:9px;border-radius:99px;padding:5px 8px;white-space:nowrap;background:#ffffff0b;color:#c8c1dc;border:1px solid var(--line)}.pill.good{color:#70dfb5;background:#00a87817;border-color:#00a87835}.pill.warn{color:#ffd27a;background:#ffb00014;border-color:#ffb00035}.pill.bad{color:#ff9cb3;background:#ef527c14;border-color:#ef527c35}
+.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action-tile{border:1px solid var(--line);background:linear-gradient(145deg,#24204a,#171431);border-radius:15px;color:var(--ink);padding:13px;text-align:left;min-height:78px}.action-tile span{display:block;font-size:17px;margin-bottom:8px}.action-tile b{font-size:10px}.action-tile small{display:block;color:#a9a2c3;font-size:9px;margin-top:4px}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,490px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#100d27ed;backdrop-filter:blur(18px);border-top:1px solid #ffffff16}.bottom-nav button{border:0;background:transparent;color:#827c9f;border-radius:12px;padding:8px 2px 7px;font-size:9px;font-weight:700}.bottom-nav button[aria-current=page]{background:#aa79f51c;color:#d9c6ff}.nav-icon{display:block;font-size:17px;margin-bottom:4px}
+.page-title{font-size:23px;font-weight:850;margin:16px 1px 5px}.page-sub{font-size:10px;color:#aaa4c4;margin:0 1px 14px;line-height:1.5}.leader-row{display:grid;grid-template-columns:25px 1fr 35px;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:10px}.leader-row:last-child{border:0}.leader-rank{color:#a89acb;font-weight:800}.leader-row.me{color:#d9c6ff}.leader-points{text-align:right;font-weight:800}.form-input{width:100%;background:#0e0b24;border:1px solid #ffffff20;border-radius:11px;color:var(--ink);padding:12px;margin:5px 0 9px;outline:none}.form-input:focus{border-color:#aa79f5;box-shadow:0 0 0 3px #aa79f51c}.btn-primary,.btn-secondary{border:0;border-radius:11px;padding:11px 13px;font-size:10px;font-weight:800}.btn-primary{background:linear-gradient(110deg,#9a6df0,#6548c4);color:white;box-shadow:0 6px 16px #704ec544}.btn-secondary{background:#ffffff0c;border:1px solid var(--line);color:#d4c9f1}.btn-primary:focus-visible,.btn-secondary:focus-visible,.mode-switch button:focus-visible,.bottom-nav button:focus-visible{outline:2px solid #f4d37e;outline-offset:3px}
+.season-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 13px}.season-tools label{font-size:9px;color:#aaa4c4}.season-tools select{max-width:145px;background:#171432;border:1px solid var(--line);border-radius:9px;color:#e8e1f5;padding:7px;font-size:9px}
+.footer-note{font-size:9px;color:#817b9c;line-height:1.6;text-align:center;margin:24px 8px 0}
+@media(min-width:520px){.app-shell{padding-top:26px}.welcome{padding:22px}.hello{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.ambient{display:none!important}}
 </style>
 </head>
-<body>
-<div id="beta" class="beta-wrap">
-  <header class="beta-head"><div><div class="beta-brand">Ascendia</div><div class="beta-muted">Espace de démonstration</div></div><span class="beta-tag">BÊTA LOCALE</span></header>
-  <div class="beta-banner"><strong>Mode test isolé.</strong> Les données sont fictives et restent dans cette page. Aucun compte Supabase, paiement, versement ou compte réel n’est utilisé. Les actions sont simulées.</div>
-  <div class="beta-switch" role="group" aria-label="Choisir le profil">
-    <button type="button" data-role="player" aria-pressed="true">👤 Bêta Joueur</button>
-    <button type="button" data-role="organizer" aria-pressed="false">🛡️ Bêta Orga</button>
-  </div>
-  <div id="beta-content" aria-live="polite"></div>
-  <p class="beta-note">Prototype de navigation et d’interface uniquement. Les changements effectués ici ne sont pas enregistrés sur le serveur et disparaissent au rechargement.</p>
-</div>
+<body data-season="winter">
+<div class="ambient" aria-hidden="true"><span class="flake">❄</span><span class="flake">✦</span><span class="flake">❅</span><span class="flake">❄</span><span class="flake">✧</span><span class="flake">❅</span><span class="flake">❄</span></div>
+<main id="app" class="app-shell">
+<header class="topbar"><div class="brand-lockup"><div class="brand-mark">A</div><div><div class="brand-name">ASCENDIA</div><div class="brand-sub">Chaque match, une marche de plus.</div></div></div><span class="status-pill">BÊTA LOCALE</span></header>
+<div class="mode-switch" role="group" aria-label="Choisir un espace"><button type="button" data-role="player" aria-pressed="true">◉ Espace joueur</button><button type="button" data-role="organizer" aria-pressed="false">⬡ Espace orga</button></div>
+<div class="demo-alert"><span class="alert-icon">ⓘ</span><div><b>Environnement de démonstration.</b> Profils, classements et litiges fictifs. Aucune connexion au serveur, aucun compte réel et aucune opération financière.</div></div>
+<div class="season-tools"><label for="season-mode">Ambiance visuelle</label><select id="season-mode" aria-label="Choisir l'ambiance saisonnière"><option value="auto">Automatique</option><option value="winter">Hiver festif</option><option value="spring">Printemps</option><option value="summer">Été</option><option value="autumn">Automne</option><option value="event">Événement spécial</option></select></div>
+<div id="screen" aria-live="polite"></div>
+<p class="footer-note">Prototype local · Les modifications sont temporaires et disparaissent au rechargement.<br>Ascendia n’est pas affilié à Konami.</p>
+</main>
 <script>
 (function(){
 'use strict';
-var role='player',page='home';
-var player={pseudo:'Joueur Bêta',division:'Saphir',rank:3,points:18,played:5,wins:4,draws:0,losses:1};
-var matches=[
- {day:1,opponent:'Kaito_09',score:'3 - 1',status:'Terminé'},
- {day:2,opponent:'MangaPro',score:'2 - 0',status:'Terminé'},
- {day:3,opponent:'Zenitsu77',score:'1 - 2',status:'Terminé'},
- {day:4,opponent:'Ryu_226',score:'À jouer',status:'À venir'},
- {day:5,opponent:'SoraX',score:'À jouer',status:'À venir'},
- {day:6,opponent:'NekoFC',score:'À jouer',status:'À venir'},
- {day:7,opponent:'Itachi_B',score:'À jouer',status:'À venir'}
-];
+var role='player',page='home',seasonMode='auto';
+var player={pseudo:'Joueur Bêta',division:'Saphir',rank:3,points:18,wins:4,played:5};
+var matches=[{day:1,name:'Kaito_09',score:'3 – 1',state:'Terminé'},{day:2,name:'MangaPro',score:'2 – 0',state:'Terminé'},{day:3,name:'Zenitsu77',score:'1 – 2',state:'Terminé'},{day:4,name:'Ryu_226',score:'À jouer',state:'À venir'},{day:5,name:'SoraX',score:'À jouer',state:'À venir'},{day:6,name:'NekoFC',score:'À jouer',state:'À venir'},{day:7,name:'Itachi_B',score:'À jouer',state:'À venir'}];
 var accounts=[{name:'Kaito_09',state:'À vérifier'},{name:'MangaPro',state:'Actif'},{name:'SoraX',state:'À vérifier'}];
 var disputes=[{name:'Zenitsu77 vs Ryu_226',reason:'Score contesté',state:'Ouvert'},{name:'NekoFC vs Itachi_B',reason:'Match non joué',state:'En attente'}];
 var season={name:'Saison bêta 01',state:'En cours',players:24,pools:3};
-var content=document.getElementById('beta-content');
-function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
-function button(txt,fn,cls){var b=el('button',cls||'btn btn-ghost btn-small',txt);b.type='button';b.addEventListener('click',fn);return b;}
-function card(title){var c=el('section','beta-card');c.appendChild(el('h3','',title));return c;}
-function stat(n,label){var c=el('div','beta-stat');c.appendChild(el('strong','',String(n)));c.appendChild(el('span','',label));return c;}
-function row(left,right){var r=el('div','beta-row');r.appendChild(el('span','',left));r.appendChild(el('span','beta-tag',right));return r;}
-function go(p){page=p;render();}
-function nav(items){var n=el('nav','beta-nav');n.setAttribute('aria-label','Navigation bêta');items.forEach(function(it){var b=button(it[1],function(){go(it[0]);},'');if(page===it[0])b.setAttribute('aria-current','page');n.appendChild(b);});return n;}
-function renderPlayer(){
- var h=el('h1','beta-title',page==='home'?'Tableau de bord joueur':page==='pool'?'Ma poule':page==='matches'?'Mes matchs':'Mon profil');
- content.appendChild(h);
- if(page==='home'){
-  content.appendChild(el('p','beta-sub','Bienvenue, '+player.pseudo+'. Voici ton aperçu de saison.'));
-  var g=el('div','beta-grid');g.appendChild(stat('#'+player.rank,'Position dans la poule'));g.appendChild(stat(player.points,'Points'));g.appendChild(stat(player.wins,'Victoires'));g.appendChild(stat(player.played+'/7','Journées jouées'));content.appendChild(g);
-  var c=card('Prochain match');c.appendChild(row('Journée 4 · '+matches[3].opponent,'À venir'));c.appendChild(button('Voir mes matchs',function(){go('matches');}));content.appendChild(c);
-  var p=card('Ma poule');p.appendChild(el('p','beta-muted','Poule Saphir · 8 joueurs · classement de démonstration'));p.appendChild(button('Consulter le classement',function(){go('pool');}));content.appendChild(p);
- } else if(page==='pool'){
-  content.appendChild(el('p','beta-sub','Saison bêta 01 · Division Saphir · Poule S-03'));
-  var c=card('Classement de la poule');
-  [['#','Joueur','Pts'],['1','Kaito_09','24'],['2','MangaPro','21'],['3','Joueur Bêta','18'],['4','Zenitsu77','15'],['5','Ryu_226','12'],['6','SoraX','9'],['7','NekoFC','6'],['8','Itachi_B','3']].forEach(function(a){var r=el('div','beta-row');r.appendChild(el('span','',a[0]+'  '+a[1]));r.appendChild(el('strong','',a[2]));c.appendChild(r);});content.appendChild(c);
- } else if(page==='matches'){
-  content.appendChild(el('p','beta-sub','Calendrier des 7 journées. Scores fictifs pour tester l’affichage.'));
-  var c=card('Calendrier');matches.forEach(function(m){c.appendChild(row('J'+m.day+' · '+m.opponent,m.score+' · '+m.status));});content.appendChild(c);
-  var action=card('Simulation de score');action.appendChild(el('p','beta-muted','Saisis un résultat fictif. Il ne sera envoyé à personne.'));
-  var a=el('input','beta-input');a.type='number';a.min='0';a.max='99';a.placeholder='Ton score';
-  var b=el('input','beta-input');b.type='number';b.min='0';b.max='99';b.placeholder='Score adverse';
-  action.appendChild(a);action.appendChild(b);action.appendChild(button('Simuler un score',function(){if(a.value===''||b.value===''){alert('Entre les deux scores de test.');return;}alert('Simulation locale : '+a.value+' - '+b.value+'. Aucun envoi serveur.');}));content.appendChild(action);
- } else {
-  var c=card('Profil de démonstration');c.appendChild(row('Pseudo',player.pseudo));c.appendChild(row('Division',player.division));c.appendChild(row('Statut','Actif · fictif'));c.appendChild(button('Réinitialiser la démo',function(){player.points=18;go('home');}));content.appendChild(c);
- }
- content.appendChild(nav([['home','Accueil'],['pool','Ma poule'],['matches','Matchs'],['profile','Profil']]));
+var screen=document.getElementById('screen');
+function node(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function btn(text,fn,cls){var b=node('button',cls||'btn-secondary',text);b.type='button';b.addEventListener('click',fn);return b}
+function panel(title,tag){var p=node('section','panel');var h=node('div','panel-title',title);if(tag)h.appendChild(node('span','tiny-tag',tag));p.appendChild(h);return p}
+function row(title,sub,pill,kind){var r=node('div','list-row'),m=node('div','row-main');m.appendChild(node('div','row-title',title));if(sub)m.appendChild(node('div','row-sub',sub));r.appendChild(m);if(pill)r.appendChild(node('span','pill '+(kind||''),pill));return r}
+function stat(value,label,icon,color,caption){var s=node('div','stat-card');s.style.setProperty('--accent',color);var top=node('div','stat-top',label);top.appendChild(node('span','stat-icon',icon));s.appendChild(top);s.appendChild(node('div','stat-value',value));s.appendChild(node('div','stat-caption',caption||'Saison bêta 01'));return s}
+function section(title,link,fn){var h=node('div','section-head');h.appendChild(node('div','section-title',title));if(link)h.appendChild(btn(link,fn,'section-link'));return h}
+function nav(items){var n=node('nav','bottom-nav');n.setAttribute('aria-label','Navigation principale');items.forEach(function(it){var b=btn('',function(){page=it[0];render()});if(page===it[0])b.setAttribute('aria-current','page');b.appendChild(node('span','nav-icon',it[2]));b.appendChild(document.createTextNode(it[1]));n.appendChild(b)});document.querySelector('.bottom-nav')?.remove();document.body.appendChild(n)}
+function title(t,s){screen.appendChild(node('h1','page-title',t));screen.appendChild(node('p','page-sub',s))}
+function playerHome(){
+ var hero=node('section','welcome'),top=node('div','welcome-top'),copy=node('div');copy.appendChild(node('div','eyebrow','Ton aventure continue'));copy.appendChild(node('div','hello','Bienvenue, '+player.pseudo));copy.appendChild(node('div','welcome-copy','Chaque rencontre te rapproche du sommet.'));top.appendChild(copy);top.appendChild(node('div','avatar','JB'));hero.appendChild(top);
+ var rank=node('div','rank-line'),gem=node('span','gem');gem.style.background='var(--sapphire)';rank.appendChild(gem);rank.appendChild(node('span','division','Division '+player.division));rank.appendChild(node('span','season-label','SAISON 01'));hero.appendChild(rank);screen.appendChild(hero);
+ screen.appendChild(section('Tes performances','Classement',function(){page='pool';render()}));
+ var grid=node('div','stats-grid');grid.appendChild(stat('#'+player.rank,'Position','♛','var(--amber)','Dans ta poule'));grid.appendChild(stat(player.points,'Points','✦','var(--sapphire)','Total actuel'));grid.appendChild(stat(player.wins,'Victoires','↗','var(--jade)','Sur '+player.played+' matchs'));grid.appendChild(stat('80%','Progression','⬆','var(--amethyst)','Objectif de saison'));screen.appendChild(grid);
+ var p=panel('Prochaine rencontre','JOURNÉE 04'),match=node('div','match-feature');var a=node('div','team');a.appendChild(node('div','team-badge','JB'));a.appendChild(node('div','team-name','Joueur Bêta'));var vs=node('div','versus','VS');var b=node('div','team');b.appendChild(node('div','team-badge','R'));b.appendChild(node('div','team-name','Ryu_226'));match.appendChild(a);match.appendChild(vs);match.appendChild(b);p.appendChild(match);p.appendChild(node('div','match-meta','À programmer · Poule Saphir'));p.appendChild(btn('Ouvrir le calendrier',function(){page='matches';render()},'btn-primary'));screen.appendChild(p);
+ var progress=panel('Ton ascension','SAPHIR');progress.appendChild(node('div','progress-label','Progression vers Rubis'));progress.appendChild(node('div','progress-track')).firstChild?.appendChild(node('span','progress-fill'));screen.appendChild(progress);
+ screen.appendChild(section('Accès rapides'));var actions=node('div','action-grid');[['♜','Classement','Voir ta position','pool'],['⚔','Calendrier','Tes 7 journées','matches']].forEach(function(x){var t=btn('',function(){page=x[3];render()},'action-tile');t.appendChild(node('span','',x[0]));t.appendChild(node('b','',x[1]));t.appendChild(node('small','',x[2]));actions.appendChild(t)});screen.appendChild(actions);
 }
-function renderOrganizer(){
- var h=el('h1','beta-title',page==='home'?'Tableau de bord organisateur':page==='accounts'?'Comptes de test':page==='disputes'?'Litiges de test':'Saisons et annonces');
- content.appendChild(h);
- if(page==='home'){
-  content.appendChild(el('p','beta-sub','Vue d’ensemble avec données entièrement fictives.'));
-  var g=el('div','beta-grid');g.appendChild(stat(accounts.length,'Profils fictifs'));g.appendChild(stat(accounts.filter(function(a){return a.state==='À vérifier';}).length,'À vérifier'));g.appendChild(stat(disputes.length,'Litiges simulés'));g.appendChild(stat(season.pools,'Poules fictives'));content.appendChild(g);
-  var c=card('Saison actuelle');c.appendChild(row(season.name,season.state));c.appendChild(row('Participants',String(season.players)));c.appendChild(button('Voir les saisons',function(){go('seasons');}));content.appendChild(c);
-  var d=card('À traiter');d.appendChild(row('Profils de test',String(accounts.filter(function(a){return a.state==='À vérifier';}).length)));d.appendChild(row('Litiges fictifs',String(disputes.filter(function(x){return x.state!=='Clos';}).length)));content.appendChild(d);
- } else if(page==='accounts'){
-  var c=card('Profils fictifs');accounts.forEach(function(a,i){var r=el('div','beta-row');r.appendChild(el('span','',a.name));var b=button(a.state,function(){a.state=a.state==='À vérifier'?'Actif':'À vérifier';render();},'btn btn-ghost btn-small');r.appendChild(b);c.appendChild(r);});content.appendChild(c);
- } else if(page==='disputes'){
-  var c=card('Litiges simulés');disputes.forEach(function(d){var x=el('div','beta-row');var t=el('div');t.appendChild(el('strong','',d.name));t.appendChild(el('div','beta-muted',d.reason));x.appendChild(t);x.appendChild(button(d.state,function(){d.state=d.state==='Clos'?'Ouvert':'Clos';render();},'btn btn-ghost btn-small'));c.appendChild(x);});content.appendChild(c);
- } else {
-  var c=card('Saisons de démonstration');c.appendChild(row(season.name,season.state));c.appendChild(row('Participants fictifs',String(season.players)));c.appendChild(row('Poules fictives',String(season.pools)));c.appendChild(el('p','beta-muted','Aucune action de création ou de clôture réelle n’est disponible dans cette démo.'));content.appendChild(c);
-  var a=card('Annonces de démonstration');a.appendChild(el('p','beta-muted','Bienvenue dans la bêta Ascendia. Les annonces réelles ne sont pas chargées.'));content.appendChild(a);
- }
- content.appendChild(nav([['home','Accueil'],['accounts','Comptes'],['disputes','Litiges'],['seasons','Saisons']]));
+function playerPool(){title('Classement','Poule S-03 · Division Saphir · Saison bêta 01');var p=panel('Poule Saphir','8 JOUEURS');[['1','Kaito_09','24'],['2','MangaPro','21'],['3','Joueur Bêta','18'],['4','Zenitsu77','15'],['5','Ryu_226','12'],['6','SoraX','9'],['7','NekoFC','6'],['8','Itachi_B','3']].forEach(function(x){var r=node('div','leader-row'+(x[1]==='Joueur Bêta'?' me':''));r.appendChild(node('span','leader-rank',x[0].padStart(2,'0')));r.appendChild(node('span','',x[1]));r.appendChild(node('span','leader-points',x[2]));p.appendChild(r)});screen.appendChild(p)}
+function playerMatches(){title('Mes matchs','Le calendrier complet de ta poule. Résultats fictifs.');var p=panel('Les 7 journées','SAISON 01');matches.forEach(function(m){p.appendChild(row('Journée '+m.day+' · '+m.name,'Rencontre individuelle',m.score+' · '+m.state,m.state==='Terminé'?'good':'warn'))});screen.appendChild(p);var s=panel('Simuler un résultat','LOCAL');s.appendChild(node('p','row-sub','Cette action ne transmet aucun résultat.'));var x=node('input','form-input');x.type='number';x.min='0';x.max='99';x.placeholder='Ton score';var y=node('input','form-input');y.type='number';y.min='0';y.max='99';y.placeholder='Score adverse';s.appendChild(x);s.appendChild(y);s.appendChild(btn('Tester le résultat',function(){if(x.value===''||y.value===''){alert('Entre les deux scores pour lancer la simulation.');return}alert('Simulation locale : '+x.value+' – '+y.value+'. Aucun envoi serveur.')} ,'btn-primary'));screen.appendChild(s)}
+function playerProfile(){title('Mon profil','Identité de démonstration, sans compte réel.');var p=panel('Carte joueur','BÊTA');p.appendChild(row('Pseudo',player.pseudo));p.appendChild(row('Division',player.division));p.appendChild(row('Statut','Actif · fictif','TEST','good'));p.appendChild(row('Saison',season.name));p.appendChild(btn('Réinitialiser les données de test',function(){player.points=18;player.rank=3;render()},'btn-secondary'));screen.appendChild(p)}
+function orgaHome(){var hero=node('section','welcome'),top=node('div','welcome-top'),copy=node('div');copy.appendChild(node('div','eyebrow','Centre de contrôle'));copy.appendChild(node('div','hello','Espace organisateur'));copy.appendChild(node('div','welcome-copy','Garde un œil sur la compétition.'));top.appendChild(copy);top.appendChild(node('div','avatar','OA'));hero.appendChild(top);var rank=node('div','rank-line');rank.appendChild(node('span','division','ADMINISTRATION BÊTA'));rank.appendChild(node('span','season-label','MODE SIMULATION'));hero.appendChild(rank);screen.appendChild(hero);
+ screen.appendChild(section('Vue d’ensemble'));var grid=node('div','stats-grid');grid.appendChild(stat(accounts.length,'Profils test','♙','var(--sapphire)','Données fictives'));grid.appendChild(stat(accounts.filter(function(a){return a.state==='À vérifier'}).length,'À vérifier','◷','var(--amber)','Comptes simulés'));grid.appendChild(stat(disputes.length,'Litiges','⚑','var(--ruby)','Cas de démonstration'));grid.appendChild(stat(season.pools,'Poules','♜','var(--jade)','Saison actuelle'));screen.appendChild(grid);
+ var p=panel('Saison actuelle','EN COURS');p.appendChild(row(season.name,'Compétition de démonstration',season.state,'good'));p.appendChild(row('Participants',String(season.players)+' profils fictifs'));p.appendChild(row('Poules',String(season.pools)));screen.appendChild(p);
+ var q=panel('À surveiller','ACTIVITÉ');q.appendChild(row('Profils à vérifier',String(accounts.filter(function(a){return a.state==='À vérifier'}).length),'Simulation','warn'));q.appendChild(row('Litiges ouverts',String(disputes.filter(function(d){return d.state!=='Clos'}).length),'Simulation','bad'));screen.appendChild(q);
 }
-function render(){content.replaceChildren();document.querySelectorAll('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===role));});if(role==='player')renderPlayer();else renderOrganizer();}
-document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener('click',function(){role=b.dataset.role;page='home';render();});});
+function orgaAccounts(){title('Comptes de test','Gère les états fictifs pour tester les composants.');var p=panel('Répertoire bêta','3 PROFILS');accounts.forEach(function(a){var r=node('div','list-row'),m=node('div','row-main');m.appendChild(node('div','row-title',a.name));m.appendChild(node('div','row-sub','Profil fictif'));r.appendChild(m);r.appendChild(btn(a.state,function(){a.state=a.state==='À vérifier'?'Actif':'À vérifier';render()},'btn-secondary'));p.appendChild(r)});screen.appendChild(p)}
+function orgaDisputes(){title('Centre des litiges','Scénarios fictifs pour tester le suivi et les statuts.');var p=panel('Dossiers de démonstration','2 CAS');disputes.forEach(function(d){var r=node('div','list-row'),m=node('div','row-main');m.appendChild(node('div','row-title',d.name));m.appendChild(node('div','row-sub',d.reason));r.appendChild(m);r.appendChild(btn(d.state,function(){d.state=d.state==='Clos'?'Ouvert':'Clos';render()},'btn-secondary'));p.appendChild(r)});screen.appendChild(p)}
+function orgaSeasons(){title('Saisons & annonces','Contenus de démonstration uniquement.');var p=panel('Saison de test','APERÇU');p.appendChild(row(season.name,'Statut',season.state,'good'));p.appendChild(row('Participants',String(season.players)));p.appendChild(row('Poules',String(season.pools)));p.appendChild(node('p','row-sub','Aucune création, clôture ou publication réelle dans ce prototype.'));screen.appendChild(p);var q=panel('Annonces','APERÇU');q.appendChild(node('p','row-sub','Bienvenue dans la bêta Ascendia. Les annonces du serveur ne sont pas chargées.'));screen.appendChild(q)}
+function applySeason(){var month=new Date().getMonth(),auto=month===11||month===0?'winter':month>=2&&month<=4?'spring':month>=5&&month<=7?'summer':'autumn';var mode=seasonMode==='auto'?auto:seasonMode==='event'?'event':seasonMode;document.body.dataset.season=mode;document.querySelector('meta[name="theme-color"]').setAttribute('content',mode==='winter'?'#101b34':'#0E0B24')}
+function render(){screen.replaceChildren();document.querySelectorAll('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===role))});if(role==='player'){if(page==='home')playerHome();else if(page==='pool')playerPool();else if(page==='matches')playerMatches();else playerProfile();nav([['home','Accueil','⌂'],['pool','Classement','♜'],['matches','Matchs','⚔'],['profile','Profil','◉']])}else{if(page==='home')orgaHome();else if(page==='accounts')orgaAccounts();else if(page==='disputes')orgaDisputes();else orgaSeasons();nav([['home','Accueil','⌂'],['accounts','Comptes','♙'],['disputes','Litiges','⚑'],['seasons','Saisons','✧']])}applySeason()}
+document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener('click',function(){role=b.dataset.role;page='home';render()})});
+document.getElementById('season-mode').addEventListener('change',function(e){seasonMode=e.target.value;applySeason()});
 render();
 })();
 </script>
