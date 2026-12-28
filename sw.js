@@ -22,8 +22,11 @@ self.addEventListener('fetch', function (e) {
     /* réseau d'abord (mises à jour immédiates), cache en secours */
     e.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        /* Ne jamais conserver une réponse HTTP en erreur (404, 500, etc.). */
+        if (res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
       }).catch(function () { return caches.match(req).then(function (r) { return r || caches.match('index.html'); }); })
     );
@@ -34,8 +37,11 @@ self.addEventListener('fetch', function (e) {
   if (url.hostname.indexOf('fonts.g') >= 0) {
     e.respondWith(caches.match(req).then(function (hit) {
       return hit || fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        /* Les polices ne sont mises en cache qu'après une réponse réussie. */
+        if (res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
       });
     }));
