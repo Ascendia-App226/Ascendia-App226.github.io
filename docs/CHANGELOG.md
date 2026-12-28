@@ -141,7 +141,7 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Détection locale automatique des fêtes et événements datés, avec un décor distinct et discret limité à l’écran d’accueil.
 - Animation légère, désactivée si l’appareil demande une réduction des mouvements ; décor non interactif et adapté aux petits écrans.
 - Tests de régression ajoutés dans `tests/event-decorations.test.mjs`.
-- CI GitHub Actions réussie sur la tête actuelle `1258e5f9f44d68b86526dbddde8038627d31819b` (exécution `52391914078`) ; rendu réel sur Android toujours à tester.
+- CI GitHub Actions réussie sur le code au commit `1258e5f9f44d68b86526dbddde8038627d31819b` (exécution `52391914078`). La tête actuelle de PR #10 (`cdb52be0821ba074d25d28ca57e53ff366b79cb9`) contient ensuite uniquement des mises à jour documentaires ; rendu réel sur Android toujours à tester.
 - Aucun changement de production, de Supabase, de paiement ou de données.
 
 ## Correction de périmètre — Décorations par fêtes et événements
@@ -158,7 +158,7 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 
 
 ## 28 décembre 2026 — Recontrôle CI des branches
-- Vérification des têtes de PR #7 à #10 : les quatre workflows GitHub Actions associés sont terminés avec succès.
+- Vérification des révisions de code des PR #7 à #10 : les quatre workflows GitHub Actions associés sont terminés avec succès. Pour la PR #10, les commits documentaires postérieurs n'ont pas relancé le workflow, car les fichiers de documentation ne font pas partie des chemins déclencheurs.
 - Commits et exécutions : #7 `34b48e3568c35aded68ab82fddec99632d537d4c` / `52372316831` ; #8 `6223bd3ad28a48fa34d2ca287b8134967b5bc2bb` / `52380513797` ; #9 `c33f8cd2169793093d5347a194e7d8872f38fb57` / `52388569418` ; #10 `1258e5f9f44d68b86526dbddde8038627d31819b` / `52391914078`.
 - Les quatre PR restent ouvertes, en brouillon et non fusionnées.
 - Inspection statique du client Auth : le renouvellement du jeton peut être lancé par plusieurs appels simultanés lorsque l'expiration approche. Le risque de concurrence reste à reproduire, notamment entre onglets, avant de concevoir un correctif.
