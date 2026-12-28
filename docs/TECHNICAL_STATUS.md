@@ -55,3 +55,9 @@
 
 ## Règle de mise à jour
 Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, les limites et les corrections confirmées. Supprimer ou marquer obsolète un constat uniquement après vérification.
+### Validation publique de pseudo et de parrainage — 28 décembre 2026
+- Inspection des définitions SQL et des appels frontend : l'inscription appelle `pseudo_available(p_pseudo)` à l'étape 1 et `referral_code_valid(p_code)` à l'étape 2 avant la création du compte.
+- Les deux fonctions sont SECURITY DEFINER, exécutables par anon et authenticated, et renvoient uniquement un booléen. Elles ne renvoient pas directement le profil ni l'identité du propriétaire.
+- Risque identifié : un visiteur non authentifié peut soumettre des pseudos ou codes successifs et obtenir un oracle vrai/faux. Pour les pseudos, cela facilite l'énumération des pseudos déjà pris ; pour les codes, cela permet de tester des codes de parrainage. Aucun mécanisme de limitation de débit n'est visible dans le corps SQL inspecté.
+- Il ne faut pas simplement révoquer anon sans adapter l'inscription : le frontend utilise actuellement ces RPC avant authentification. La validation définitive du code doit aussi rester côté serveur au moment de la création du profil.
+- Piste de correction à concevoir : supprimer la dépendance à la validation publique ou la déplacer derrière un endpoint d'inscription contrôlé et limité en débit ; conserver une contrainte d'unicité DB pour les pseudos et valider l'association de parrainage dans le trigger/flux serveur. Aucun changement effectué.
