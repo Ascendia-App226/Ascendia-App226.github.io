@@ -20,3 +20,11 @@ Pour chaque nouvelle entrée, préciser :
 - commit GitHub si disponible.
 
 Ne consigner que les changements réellement effectués. Ne pas confondre une proposition avec une modification.
+
+## 28 décembre 2026 — Correctif PWA v5
+- Cache du service worker porté à `asc-v5` pour invalider les anciennes entrées.
+- Mise en cache dynamique uniquement des réponses réussies et non opaques ; une erreur d'écriture du cache ne bloque pas la réponse réseau.
+- Fallback `index.html` limité aux navigations ; un asset CSS/JS absent hors ligne ne reçoit plus du HTML.
+- Les requêtes Supabase et les méthodes autres que GET restent hors cache.
+- Tests automatisés simulés réussis : 404, 200, CSS hors ligne, JS manquant, navigation de secours, contournement Supabase et POST.
+- Tests réels Android encore requis.
