@@ -44,3 +44,10 @@
 
 ## Règle de mise à jour
 Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, les limites et les corrections confirmées. Supprimer ou marquer obsolète un constat uniquement après vérification.
+
+## Correctif service worker v5 — branche `maintenance/sw-cache-v5-clean`
+- Version du cache portée à `asc-v5` pour invalider les anciennes entrées.
+- Les réponses dynamiques ne sont mises en cache que si `response.ok` et si elles ne sont pas opaques.
+- Le fallback `index.html` est réservé aux navigations. Les assets absents hors ligne ne reçoivent plus un document HTML.
+- Les requêtes vers `*.supabase.co` et les méthodes non-GET ne sont pas interceptées.
+- Sept scénarios ont passé les tests Node avec Cache API simulée. Aucun test Android réel n'a été effectué.
