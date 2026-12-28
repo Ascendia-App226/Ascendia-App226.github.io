@@ -51,6 +51,6 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - [x] Utilisation du verrou navigateur Web Locks lorsqu'il est disponible ; relecture de la session persistée après acquisition du verrou pour éviter un second refresh si un autre onglet a déjà renouvelé le jeton.
 - [x] Synchronisation de l'état local lors des changements de session provenant d'un autre onglet.
 - [x] Ajout de tests de régression pour les appels simultanés, deux onglets sérialisés, la réutilisation d'une session fraîche et la récupération après une rotation concurrente.
-- [ ] CI GitHub Actions en attente sur le commit `ead2645e0aafcfbc2d77752447d137b7af7f66f5`.
+- [x] CI GitHub Actions `52393693403` réussie sur le commit `ead2645e0aafcfbc2d77752447d137b7af7f66f5` : syntaxe JavaScript et 19 tests Node réussis, dont les quatre nouveaux tests de renouvellement.
 - [ ] Vérifier le comportement sur un navigateur Android réel et sur un navigateur ne prenant pas en charge Web Locks. Sans Web Locks, la protection garantie est limitée aux appels simultanés du même onglet.
 - Aucun changement de production ou de Supabase.
