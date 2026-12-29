@@ -1,0 +1,29 @@
+name: Ascendia beta event checks
+
+on:
+  pull_request:
+    paths:
+      - 'beta.html'
+      - 'tests/beta-event-calendar.test.mjs'
+      - '.github/workflows/beta-event-checks.yml'
+  push:
+    branches:
+      - test/beta-event-calendar-checks
+    paths:
+      - 'beta.html'
+      - 'tests/beta-event-calendar.test.mjs'
+      - '.github/workflows/beta-event-checks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  beta-event-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check beta event calendar
+        run: node --test tests/beta-event-calendar.test.mjs
