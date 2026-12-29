@@ -34,6 +34,14 @@ Point de reprise établi le 29 décembre 2026. Réordonner après chaque session
 - [ ] Photos de profil des joueurs et affichage cohérent dans les classements, rencontres et profils.
 - [ ] Illustrations originales des cinq gemmes de division.
 
+
+## Vérification des dépendances GitHub — 29 décembre 2026
+- [x] Vérifier les bases et têtes des PR #5 et #7 à #13 : toutes les comparaisons de commits sont en avance sur leur base sans retard ; GitHub signale actuellement les huit PR comme fusionnables.
+- [x] Identifier les chaînes : #8 → #9 → #10 ; #11 est une branche sœur de #10, toutes deux basées sur #9 ; #13 dépend de #5 ; #7 et #12 sont indépendantes au niveau applicatif mais touchent des fichiers de documentation communs.
+- [x] Repérer les chevauchements documentaires : CHANGELOG.md et NEXT_STEPS.md sont modifiés par plusieurs PR. Une intégration devra être séquencée et relue pour ne pas écraser les entrées.
+- [ ] Après autorisation de fusion, intégrer les branches dans un ordre contrôlé, résoudre les éventuels conflits de documentation et relancer les tests sur la branche résultante.
+- [ ] Vérifier les comportements réels sur Android ; l'état « fusionnable » de GitHub ne vaut pas validation fonctionnelle.
+
 ## Conditions avant toute modification
 - Comprendre l'existant et son impact.
 - Faire une sauvegarde ou utiliser une branche dédiée quand cela est pertinent.
