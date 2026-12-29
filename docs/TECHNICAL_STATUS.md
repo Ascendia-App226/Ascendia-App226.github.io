@@ -137,3 +137,14 @@ Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, l
 - La liste précédente est confirmée par une requête ciblée sur les définitions actuelles. L'exposition EXECUTE à `authenticated` n'est pas à elle seule une faille : l'identité, l'appartenance et les validations internes restent essentielles. Le point à corriger en priorité est la cohérence du contrôle de suspension.
 - Les fonctions `SECURITY DEFINER` examinées fixent `search_path=public`. La documentation Supabase recommande `search_path=''` et des noms de tables/fonctions qualifiés. L'absence de CREATE pour les rôles API réduit le risque de substitution d'objets par un utilisateur ordinaire, mais ne remplace pas cette défense en profondeur.
 - Aucune mutation SQL, modification de privilège, appel RPC métier ou changement de production n'a été effectué.
+
+
+## État consolidé de la branche de validation — 29 décembre 2026
+- La PR #16 (integration/ascendia-core-validation) regroupe les changements joueur et techniques des PR #7 à #11, #14 et #15, ainsi que les éléments visuels des PR #8 à #10.
+- Le client Auth coordonne les renouvellements dans un onglet et, lorsque Web Locks est disponible, entre onglets. Les refus tardifs ne doivent invalider que la session dont le jeton a échoué ; ce cas dispose désormais d'un test de régression.
+- Le centre de matchs affiche un compte à rebours calculé depuis deadline_at et arrêté à expiration ou lorsque la carte est retirée.
+- Le client ne charge plus que lang et tutorial_done depuis profile_private ; le contrôle d'avatar côté client accepte JPEG/PNG/WebP et limite le fichier source à 10 MiB. Ce contrôle client ne remplace pas une validation serveur.
+- Le service worker ne met pas en cache les requêtes Supabase, les réponses HTTP non réussies ou opaques. Le fallback index.html est réservé aux navigations.
+- CI push 52486874933 et CI pull request 52486886184 / 52486886088 : succès ; 44 tests automatisés réussis, 0 échec.
+- Les constats RLS/RPC de l'audit précédent restent des observations non corrigées. Aucune modification Supabase ou donnée de production n'a été effectuée.
+- La version n'est pas déclarée prête pour production : Android réel, multi-comptes réel et intégration Supabase isolée restent à valider.
