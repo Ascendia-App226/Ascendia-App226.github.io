@@ -1254,6 +1254,17 @@
       var f = fileInput.files && fileInput.files[0];
       if (!f) return;
       try {
+        var allowedAvatarTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (allowedAvatarTypes.indexOf(f.type) === -1) {
+          toast(t('photo_error'));
+          fileInput.value = '';
+          return;
+        }
+        if (f.size > 10 * 1024 * 1024) {
+          toast(t('photo_error'));
+          fileInput.value = '';
+          return;
+        }
         var uid = SB.user().id;
         var blob = await compress(f, { max: 320, bytes: 60000, square: true });
         await SB.upload('avatars', uid + '/avatar.jpg', blob, 'image/jpeg');
