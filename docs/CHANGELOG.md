@@ -164,3 +164,14 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Inspection statique du client Auth : le renouvellement du jeton peut être lancé par plusieurs appels simultanés lorsque l'expiration approche. Le risque de concurrence reste à reproduire, notamment entre onglets, avant de concevoir un correctif.
 - La tentative de vérification de l'URL publique avec l'outil de consultation n'a pas permis d'obtenir la page ; aucune conclusion sur la disponibilité réelle du site n'est tirée.
 - Aucun changement de production, de Supabase, de données ou de mécanisme financier.
+
+
+## 29 décembre 2026 — Consolidation de validation (PR #16)
+- Création de la branche integration/ascendia-core-validation pour réunir le centre de matchs, le thème indigo/perle, les décorations événementielles, le compte à rebours, la coordination Auth, les protections d'avatar et le service worker.
+- La coordination Auth utilise Web Locks entre onglets compatibles, relit le stockage après acquisition et évite qu'un refus tardif d'un ancien jeton supprime une nouvelle session encore en cours de renouvellement.
+- Ajout d'un test ciblé pour ce dernier cas.
+- CI de la branche consolidée : exécution 52486874933 réussie ; contrôle syntaxique réussi ; 44 tests réussis, 0 échec.
+- CI de la PR #16 : exécutions 52486886184 et 52486886088 réussies.
+- Les PR #7 à #11, #14 et #15 ont été fermées comme remplacées par la PR #16. La PR #6 a été fermée comme redondante avec la coordination plus complète de #11.
+- La PR #16 reste ouverte en brouillon, non fusionnée. Aucun changement de production ni de Supabase.
+- Les tests sur téléphone Android réel, navigateur réel et environnement Supabase isolé restent à effectuer.
