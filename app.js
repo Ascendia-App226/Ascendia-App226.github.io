@@ -1412,7 +1412,55 @@
               matchItem.appendChild(counterProofBox);
             }
           }
+          var chatPanel = el('div', { class: 'card', style: 'display:none;margin-top:10px' });
+          var chatMessages = el('div', { class: 'list' });
+          var chatInput = el('input', { class: 'input', type: 'text', maxlength: 500, placeholder: 'Écris un message à ton adversaire…' });
+          var chatSend = el('button', { class: 'btn btn-primary btn-small', text: 'Envoyer' });
+          async function refreshMatchChat() {
+            try {
+              var messages = await SB.select('match_messages',
+                'select=id,sender,body,created_at,senderProfile:profiles!match_messages_sender_fkey(pseudo)' +
+                '&match_id=eq.' + m.id + '&order=created_at.asc&limit=40');
+              chatMessages.textContent = '';
+              if (!messages.length) {
+                chatMessages.appendChild(el('p', { class: 'hint', text: 'Aucun message pour le moment. Échangez ici pour confirmer votre présence.' }));
+              }
+              messages.forEach(function (message) {
+                var sender = one(message.senderProfile) || {};
+                chatMessages.appendChild(el('div', { class: 'item' },
+                  el('div', { class: 't', text: message.sender === uid ? 'Toi' : (sender.pseudo || 'Adversaire') }),
+                  el('div', { class: 'b', text: message.body }),
+                  el('div', { class: 'd', text: fmtDate(message.created_at) })));
+              });
+            } catch (err) { competitionError(chatMessages, err); }
+          }
+          chatSend.addEventListener('click', withBusy(chatSend, async function () {
+            var message = chatInput.value.trim();
+            if (!message) { toast('Écris un message avant de l’envoyer.'); return; }
+            try {
+              await SB.rpc('send_match_message', { p_match: m.id, p_body: message });
+              chatInput.value = '';
+              await refreshMatchChat();
+              toast('Message envoyé.');
+            } catch (err) { toast(humanError(err)); }
+          }));
+          chatInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              chatSend.click();
+            }
+          });
+          chatPanel.appendChild(chatMessages);
+          chatPanel.appendChild(el('div', { class: 'row-actions' }, chatInput, chatSend));
+          var chatToggle = el('button', { class: 'btn btn-ghost btn-small', text: 'Chat du match' });
+          chatToggle.addEventListener('click', async function () {
+            var opening = chatPanel.style.display === 'none';
+            chatPanel.style.display = opening ? 'block' : 'none';
+            if (opening) await refreshMatchChat();
+          });
+          actions.appendChild(chatToggle);
           if (actions.childNodes.length) matchItem.appendChild(actions);
+          matchItem.appendChild(chatPanel);
           body.appendChild(matchItem);
           updateMatchCountdown();
           if (Number.isFinite(deadlineMs) && deadlineMs > Date.now()) {
