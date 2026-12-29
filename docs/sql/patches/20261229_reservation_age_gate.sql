@@ -47,4 +47,4 @@ begin
   perform public.log_action('reserve_seat', jsonb_build_object('season', p_season, 'entry', new_entry));
   return new_entry;
 end;
-$function$
+$function$;
