@@ -9,7 +9,7 @@ const close = html.indexOf('</script>', open);
 const script = open >= 0 && close >= 0 ? html.slice(open + 8, close) : '';
 
 test('la feuille de style ne contient pas de séparateur de ligne échappé invalide', () => {
-  assert.ok(!html.includes('\\\\n.topbar'), 'séparateur CSS littéral détecté');
+  assert.ok(!html.includes('\\n.topbar'), 'séparateur CSS littéral détecté');
 });
 
 test('le script embarqué de la bêta est syntaxiquement valide', () => {
