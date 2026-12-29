@@ -44,3 +44,8 @@
 
 ## Règle de mise à jour
 Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, les limites et les corrections confirmées. Supprimer ou marquer obsolète un constat uniquement après vérification.
+
+### Centre de matchs — compte à rebours
+- Le champ `deadline_at` est actuellement rendu comme une date/heure via `fmtDate()` dans `Mes matchs`.
+- Aucun calcul de durée restante ni rafraîchissement périodique n'a été trouvé dans le bloc examiné.
+- Ce point est un écart par rapport à la règle produit validée des fenêtres de 48 heures affichées sous forme de compte à rebours. Il ne s'agit pas d'un défaut de la base : c'est une fonctionnalité d'interface encore absente.
