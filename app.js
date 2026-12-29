@@ -696,6 +696,7 @@
     if (c === 'user_already_exists' || m.indexOf('already registered') >= 0) return t('e_pseudo_taken');
     if (c === 'weak_password') return t('e_password_short');
     if (c === 'P0001') {
+      if (e.message === 'PENDING_PAYMENTS_REMAIN') return 'Des paiements sont encore en attente. Vérifie-les ou refuse-les avant de fermer la période ou de lancer le tirage.';
       var MAP = { REGISTRATION_CLOSED: 'e_closed', ALREADY_RESERVED: 'e_already', ACCOUNT_NOT_ACTIVE: 'e_inactive', SENDER_MISMATCH: 'e_sender',
         REFERENCE_ALREADY_USED: 'e_reference_used', PAYMENT_ALREADY_PENDING: 'e_pending_pay', ENTRY_NOT_PAYABLE: 'e_not_payable',
         BAD_OPERATOR: 'e_operator_pay', REFERENCE_REQUIRED: 'e_reference_req', ORGANIZER_CANNOT_PLAY: 'e_inactive' };
