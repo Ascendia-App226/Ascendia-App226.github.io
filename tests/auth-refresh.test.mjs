@@ -173,3 +173,27 @@ test('un renouvellement terminé après une déconnexion ne restaure pas la sess
   assert.equal(stored, null);
   assert.equal(saves, 0);
 });
+
+
+test('un refus tardif ne supprime pas une nouvelle session encore en renouvellement', async () => {
+  const createCoordinator = loadCoordinatorFactory();
+  const coordinate = createCoordinator();
+  const old = { access_token: 'old-access', refresh_token: 'old-refresh', expires_at: 1050 };
+  const newer = { access_token: 'new-login-access', refresh_token: 'new-login-refresh', expires_at: 1050 };
+  let stored = old;
+  let reads = 0;
+  const pending = coordinate({
+    read: () => {
+      reads++;
+      return reads === 1 ? old : newer;
+    },
+    save: value => { stored = value; },
+    now: () => 1000,
+    refresh: async () => {
+      throw Object.assign(new Error('ancien refresh refusé'), { status: 400 });
+    },
+    normalize: value => value
+  });
+  await assert.rejects(pending);
+  assert.equal(stored, old);
+});
