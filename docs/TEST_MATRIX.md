@@ -105,3 +105,19 @@ Les contrôles automatisés des quatre révisions de code sont réussis. La têt
 | AUTH-REFRESH-01 | Auth frontend | Reproduire plusieurs appels simultanés au renouvellement d'une session proche de l'expiration | À reproduire |
 | AUTH-REFRESH-02 | Auth multi-onglets | Vérifier le comportement lorsque plusieurs onglets partagent la même session | À reproduire |
 | PWA-PUBLIC-01 | Hébergement | Vérifier l'accès au site et le chargement des ressources dans un navigateur réel | En attente |
+
+
+## Suite consolidée — PR #16 — 29 décembre 2026
+
+| ID | Domaine | Vérification | Résultat |
+|---|---|---|---|
+| INT-01 | JavaScript | node --check app.js | Réussi |
+| INT-02 | Régression | node --test tests/*.test.mjs | 44 réussis, 0 échec |
+| INT-03 | Service worker | 404, opaque, offline, navigation et exclusion Supabase | Réussi en tests simulés |
+| INT-04 | Matchs | Routes joueur et compte à rebours | Réussi en tests automatisés |
+| INT-05 | Auth | Coordination intra/inter-onglets et refus tardif | Réussi en tests automatisés |
+| INT-06 | Profil | Sélection minimale et validation locale d'avatar | Réussi en tests automatisés |
+| INT-07 | Android réel | Navigation, PWA, réseau et rendu | En attente |
+| INT-08 | Supabase isolé | RLS/RPC avec comptes de test | En attente |
+
+CI push 52486874933 : succès. CI pull request 52486886184 et 52486886088 : succès. Ces résultats ne remplacent pas les essais sur appareil réel ou sur un projet Supabase isolé.
