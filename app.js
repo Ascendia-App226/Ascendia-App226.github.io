@@ -399,21 +399,106 @@
     return data;
   }
 
-  async function token() {
-    if (!session) return null;
-    var now = Math.floor(Date.now() / 1000);
-    if (session.expires_at - now < 60) {
+  // Coordination du renouvellement : une seule requête par onglet,
+  // et verrou Web Locks partagé entre les onglets sur les navigateurs compatibles.
+  function createSessionRefreshCoordinator() {
+    var inFlight = null;
+    return async function (options) {
+      if (inFlight) return inFlight;
+      var pending = (async function () {
+        var refreshUnderLock = async function () {
+          // Toujours relire le stockage APRÈS avoir obtenu le verrou :
+          // un autre onglet a peut-être déjà renouvelé la session.
+          var current = options.read();
+          if (!current) return null;
+          if (Number(current.expires_at) - options.now() >= 60) {
+            options.save(current);
+            return current;
+          }
+          try {
+            var refreshed = await options.refresh(current.refresh_token);
+            // Ne jamais restaurer une session si une déconnexion ou une nouvelle
+            // connexion a modifié le stockage pendant la requête réseau.
+            var latest = options.read();
+            if (!latest) return null;
+            if (latest.refresh_token !== current.refresh_token) {
+              if (Number(latest.expires_at) - options.now() >= 60) {
+                options.save(latest);
+                return latest;
+              }
+              return null;
+            }
+            var next = options.normalize(refreshed, current);
+            options.save(next);
+            return next;
+          } catch (error) {
+            // Si un autre contexte a gagné la course, réutiliser sa session valide.
+            var latest = options.read();
+            if (latest &&
+                latest.refresh_token !== current.refresh_token &&
+                Number(latest.expires_at) - options.now() >= 60) {
+              options.save(latest);
+              return latest;
+            }
+            // Un refus tardif ne doit invalider que la session qui a échoué.
+            // Une connexion plus récente, même encore en renouvellement, reste intacte.
+            if (error && error.status >= 400 && error.status < 500 &&
+                latest && latest.refresh_token === current.refresh_token) {
+              options.save(null);
+            }
+            throw error;
+          }
+        };
+        if (options.locks && typeof options.locks.request === 'function') {
+          return options.locks.request('ascendia-auth-refresh', refreshUnderLock);
+        }
+        return refreshUnderLock();
+      })();
+      inFlight = pending;
       try {
-        var s = await raw('/auth/v1/token?grant_type=refresh_token', {
-          method: 'POST', body: { refresh_token: session.refresh_token }
-        });
-        save(normalize(s));
-      } catch (e) {
-        if (e.status >= 400 && e.status < 500) save(null);
-        throw e;
+        return await pending;
+      } finally {
+        if (inFlight === pending) inFlight = null;
       }
-    }
-    return session ? session.access_token : null;
+    };
+  }
+
+  var coordinateSessionRefresh = createSessionRefreshCoordinator();
+
+  function readStoredSession() {
+    try { return JSON.parse(localStorage.getItem(LS) || 'null'); }
+    catch (e) { return session; }
+  }
+
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('storage', function (event) {
+      if (event.key !== LS) return;
+      try { session = event.newValue ? JSON.parse(event.newValue) : null; }
+      catch (e) { session = null; }
+    });
+  }
+
+  async function token() {
+    var stored = readStoredSession();
+    if (stored) session = stored;
+    else if (!session) return null;
+    var current = await coordinateSessionRefresh({
+      read: readStoredSession,
+      save: save,
+      now: function () { return Math.floor(Date.now() / 1000); },
+      refresh: function (refreshToken) {
+        return raw('/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST', body: { refresh_token: refreshToken }
+        });
+      },
+      normalize: function (response, previous) {
+        var next = normalize(response);
+        if (!next.user && previous && previous.user) next.user = previous.user;
+        return next;
+      },
+      locks: typeof navigator !== 'undefined' ? navigator.locks : null
+    });
+    return current ? current.access_token : null;
   }
 
   async function authed(path, opt) {
@@ -657,7 +742,7 @@
     if (!u) return false;
     var res = await Promise.all([
       SB.select('profiles', 'id=eq.' + u.id + '&select=*'),
-      SB.select('profile_private', 'id=eq.' + u.id + '&select=*')
+      SB.select('profile_private', 'id=eq.' + u.id + '&select=lang,tutorial_done')
     ]);
     S.profile = res[0][0] || null;
     S.priv = res[1][0] || null;
@@ -1130,6 +1215,21 @@
       '&player_id=eq.' + SB.user().id + '&status=eq.paid&limit=1');
     return rows[0] || null;
   }
+  function matchCountdownLabel(deadlineAt, nowMs) {
+    var deadlineMs = deadlineAt ? Date.parse(deadlineAt) : NaN;
+    if (!Number.isFinite(deadlineMs)) return 'Temps restant : échéance indisponible';
+    var remaining = deadlineMs - nowMs;
+    if (remaining <= 0) return 'Temps restant : délai écoulé';
+    var totalSeconds = Math.floor(remaining / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    return 'Temps restant : ' + (days ? days + ' j ' : '') +
+      String(hours).padStart(2, '0') + ' h ' +
+      String(minutes).padStart(2, '0') + ' min ' +
+      String(seconds).padStart(2, '0') + ' s';
+  }
   function competitionError(box, err) {
     logError(err, 'competition');
     box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
@@ -1194,13 +1294,34 @@
             forfeit: 'Forfait',
             resolved: 'Décision rendue'
           }[m.status] || m.status;
-          body.appendChild(el('div', { class: 'item' },
+          var matchItem = el('div', { class: 'item' },
             el('div', { class: 'btn-row' },
               el('div', { class: 't', text: 'Journée ' + m.round }),
               el('span', { class: 'tag', text: status })),
             el('div', { class: 'name', text: 'vs ' + ((opponent && opponent.pseudo) || 'Adversaire') }),
             el('div', { class: 't', text: score }),
-            el('div', { class: 'd', text: 'Date limite : ' + fmtDate(m.deadline_at) })));
+            el('div', { class: 'd', text: 'Date limite : ' + fmtDate(m.deadline_at) }));
+          var countdown = el('div', { class: 'd', role: 'timer', 'aria-live': 'off' });
+          var deadlineMs = m.deadline_at ? Date.parse(m.deadline_at) : NaN;
+          var countdownTimer = null;
+          function updateMatchCountdown() {
+            if (!matchItem.isConnected) {
+              if (countdownTimer !== null) window.clearInterval(countdownTimer);
+              countdownTimer = null;
+              return;
+            }
+            countdown.textContent = matchCountdownLabel(m.deadline_at, Date.now());
+            if (deadlineMs <= Date.now()) {
+              if (countdownTimer !== null) window.clearInterval(countdownTimer);
+              countdownTimer = null;
+            }
+          }
+          matchItem.appendChild(countdown);
+          body.appendChild(matchItem);
+          updateMatchCountdown();
+          if (Number.isFinite(deadlineMs) && deadlineMs > Date.now()) {
+            countdownTimer = window.setInterval(updateMatchCountdown, 1000);
+          }
         });
       }
     } catch (err) { competitionError(body, err); }
@@ -1254,6 +1375,17 @@
       var f = fileInput.files && fileInput.files[0];
       if (!f) return;
       try {
+        var allowedAvatarTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (allowedAvatarTypes.indexOf(f.type) === -1) {
+          toast(t('photo_error'));
+          fileInput.value = '';
+          return;
+        }
+        if (f.size > 10 * 1024 * 1024) {
+          toast(t('photo_error'));
+          fileInput.value = '';
+          return;
+        }
         var uid = SB.user().id;
         var blob = await compress(f, { max: 320, bytes: 60000, square: true });
         await SB.upload('avatars', uid + '/avatar.jpg', blob, 'image/jpeg');
