@@ -3,9 +3,9 @@
 Point de reprise établi le 29 décembre 2026. Réordonner après chaque session selon les résultats vérifiés.
 
 ## Priorité 1 — Stabiliser les branches et l'interface
-- [ ] Revoir l'effet de la PR #4 fusionnée dans `main` : vérifier que les ambiances saisonnières automatiques ne contredisent pas la règle validée des décorations liées aux fêtes et événements.
-- [ ] Vérifier les PR #7 à #11 sur leurs têtes actuelles, leurs tests et leurs dépendances de branches avant toute proposition de fusion.
-- [ ] Examiner la PR #5 : absence de workflow CI détectée sur sa tête actuelle ; ajouter des contrôles adaptés dans une branche dédiée après revue.
+- [x] Revoir l'effet de la PR #4 : les styles génériques hiver/printemps/été/automne ont été retirés dans la branche de correction de la bêta (PR #5/#13). La correction est proposée, mais `main` n'est pas encore modifié.
+- [x] Vérifier les résultats CI des PR #7 à #11 sur les commits actuels : succès confirmé pour chacune. Les tests manuels Android et la revue des dépendances/risques restent à faire avant toute fusion.
+- [x] Ajouter des contrôles automatisés dédiés au calendrier de la bêta dans la PR #13 : 5 tests statiques passent. La PR #13 reste en brouillon ; le rendu Android, les dates officielles annuelles et l'intégration finale restent à vérifier.
 - [ ] Contrôler la cohérence visuelle du logo officiel, des gemmes et des divisions.
 - [ ] Vérifier les parcours de navigation mobile et les vues joueur/organisateur.
 
