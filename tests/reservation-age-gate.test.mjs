@@ -8,7 +8,7 @@ const sql = readFileSync(
 );
 
 test('reserve_seat enforces the 18+ eligibility rule on the server', () => {
-  const match = sql.match(/create or replace function public\\.reserve_seat\\b[\\s\\S]*?as \\$function\\$([\\s\\S]*?)\\$function\\$;/i);
+  const match = sql.match(/create or replace function public\.reserve_seat\b[\s\S]*?as \$function\$([\s\S]*?)\$function\$;/i);
   assert.ok(match, 'missing reserve_seat definition');
   assert.match(match[1], /security definer/i);
   assert.match(match[1], /auth\.uid\(\)/i);
