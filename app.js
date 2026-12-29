@@ -1130,6 +1130,21 @@
       '&player_id=eq.' + SB.user().id + '&status=eq.paid&limit=1');
     return rows[0] || null;
   }
+  function matchCountdownLabel(deadlineAt, nowMs) {
+    var deadlineMs = deadlineAt ? Date.parse(deadlineAt) : NaN;
+    if (!Number.isFinite(deadlineMs)) return 'Temps restant : échéance indisponible';
+    var remaining = deadlineMs - nowMs;
+    if (remaining <= 0) return 'Temps restant : délai écoulé';
+    var totalSeconds = Math.floor(remaining / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    return 'Temps restant : ' + (days ? days + ' j ' : '') +
+      String(hours).padStart(2, '0') + ' h ' +
+      String(minutes).padStart(2, '0') + ' min ' +
+      String(seconds).padStart(2, '0') + ' s';
+  }
   function competitionError(box, err) {
     logError(err, 'competition');
     box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
@@ -1210,29 +1225,11 @@
               countdownTimer = null;
               return;
             }
-            if (!Number.isFinite(deadlineMs)) {
-              countdown.textContent = 'Temps restant : échéance indisponible';
+            countdown.textContent = matchCountdownLabel(m.deadline_at, Date.now());
+            if (deadlineMs <= Date.now()) {
               if (countdownTimer !== null) window.clearInterval(countdownTimer);
               countdownTimer = null;
-              return;
             }
-            var remaining = deadlineMs - Date.now();
-            if (remaining <= 0) {
-              countdown.textContent = 'Temps restant : délai écoulé';
-              if (countdownTimer !== null) window.clearInterval(countdownTimer);
-              countdownTimer = null;
-              return;
-            }
-            var totalSeconds = Math.floor(remaining / 1000);
-            var days = Math.floor(totalSeconds / 86400);
-            var hours = Math.floor((totalSeconds % 86400) / 3600);
-            var minutes = Math.floor((totalSeconds % 3600) / 60);
-            var seconds = totalSeconds % 60;
-            countdown.textContent = 'Temps restant : ' +
-              (days ? days + ' j ' : '') +
-              String(hours).padStart(2, '0') + ' h ' +
-              String(minutes).padStart(2, '0') + ' min ' +
-              String(seconds).padStart(2, '0') + ' s';
           }
           matchItem.appendChild(countdown);
           body.appendChild(matchItem);
