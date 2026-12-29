@@ -44,3 +44,11 @@
 
 ## Règle de mise à jour
 Après chaque audit, indiquer la date, la méthode, les éléments vérifiés, les limites et les corrections confirmées. Supprimer ou marquer obsolète un constat uniquement après vérification.
+
+## Mise à jour de la bêta — branche de travail
+- La PR #4 a été fusionnée dans `main` avec le commit `287a1469ad1ed53f4b3c7c6b7e5b61bae218166b`. GitHub Actions Pages a terminé avec succès (run 52353256631).
+- La branche `feature/beta-analytics-holidays` contient une évolution isolée de `beta.html` et l'ajout de `logo-ascendia.svg`.
+- Les statistiques et courbes ajoutées sont des données de démonstration locales ; elles ne sont pas reliées à Supabase.
+- Le sélecteur d'ambiance est retiré de l'espace joueur et déplacé dans l'espace organisateur. Le calendrier automatique couvre une première sélection de fêtes fixes et calcule Pâques. Ramadan et Tabaski restent à confirmer chaque année car leurs dates sont lunaires.
+- Le SVG du logo a été tracé depuis l'image de référence fournie dans la conversation ; l'intégration est limitée à la bêta de cette branche.
+- Analyse syntaxique JavaScript réussie. Aucun test interactif sur navigateur Android ni test réel Supabase n'a été réalisé pour cette branche.
