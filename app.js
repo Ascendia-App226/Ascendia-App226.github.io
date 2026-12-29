@@ -657,7 +657,7 @@
     if (!u) return false;
     var res = await Promise.all([
       SB.select('profiles', 'id=eq.' + u.id + '&select=*'),
-      SB.select('profile_private', 'id=eq.' + u.id + '&select=*')
+      SB.select('profile_private', 'id=eq.' + u.id + '&select=lang,tutorial_done')
     ]);
     S.profile = res[0][0] || null;
     S.priv = res[1][0] || null;
