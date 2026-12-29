@@ -9,6 +9,10 @@ Ce journal commence avec les éléments retrouvés dans le contexte de travail. 
 - Ajout des photos de profil et des illustrations originales des gemmes à la liste des fonctionnalités futures.
 - Aucun code applicatif, paramètre Supabase, donnée de production ou déploiement n'a été modifié dans cette étape.
 
+- Bêta événementielle : retrait des anciens styles génériques de saisons et retour au thème neutre hors fête/événement, proposé sur la branche de la PR #5. La PR #13 ajoute cinq tests statiques ; CI `52478806946` : succès. Ces modifications restent en branches de proposition, non fusionnées et non déployées.
+- Vérification CI des têtes actuelles des PR #7 à #11 : cinq workflows terminés avec succès. Les essais Android et revues complémentaires restent ouverts.
+- Aucun changement de production ni de configuration/donnée Supabase.
+
 ## 2026-12-28
 - Consolidation initiale de la documentation durable du projet.
 - Le dépôt avait précédemment fait l'objet d'un nettoyage de doublons : `index (1).html`, `index (2).html`, `index .html`, `icon-192 (1).png`, `icon-512 (1).png`, `logo (1).png` et `manifest (1).webmanifest`.
