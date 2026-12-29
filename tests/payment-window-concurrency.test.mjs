@@ -22,7 +22,7 @@ test('payment declaration locks season then entry and checks account status', ()
 test('payment window close and draw refuse unresolved declared payments', () => {
   for (const name of ['close_payment_window','run_draw']) {
     const match = sql.match(new RegExp(
-      'create or replace function public\\\\.' + name + '\\\\b[\\\\s\\\\S]*?as \\\\$function\\\\$([\\\\s\\\\S]*?)\\\\$function\\\\$;',
+      'create or replace function public\\.' + name + '\\b[\\s\\S]*?as \\$function\\$([\\s\\S]*?)\\$function\\$;',
       'i'
     ));
     assert.ok(match, 'missing ' + name);
