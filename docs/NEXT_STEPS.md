@@ -51,3 +51,9 @@ Point de reprise établi le 29 décembre 2026. Réordonner après chaque session
 
 ## Limites
 Les tâches de cette liste ne constituent pas une autorisation de mettre en service des mécanismes financiers, d'inscription payante ou de récompenses. Les aspects réglementaires, d'âge, financiers et de protection des utilisateurs nécessitent des validations appropriées distinctes.
+
+
+## Revue complémentaire — centre de matchs
+- [ ] Afficher un compte à rebours vivant jusqu'à `deadline_at` sur chaque match (jours, heures, minutes, secondes), et non uniquement une date limite formatée. La PR #8 affiche actuellement `Date limite :` via `fmtDate()` ; le compte à rebours validé reste donc à implémenter et tester.
+- [ ] Définir l'affichage des échéances nulles/expirées et vérifier que le compte à rebours s'arrête proprement à zéro sans modifier le statut du match.
+- [ ] Ajouter des tests unitaires du calcul de durée restante et un test de mise à jour/arrêt du compteur lors du changement de vue.
