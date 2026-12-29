@@ -4,11 +4,13 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 
 const html = await readFile(new URL('../beta.html', import.meta.url), 'utf8');
-const scriptMatch = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1);
+const open = html.lastIndexOf('<script>');
+const close = html.indexOf('</script>', open);
+const script = open >= 0 && close >= 0 ? html.slice(open + 8, close) : '';
 
 test('le script embarqué de la bêta est syntaxiquement valide', () => {
-  assert.ok(scriptMatch, 'script embarqué introuvable');
-  assert.doesNotThrow(() => new vm.Script(scriptMatch[1]));
+  assert.ok(script, 'script embarqué introuvable');
+  assert.doesNotThrow(() => new vm.Script(script));
 });
 
 test('les décorations sont associées à des fêtes ou événements, pas aux saisons', () => {
@@ -18,19 +20,20 @@ test('les décorations sont associées à des fêtes ou événements, pas aux sa
   for (const season of ['winter', 'spring', 'summer', 'autumn']) {
     assert.ok(!html.includes('data-season="' + season + '"'), 'thème saisonnier détecté : ' + season);
   }
+  assert.ok(html.includes('<body data-season="neutral">'), 'la bêta doit démarrer sur le thème neutre');
 });
 
-test('le calendrier garde une option neutre et un aperçu organisateur', () => {
-  assert.match(html, /Calendrier automatique/);
-  assert.match(html, /event-preview/);
-  assert.match(html, /auto='event'/);
+test('le calendrier garde une option automatique et un aperçu organisateur', () => {
+  assert.ok(html.includes('Calendrier automatique'));
+  assert.ok(html.includes('event-preview'));
+  assert.ok(html.includes("auto='event'"));
 });
 
 test('les dates de Pâques sont calculées et les dates lunaires restent à confirmer', () => {
-  assert.match(html, /function easterDate\\(year\\)/);
-  assert.match(html, /dates lunaires devront être confirmées chaque année/);
+  assert.ok(html.includes('function easterDate(year)'));
+  assert.ok(html.includes('dates lunaires devront être confirmées chaque année'));
 });
 
 test('les animations respectent la préférence de mouvement réduit', () => {
-  assert.match(html, /prefers-reduced-motion:\s*reduce/);
+  assert.ok(html.includes('prefers-reduced-motion:reduce'));
 });
