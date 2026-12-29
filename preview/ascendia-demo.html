@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11152F">
+<title>Ascendia | Démonstration visuelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css">
+<style>
+:root{--nuit:#11152F;--nuit-2:#1B2144;--nuit-3:#29345F;--perle:#ECEEF5;--perle-dim:rgba(236,238,245,.68);--ligne:rgba(205,214,239,.14);--ambre:#D9A441;--jade:#38A879;--saphir:#4C7FE0;--rubis:#D94A68;--amethyste:#A078DC}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 50% -20%,#303b70 0,transparent 48%),var(--nuit);color:var(--perle);font-family:Sora,system-ui,sans-serif;margin:0;min-height:100vh}
+.demo{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 108px}
+.demo-banner{display:flex;align-items:center;gap:9px;border:1px solid rgba(160,120,220,.35);background:rgba(160,120,220,.09);padding:10px 12px;border-radius:13px;font-size:11px;color:#d8c9f5;letter-spacing:.04em}
+.demo-dot{width:7px;height:7px;border-radius:50%;background:#A078DC;box-shadow:0 0 12px #A078DC}
+.top{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 20px}
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:38px;height:38px;border:1px solid #ffffff24;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#303b70,#171c3b);font-size:20px;font-weight:800;color:#e9eaf4}.brand-name{font-size:18px;font-weight:800;letter-spacing:.04em}.brand-sub{font-size:10px;color:var(--perle-dim);letter-spacing:.08em}
+.season-chip{border:1px solid var(--ligne);background:#ffffff08;border-radius:999px;padding:7px 10px;font-size:10px;color:#d7dced}
+.view{display:none;animation:appear .22s ease}.view.active{display:block}@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#aeb8d7;font-weight:700}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.04em;margin:7px 0 8px}h2{font-size:16px;margin:0;font-weight:700}p{margin:0}
+.muted{color:var(--perle-dim)}.small{font-size:11px;line-height:1.5}
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff18;border-radius:22px;padding:20px;background:linear-gradient(135deg,#252e5b 0%,#191e40 62%,#171a36 100%);box-shadow:0 18px 44px #05081755;margin:17px 0}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-65px;top:-78px;background:radial-gradient(circle,#a078dc3b,transparent 68%);pointer-events:none}
+.hero-line{display:flex;align-items:center;justify-content:space-between;gap:12px}.hero-title{font-size:22px;font-weight:800;letter-spacing:-.04em;margin:8px 0 4px}.hero-gems{display:flex;gap:3px;align-items:center}.hero-gems svg{width:24px;height:24px}
+.hero-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{font-size:10px;border-radius:999px;padding:6px 9px;background:#ffffff0c;border:1px solid #ffffff17;color:#d9def0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.metric,.panel{background:linear-gradient(145deg,#1d2448,#171c39);border:1px solid var(--ligne);border-radius:16px;padding:14px}.metric strong{display:block;font-size:22px;margin-top:5px;letter-spacing:-.04em}.metric span{font-size:10px;color:var(--perle-dim)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section-head span{font-size:10px;color:#b8c0d9}
+.match{display:flex;align-items:center;gap:11px;padding:13px 12px;border-radius:15px;background:#ffffff08;border:1px solid var(--ligne);margin-top:8px}.avatar{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#394675,#20294f);font-size:12px;font-weight:800;border:1px solid #ffffff1c;flex:none}.match-info{flex:1;min-width:0}.match-name{font-size:12px;font-weight:700}.match-meta{font-size:10px;color:var(--perle-dim);margin-top:3px}.status{font-size:9px;color:#e7c982;background:#d9a44118;border:1px solid #d9a44138;padding:5px 7px;border-radius:999px}
+.timer{font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;color:#f0dba8;letter-spacing:.03em;margin-top:4px}
+.division{display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;border:1px solid var(--ligne);background:#ffffff08;margin-top:8px}.division svg{width:45px;height:45px;flex:none}.division-main{flex:1}.division-name{font-size:13px;font-weight:700}.division-desc{font-size:10px;color:var(--perle-dim);margin-top:3px}.rank{font-size:10px;color:#c9d1e8}
+.table-head,.table-row{display:grid;grid-template-columns:28px 1fr 34px 34px 38px;align-items:center;gap:5px;padding:10px 8px}.table-head{font-size:9px;color:#aab4d0;border-bottom:1px solid var(--ligne)}.table-row{font-size:10px;border-bottom:1px solid #ffffff0b}.table-row:last-child{border:0}.pos{color:#aeb8d7}.player{font-weight:600}.pts{font-weight:800;text-align:right}
+.profile-card{text-align:center;padding:24px 16px}.profile-avatar{width:76px;height:76px;border-radius:24px;margin:0 auto 12px;display:grid;place-items:center;font-size:22px;font-weight:800;background:linear-gradient(145deg,#7a65ad,#303a6b);border:1px solid #ffffff3a;box-shadow:0 10px 30px #090d25}.profile-name{font-size:18px;font-weight:800}.profile-tag{font-size:10px;color:var(--perle-dim);margin-top:4px}
+.nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#11152fee;backdrop-filter:blur(18px);border-top:1px solid var(--ligne)}
+.nav button{border:0;background:transparent;color:#9ca7c8;font:600 9px Sora,sans-serif;padding:7px 2px;border-radius:12px;display:grid;justify-items:center;gap:4px;cursor:pointer}.nav button b{font-size:17px;font-weight:500}.nav button.active{background:#ffffff0d;color:#f1efff}.nav button.active b{color:#c4a8ff}
+.note{margin-top:18px;text-align:center;color:#929cba;font-size:9px;line-height:1.5}
+@media(min-width:520px){body{padding:22px 0}.demo{min-height:calc(100vh - 44px);border:1px solid #ffffff13;border-radius:26px;box-shadow:0 25px 80px #05081788;padding-top:20px}.nav{bottom:22px;border-radius:0 0 26px 26px}}
+@media(prefers-reduced-motion:reduce){.view.active{animation:none}}
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="demo-banner"><i class="demo-dot"></i><span>DÉMONSTRATION VISUELLE · DONNÉES FICTIVES · MODE LECTURE</span></div>
+  <header class="top"><div class="brand"><div class="brand-mark">A</div><div><div class="brand-name">ASCENDIA</div><div class="brand-sub">CHAQUE MATCH, UNE MARCHE DE PLUS.</div></div></div><div class="season-chip">APERÇU · SAISON 08</div></header>
+
+  <section class="view active" id="home">
+    <div class="eyebrow">Espace joueur · aperçu</div><h1>La progression<br>prend forme.</h1><p class="small muted">Bienvenue dans l'univers Ascendia. Voici un exemple de saison avec des données entièrement fictives.</p>
+    <div class="hero">
+      <div class="hero-line"><span class="eyebrow">Ta division actuelle</span><span class="pill">SAISON EN COURS</span></div>
+      <div class="hero-line"><div><div class="hero-title">Saphir</div><div class="small muted">Division 03 · Poule C</div></div><svg viewBox="0 0 128 128" width="92" height="92" aria-label="Gemme Saphir"><use href="../division-gems.svg#gem-saphir"/></svg></div>
+      <div class="hero-foot"><span class="pill">Rang 04 / 08</span><span class="pill">3 matchs terminés</span><span class="pill">Progression de saison</span></div>
+    </div>
+    <div class="grid2"><div class="metric"><span>POINTS</span><strong>07</strong><span>Classement fictif</span></div><div class="metric"><span>PROCHAINE ÉCHÉANCE</span><strong id="home-time">48:00:00</strong><span>Fenêtre de démonstration</span></div></div>
+    <div class="section-head"><h2>Prochain match</h2><span>Journée 04</span></div>
+    <div class="panel"><div class="match" style="margin:0;padding:0;border:0;background:none"><div class="avatar">YT</div><div class="match-info"><div class="match-name">Yuki Tendo <span class="muted">VS</span> Kaito R.</div><div class="match-meta">Poule C · Match fictif</div><div class="timer" id="home-countdown">48 h 00 min 00 s</div></div><span class="status">À venir</span></div></div>
+    <div class="note">Aucun compte réel, match réel ou résultat réel n'est connecté à cette démonstration.</div>
+  </section>
+
+  <section class="view" id="divisions">
+    <div class="eyebrow">Le parcours</div><h1>Cinq divisions.<br>Un seul ascenseur.</h1><p class="small muted">Chaque gemme possède sa propre silhouette et sa couleur officielle.</p>
+    <div class="division"><svg viewBox="0 0 128 128"><use href="../division-gems.svg#gem-ambre"/></svg><div class="division-main"><div class="division-name">Ambre</div><div class="division-desc">Goutte facettée · Accès illimité</div></div><span class="rank">01</span></div>
+    <div class="division"><svg viewBox="0 0 128 128"><use href="../division-gems.svg#gem-jade"/></svg><div class="division-main"><div class="division-name">Jade</div><div class="division-desc">Taille émeraude · 64 places</div></div><span class="rank">02</span></div>
+    <div class="division"><svg viewBox="0 0 128 128"><use href="../division-gems.svg#gem-saphir"/></svg><div class="division-main"><div class="division-name">Saphir</div><div class="division-desc">Taille classique · 32 places</div></div><span class="rank">03</span></div>
+    <div class="division"><svg viewBox="0 0 128 128"><use href="../division-gems.svg#gem-rubis"/></svg><div class="division-main"><div class="division-name">Rubis</div><div class="division-desc">Brillant rond · 16 places</div></div><span class="rank">04</span></div>
+    <div class="division"><svg viewBox="0 0 128 128"><use href="../division-gems.svg#gem-amethyste"/></svg><div class="division-main"><div class="division-name">Améthyste</div><div class="division-desc">Amas cristallin · 8 places</div></div><span class="rank">05</span></div>
+    <div class="note">Les capacités sont présentées à titre descriptif. Aucun classement n'est modifié ici.</div>
+  </section>
+
+  <section class="view" id="matches">
+    <div class="eyebrow">Calendrier fictif</div><h1>Le terrain<br>t'attend.</h1><p class="small muted">Exemple de calendrier avec une fenêtre de 48 heures par match.</p>
+    <div class="section-head"><h2>Journée 04</h2><span>48 heures</span></div>
+    <div class="panel"><div class="match" style="margin:0;padding:0;border:0;background:none"><div class="avatar">YT</div><div class="match-info"><div class="match-name">Yuki Tendo · Kaito R.</div><div class="match-meta">Saphir · Poule C · À jouer</div><div class="timer" id="match-countdown">48 h 00 min 00 s</div></div><span class="status">En attente</span></div></div>
+    <div class="match"><div class="avatar">AM</div><div class="match-info"><div class="match-name">Aki M. · Ren S.</div><div class="match-meta">Saphir · Poule C</div></div><span class="pill">2 - 1</span></div>
+    <div class="match"><div class="avatar">HN</div><div class="match-info"><div class="match-name">Haru N. · Sora K.</div><div class="match-meta">Saphir · Poule C</div></div><span class="pill">1 - 1</span></div>
+    <div class="note">Les scores affichés sont fictifs. La saisie de score, les captures et les validations ne sont pas disponibles dans cette prévisualisation.</div>
+  </section>
+
+  <section class="view" id="ranking">
+    <div class="eyebrow">Poule C · Saphir</div><h1>Le classement.</h1><p class="small muted">Tableau d'exemple pour visualiser la hiérarchie de la poule.</p>
+    <div class="panel" style="padding:8px;margin-top:18px"><div class="table-head"><span>#</span><span>JOUEUR</span><span>MJ</span><span>DB</span><span>PTS</span></div>
+    <div class="table-row"><span class="pos">01</span><span class="player">Aki M.</span><span>04</span><span>+5</span><span class="pts">10</span></div>
+    <div class="table-row"><span class="pos">02</span><span class="player">Yuki Tendo</span><span>04</span><span>+3</span><span class="pts">07</span></div>
+    <div class="table-row"><span class="pos">03</span><span class="player">Kaito R.</span><span>04</span><span>+1</span><span class="pts">06</span></div>
+    <div class="table-row"><span class="pos">04</span><span class="player">Haru N.</span><span>04</span><span>0</span><span class="pts">05</span></div>
+    <div class="table-row"><span class="pos">05</span><span class="player">Sora K.</span><span>04</span><span>-2</span><span class="pts">04</span></div>
+    <div class="table-row"><span class="pos">06</span><span class="player">Ren S.</span><span>04</span><span>-7</span><span class="pts">01</span></div></div>
+    <div class="note">Classement de démonstration, sans lien avec les résultats d'Ascendia.</div>
+  </section>
+
+  <section class="view" id="profile">
+    <div class="eyebrow">Carte joueur</div><h1>Ton identité<br>Ascendia.</h1>
+    <div class="panel profile-card" style="margin-top:18px"><div class="profile-avatar">YT</div><div class="profile-name">Yuki Tendo</div><div class="profile-tag">PROFIL FICTIF · MEMBRE DE DÉMONSTRATION</div><div class="hero-foot" style="justify-content:center"><span class="pill">Division Saphir</span><span class="pill">Poule C</span></div></div>
+    <div class="grid2"><div class="metric"><span>SAISON</span><strong>08</strong><span>Exemple</span></div><div class="metric"><span>RANG</span><strong>04</strong><span>Sur 08 joueurs</span></div></div>
+    <div class="note">Les profils, noms et statistiques de cette page sont inventés pour la prévisualisation.</div>
+  </section>
+</main>
+<nav class="nav" aria-label="Navigation de démonstration">
+  <button class="active" data-view="home"><b>⌂</b>Accueil</button>
+  <button data-view="divisions"><b>✧</b>Divisions</button>
+  <button data-view="matches"><b>◷</b>Matchs</button>
+  <button data-view="ranking"><b>≡</b>Classement</button>
+  <button data-view="profile"><b>◉</b>Profil</button>
+</nav>
+<script>
+(function(){
+  var started=Date.now(),duration=48*60*60*1000;
+  function tick(){
+    var left=Math.max(0,duration-(Date.now()-started));
+    var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+    var value=String(h).padStart(2,'0')+' h '+String(m).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s';
+    ['home-countdown','match-countdown'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=value;});
+    var compact=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    var home=document.getElementById('home-time');if(home)home.textContent=compact;
+  }
+  tick();setInterval(tick,1000);
+  document.querySelectorAll('[data-view]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id===btn.dataset.view);});
+      document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('active',b===btn);});
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
