@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.choose_leftover_option(p_entry bigint, p_choic
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$
+AS $function$;
 declare
   me uuid := auth.uid();
   e public.season_entries%rowtype;
@@ -33,7 +33,7 @@ begin
 
   perform public.log_action('choose_leftover_option', jsonb_build_object('entry', p_entry, 'choice', p_choice));
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.confirm_payout_received(p_payout bigint)
@@ -41,7 +41,7 @@ CREATE OR REPLACE FUNCTION public.confirm_payout_received(p_payout bigint)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$
+AS $function$;
 declare
   me uuid := auth.uid();
   po public.payouts%rowtype;
@@ -58,7 +58,7 @@ begin
   update public.payouts set status = 'received', received_at = now() where id = p_payout;
   perform public.log_action('confirm_payout_received', jsonb_build_object('payout', p_payout));
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.declare_payment(p_entry bigint, p_operator text, p_reference text, p_sender text, p_paid_at timestamp with time zone, p_screenshot text DEFAULT NULL::text)
@@ -66,7 +66,7 @@ CREATE OR REPLACE FUNCTION public.declare_payment(p_entry bigint, p_operator tex
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$
+AS $function$;
 declare
   me uuid := auth.uid();
   e public.season_entries%rowtype;
@@ -110,7 +110,7 @@ begin
   perform public.log_action('declare_payment', jsonb_build_object('payment', new_payment, 'entry', p_entry));
   return new_payment;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.decline_promotion()
@@ -118,7 +118,7 @@ CREATE OR REPLACE FUNCTION public.decline_promotion()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$
+AS $function$;
 declare
   me uuid := auth.uid();
   sid bigint;
@@ -202,7 +202,7 @@ begin
     'Tu restes dans ta division pour la prochaine saison.', false);
   perform public.log_action('decline_promotion', jsonb_build_object('player', me, 'replacement', rep_res.player_id));
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.report_payout_missing(p_payout bigint)
@@ -210,7 +210,7 @@ CREATE OR REPLACE FUNCTION public.report_payout_missing(p_payout bigint)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$
+AS $function$;
 declare
   me uuid := auth.uid();
   po public.payouts%rowtype;
@@ -227,5 +227,5 @@ begin
   update public.payouts set status = 'disputed' where id = p_payout;
   perform public.log_action('report_payout_missing', jsonb_build_object('payout', p_payout));
 end;
-$function$
+$function$;
 
