@@ -1234,6 +1234,17 @@
     logError(err, 'competition');
     box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
   }
+  async function uploadMatchProof(file, matchId) {
+    var allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!file || allowed.indexOf(file.type) === -1 || file.size > 10 * 1024 * 1024) {
+      throw new Error('Choisis une capture JPEG, PNG ou WebP de moins de 10 Mo.');
+    }
+    var uid = SB.user().id;
+    var blob = await compress(file, { max: 1600, bytes: 500000 });
+    var path = uid + '/match-' + matchId + '-' + Date.now() + '.jpg';
+    await SB.upload('proofs', path, blob, 'image/jpeg');
+    return path;
+  }
   routes['/poule'] = authed(async function () {
     var body = el('div', { class: 'list' });
     mount(appScreen('home', 'Ma poule', [body, el('div', { class: 'spinner', role: 'status' })]));
@@ -1276,7 +1287,7 @@
       } else {
         var uid = SB.user().id;
         var rows = await SB.select('matches',
-          'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,' +
+          'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,' +
           'playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo)' +
           '&pool_id=eq.' + entry.pool_id + '&or=(player_a.eq.' + uid + ',player_b.eq.' + uid + ')' +
           '&order=round.asc');
@@ -1317,6 +1328,91 @@
             }
           }
           matchItem.appendChild(countdown);
+
+          var actions = el('div', { class: 'btn-row' });
+          if (m.status === 'scheduled') {
+            if (m.extension_requested_by && m.extension_requested_by !== uid) {
+              actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Accepter le report' }), async function () {
+                await SB.rpc('accept_extension', { p_match: m.id });
+              }));
+              actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Refuser' }), async function () {
+                await SB.rpc('decline_extension', { p_match: m.id });
+              }));
+            } else if (m.extension_requested_by === uid) {
+              actions.appendChild(el('span', { class: 'hint', text: 'Demande de report envoyée.' }));
+            } else if (!m.extended_by) {
+              actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Demander un report' }), async function () {
+                await SB.rpc('request_extension', { p_match: m.id });
+              }));
+            }
+            actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Déclarer le score' }), async function () {
+              var myRaw = window.prompt('Ton nombre de buts (0 à 30) :');
+              if (myRaw === null) return false;
+              var oppRaw = window.prompt('Nombre de buts de ton adversaire (0 à 30) :');
+              if (oppRaw === null) return false;
+              if (!/^(?:[0-9]|[12][0-9]|30)$/.test(myRaw.trim()) ||
+                  !/^(?:[0-9]|[12][0-9]|30)$/.test(oppRaw.trim())) {
+                toast('Entre deux scores entiers compris entre 0 et 30.');
+                return false;
+              }
+              var myScore = Number(myRaw), oppScore = Number(oppRaw);
+              if (myScore < oppScore) {
+                toast('Seul le gagnant peut déclarer le score. En cas de nul, les deux joueurs peuvent le faire.');
+                return false;
+              }
+              var fileInput = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', class: 'sr' });
+              matchItem.appendChild(fileInput);
+              return new Promise(function (resolve, reject) {
+                fileInput.addEventListener('change', async function () {
+                  var file = fileInput.files && fileInput.files[0];
+                  if (!file) { resolve(false); return; }
+                  try {
+                    var proofPath = await uploadMatchProof(file, m.id);
+                    await SB.rpc('submit_score', {
+                      p_match: m.id,
+                      p_score_a: mineA ? myScore : oppScore,
+                      p_score_b: mineA ? oppScore : myScore,
+                      p_proof: proofPath
+                    });
+                    resolve();
+                  } catch (err) { reject(err); }
+                }, { once: true });
+                fileInput.click();
+              });
+            }));
+          } else if (m.status === 'score_pending') {
+            if (m.proof_path) {
+              var proofBox = el('div');
+              actions.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture', onclick: function () { showProof(proofBox, m.proof_path); } }));
+              matchItem.appendChild(proofBox);
+            }
+            if (m.entered_by !== uid) {
+              actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Confirmer le score' }), async function () {
+                await SB.rpc('confirm_score', { p_match: m.id });
+              }));
+              actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Contester' }), async function () {
+                var reason = window.prompt('Explique brièvement pourquoi tu contestes ce score (3 caractères minimum) :');
+                if (reason === null) return false;
+                if (reason.trim().length < 3) { toast('Le motif doit contenir au moins 3 caractères.'); return false; }
+                await SB.rpc('dispute_score', { p_match: m.id, p_reason: reason.trim(), p_proof: null });
+              }));
+            } else {
+              actions.appendChild(el('span', { class: 'hint', text: 'En attente de la validation de ton adversaire.' }));
+            }
+          } else if (m.status === 'disputed') {
+            actions.appendChild(el('span', { class: 'hint', text: 'Le litige est transmis à l’organisateur.' }));
+            if (m.proof_path) {
+              var disputedProofBox = el('div');
+              actions.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture', onclick: function () { showProof(disputedProofBox, m.proof_path); } }));
+              matchItem.appendChild(disputedProofBox);
+            }
+            if (m.proof_path_b) {
+              var counterProofBox = el('div');
+              actions.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la preuve de contestation', onclick: function () { showProof(counterProofBox, m.proof_path_b); } }));
+              matchItem.appendChild(counterProofBox);
+            }
+          }
+          if (actions.childNodes.length) matchItem.appendChild(actions);
           body.appendChild(matchItem);
           updateMatchCountdown();
           if (Number.isFinite(deadlineMs) && deadlineMs > Date.now()) {
