@@ -33,3 +33,10 @@ Pour chaque nouvelle entrée, préciser :
 - commit GitHub si disponible.
 
 Ne consigner que les changements réellement effectués. Ne pas confondre une proposition avec une modification.
+
+
+## 29 décembre 2026 — Correction CSS de la bêta événementielle
+- Revue du HTML de la branche #13 : détection d'une séquence `\\n` littérale dans la feuille de style avant `.topbar`, susceptible de perturber l'analyse CSS.
+- Correction reportée sur les branches des PR #5 et #13.
+- Ajout d'un test de non-régression dans `tests/beta-event-calendar.test.mjs`.
+- CI du commit final du test à confirmer ; aucune validation Android, fusion, publication ou modification de production effectuée.
