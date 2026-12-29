@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="amberBody" x1="18%" y1="8%" x2="84%" y2="96%"><stop stop-color="#FFF0B8"/><stop offset=".22" stop-color="#F6C45B"/><stop offset=".58" stop-color="#C98224"/><stop offset="1" stop-color="#713A19"/></linearGradient>
+    <linearGradient id="jadeBody" x1="10%" y1="8%" x2="90%" y2="92%"><stop stop-color="#D5FFE9"/><stop offset=".24" stop-color="#66D5A0"/><stop offset=".62" stop-color="#16845D"/><stop offset="1" stop-color="#064735"/></linearGradient>
+    <linearGradient id="sapphireBody" x1="12%" y1="4%" x2="88%" y2="100%"><stop stop-color="#D8E9FF"/><stop offset=".2" stop-color="#78A9FF"/><stop offset=".58" stop-color="#3269D2"/><stop offset="1" stop-color="#142D75"/></linearGradient>
+    <linearGradient id="rubyBody" x1="10%" y1="5%" x2="90%" y2="95%"><stop stop-color="#FFD6DC"/><stop offset=".2" stop-color="#FF718A"/><stop offset=".58" stop-color="#D52E55"/><stop offset="1" stop-color="#74112F"/></linearGradient>
+    <linearGradient id="amethystBody" x1="15%" y1="0%" x2="85%" y2="100%"><stop stop-color="#F0DFFF"/><stop offset=".25" stop-color="#B78AEF"/><stop offset=".65" stop-color="#8050C8"/><stop offset="1" stop-color="#40216F"/></linearGradient>
+    <linearGradient id="facetLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".88"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="facetShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#160F32" stop-opacity=".04"/><stop offset="1" stop-color="#160F32" stop-opacity=".58"/></linearGradient>
+    <filter id="gemShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <symbol id="gem-ambre" viewBox="0 0 128 128">
+    <g filter="url(#gemShadow)">
+      <path d="M64 10 C78 25 101 45 101 72 C101 95 84 113 64 116 C44 113 27 95 27 72 C27 45 50 25 64 10Z" fill="url(#amberBody)" stroke="#FFE7A4" stroke-width="2"/>
+      <path d="M64 10 L82 45 L64 38 L46 45Z" fill="#FFF4C9" opacity=".76"/>
+      <path d="M46 45 L64 38 L64 108 L34 76Z" fill="#F7C45C" opacity=".58"/>
+      <path d="M82 45 L64 38 L64 108 L94 76Z" fill="#8D4A1D" opacity=".42"/>
+      <path d="M34 76 L64 108 L94 76 L82 45 L46 45Z" fill="url(#facetShade)"/>
+      <path d="M47 27 Q57 18 68 18" fill="none" stroke="#FFF8D8" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <path d="M39 63 Q38 76 45 86" fill="none" stroke="#FFF1C0" stroke-width="2" opacity=".55"/>
+    </g>
+  </symbol>
+  <symbol id="gem-jade" viewBox="0 0 128 128">
+    <g filter="url(#gemShadow)">
+      <path d="M35 13 H93 L115 35 V93 L93 115 H35 L13 93 V35Z" fill="url(#jadeBody)" stroke="#B9F8D8" stroke-width="2"/>
+      <path d="M35 13 H93 L80 34 H48Z" fill="#D8FFEA" opacity=".8"/>
+      <path d="M93 13 L115 35 L94 48 L80 34Z" fill="#8BE4B7" opacity=".62"/>
+      <path d="M115 35 V93 L94 80 V48Z" fill="#07553F" opacity=".5"/>
+      <path d="M115 93 L93 115 L80 94 L94 80Z" fill="#0A6047" opacity=".7"/>
+      <path d="M93 115 H35 L48 94 H80Z" fill="#C4FFE0" opacity=".3"/>
+      <path d="M35 115 L13 93 L34 80 L48 94Z" fill="#0B5C44" opacity=".55"/>
+      <path d="M13 93 V35 L34 48 V80Z" fill="#B1F4D0" opacity=".45"/>
+      <path d="M13 35 L35 13 L48 34 L34 48Z" fill="#E8FFF2" opacity=".72"/>
+      <path d="M48 34 H80 L94 48 V80 L80 94 H48 L34 80 V48Z" fill="url(#facetShade)"/>
+      <path d="M43 26 H85" stroke="#F1FFF7" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </symbol>
+  <symbol id="gem-saphir" viewBox="0 0 128 128">
+    <g filter="url(#gemShadow)">
+      <path d="M25 19 H103 L119 43 L64 116 L9 43Z" fill="url(#sapphireBody)" stroke="#C8DEFF" stroke-width="2"/>
+      <path d="M25 19 H103 L91 42 H37Z" fill="#E5F0FF" opacity=".78"/>
+      <path d="M25 19 L37 42 L9 43Z" fill="#A9C9FF" opacity=".7"/>
+      <path d="M103 19 L91 42 L119 43Z" fill="#173F9C" opacity=".68"/>
+      <path d="M9 43 H37 L64 116Z" fill="#7EA9F5" opacity=".54"/>
+      <path d="M37 42 H91 L64 116Z" fill="#3F7DE7" opacity=".48"/>
+      <path d="M91 42 H119 L64 116Z" fill="#102966" opacity=".62"/>
+      <path d="M37 42 L64 34 L91 42" fill="none" stroke="#F0F6FF" stroke-width="2" opacity=".8"/>
+      <path d="M47 51 L64 102" stroke="#DDEAFF" stroke-width="2" opacity=".38"/>
+    </g>
+  </symbol>
+  <symbol id="gem-rubis" viewBox="0 0 128 128">
+    <g filter="url(#gemShadow)">
+      <circle cx="64" cy="64" r="51" fill="url(#rubyBody)" stroke="#FFC0CD" stroke-width="2"/>
+      <path d="M64 13 L82 30 L64 48 L46 30Z" fill="#FFE0E5" opacity=".82"/>
+      <path d="M82 30 L115 64 L89 64 L64 48Z" fill="#FF9CAD" opacity=".62"/>
+      <path d="M115 64 L82 98 L64 80 L89 64Z" fill="#7E1536" opacity=".58"/>
+      <path d="M82 98 L64 115 L46 98 L64 80Z" fill="#A51B43" opacity=".72"/>
+      <path d="M46 98 L13 64 L39 64 L64 80Z" fill="#F65A79" opacity=".5"/>
+      <path d="M13 64 L46 30 L64 48 L39 64Z" fill="#FFD2DC" opacity=".52"/>
+      <path d="M39 64 L64 48 L89 64 L64 80Z" fill="#F04C6D" opacity=".78"/>
+      <path d="M46 30 L64 13 L82 30 L64 48Z" fill="#FFF0F2" opacity=".46"/>
+      <path d="M35 31 Q45 20 58 18" fill="none" stroke="#FFF5F6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </symbol>
+  <symbol id="gem-amethyste" viewBox="0 0 128 128">
+    <g filter="url(#gemShadow)">
+      <path d="M18 110 L18 67 L37 25 L55 67 V110Z" fill="url(#amethystBody)" stroke="#E4CCFF" stroke-width="1.5"/>
+      <path d="M44 110 L44 48 L64 8 L84 48 V110Z" fill="#B58AEF" stroke="#EAD9FF" stroke-width="1.5"/>
+      <path d="M73 110 L73 68 L94 32 L115 68 V110Z" fill="#8054C7" stroke="#D7B9FF" stroke-width="1.5"/>
+      <path d="M18 67 L37 25 L37 110 H18Z" fill="#E9D8FF" opacity=".5"/>
+      <path d="M37 25 L55 67 L55 110 H37Z" fill="#59318D" opacity=".58"/>
+      <path d="M44 48 L64 8 L64 110 H44Z" fill="#EAD9FF" opacity=".48"/>
+      <path d="M64 8 L84 48 L84 110 H64Z" fill="#61399C" opacity=".55"/>
+      <path d="M73 68 L94 32 L94 110 H73Z" fill="#D8C0FF" opacity=".42"/>
+      <path d="M94 32 L115 68 L115 110 H94Z" fill="#44246F" opacity=".62"/>
+      <path d="M28 76 L37 53 L46 76" fill="none" stroke="#F5ECFF" stroke-width="2" opacity=".72"/>
+      <path d="M54 54 L64 29 L75 54" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".75"/>
+    </g>
+  </symbol>
+</svg>
