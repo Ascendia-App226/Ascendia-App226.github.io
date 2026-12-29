@@ -55,3 +55,15 @@ Les tâches de cette liste ne constituent pas une autorisation de mettre en serv
 - Les quatre PR sont toujours ouvertes, en brouillon et non fusionnées au dernier contrôle. Pour la PR #10, les derniers commits après le code testé sont documentaires uniquement.
 - Aucun de ces résultats ne remplace les essais sur Android, les tests multi-comptes ou la validation runtime Supabase.
 - La vérification de l'URL publique par l'outil de consultation n'a pas abouti ; cela ne permet pas de conclure que le site est hors ligne. Le contrôle navigateur réel reste à faire.
+
+
+## Consolidation de validation — 29 décembre 2026
+- [x] Regrouper les évolutions du centre de matchs, du thème, des événements, du compte à rebours, de l'Auth, des avatars et du service worker dans la PR #16.
+- [x] Exécuter node --check app.js et node --test tests/*.test.mjs dans GitHub Actions : 44 tests réussis, 0 échec.
+- [x] Vérifier les workflows push et pull request de la branche consolidée.
+- [x] Fermer les PR redondantes après reprise de leurs changements dans #16.
+- [ ] Effectuer une validation fonctionnelle sur un téléphone Android réel : navigation, affichage, formulaires, installation PWA, reprise après perte de réseau.
+- [ ] Tester plusieurs comptes et onglets dans un environnement Auth de test, y compris expiration, changement de compte et déconnexion.
+- [ ] Valider les requêtes du centre de matchs avec des données de test et confirmer les permissions Supabase sans toucher à la production.
+- [ ] Reprendre séparément la documentation de règles de compétition de la PR #12 et le prototype analytique/calendrier des PR #5/#13.
+- [ ] Corriger les points RLS/RPC confirmés uniquement après reproduction et validation dédiée.
