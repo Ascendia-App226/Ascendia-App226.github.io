@@ -1,0 +1,29 @@
+name: Auth refresh coordination tests
+
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'tests/auth-refresh.test.mjs'
+      - '.github/workflows/auth-refresh-coordination.yml'
+  push:
+    branches:
+      - fix/auth-refresh-coordination
+    paths:
+      - 'app.js'
+      - 'tests/auth-refresh.test.mjs'
+      - '.github/workflows/auth-refresh-coordination.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  auth-refresh-coordination:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test session refresh coordination
+        run: node --test tests/auth-refresh.test.mjs
