@@ -39,4 +39,5 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Revue du HTML de la branche #13 : détection d'une séquence `\\n` littérale dans la feuille de style avant `.topbar`, susceptible de perturber l'analyse CSS.
 - Correction reportée sur les branches des PR #5 et #13.
 - Ajout d'un test de non-régression dans `tests/beta-event-calendar.test.mjs`.
-- CI du commit final du test à confirmer ; aucune validation Android, fusion, publication ou modification de production effectuée.
+- CI finale réussie : workflow `52480937683`, job `beta-event-checks` terminé avec succès après la correction et l'ajout du test de non-régression.
+- Aucune validation Android, fusion, publication ou modification de production effectuée.
