@@ -41,3 +41,9 @@ Ne consigner que les changements réellement effectués. Ne pas confondre une pr
 - Ajout d'un test de non-régression dans `tests/beta-event-calendar.test.mjs`.
 - CI finale réussie : workflow `52480937683`, job `beta-event-checks` terminé avec succès après la correction et l'ajout du test de non-régression.
 - Aucune validation Android, fusion, publication ou modification de production effectuée.
+
+
+## 29 décembre 2026 — Revue du compte à rebours des matchs
+- Inspection du code de la PR #8 : la page `Mes matchs` affiche actuellement `deadline_at` comme date/heure formatée, sans compte à rebours vivant.
+- Écart enregistré dans `NEXT_STEPS.md` et `TECHNICAL_STATUS.md` : affichage jours/heures/minutes/secondes, gestion des échéances absentes/expirées et tests de rafraîchissement restent à faire.
+- Aucun code applicatif, aucune donnée Supabase et aucun déploiement modifiés pendant cette revue.
