@@ -28,7 +28,8 @@ begin
   if coalesce(btrim(p_proof), '') = '' then raise exception 'PROOF_REQUIRED'; end if;
 
   if split_part(btrim(p_proof), '/', 1) <> me::text
-     or split_part(btrim(p_proof), '/', 2) <> 'match-' || p_match::text || '-' || split_part(split_part(btrim(p_proof), '/', 2), '-', 3) then
+     or array_length(string_to_array(btrim(p_proof), '/'), 1) <> 2
+     or split_part(btrim(p_proof), '/', 2) not like 'match-' || p_match::text || '-%.jpg' then
     raise exception 'PROOF_INVALID';
   end if;
 
