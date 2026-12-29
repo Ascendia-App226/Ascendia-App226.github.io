@@ -13,6 +13,8 @@ Ce journal commence avec les éléments retrouvés dans le contexte de travail. 
 - Vérification CI des têtes actuelles des PR #7 à #11 : cinq workflows terminés avec succès. Les essais Android et revues complémentaires restent ouverts.
 - Aucun changement de production ni de configuration/donnée Supabase.
 
+- Cartographie des dépendances PR #5 et #7 à #13 : huit PR signalées fusionnables par GitHub au dernier contrôle ; chaînes #8 → #9 → #10, #11 sœur de #10 sur la base #9, #13 dépendante de #5. Chevauchements documentaires identifiés (CHANGELOG.md / NEXT_STEPS.md). Aucun merge effectué.
+
 ## 2026-12-28
 - Consolidation initiale de la documentation durable du projet.
 - Le dépôt avait précédemment fait l'objet d'un nettoyage de doublons : `index (1).html`, `index (2).html`, `index .html`, `icon-192 (1).png`, `icon-512 (1).png`, `logo (1).png` et `manifest (1).webmanifest`.
