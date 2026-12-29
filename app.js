@@ -1194,13 +1194,52 @@
             forfeit: 'Forfait',
             resolved: 'Décision rendue'
           }[m.status] || m.status;
-          body.appendChild(el('div', { class: 'item' },
+          var matchItem = el('div', { class: 'item' },
             el('div', { class: 'btn-row' },
               el('div', { class: 't', text: 'Journée ' + m.round }),
               el('span', { class: 'tag', text: status })),
             el('div', { class: 'name', text: 'vs ' + ((opponent && opponent.pseudo) || 'Adversaire') }),
             el('div', { class: 't', text: score }),
-            el('div', { class: 'd', text: 'Date limite : ' + fmtDate(m.deadline_at) })));
+            el('div', { class: 'd', text: 'Date limite : ' + fmtDate(m.deadline_at) }));
+          var countdown = el('div', { class: 'd', role: 'timer', 'aria-live': 'off' });
+          var deadlineMs = m.deadline_at ? Date.parse(m.deadline_at) : NaN;
+          var countdownTimer = null;
+          function updateMatchCountdown() {
+            if (!matchItem.isConnected) {
+              if (countdownTimer !== null) window.clearInterval(countdownTimer);
+              countdownTimer = null;
+              return;
+            }
+            if (!Number.isFinite(deadlineMs)) {
+              countdown.textContent = 'Temps restant : échéance indisponible';
+              if (countdownTimer !== null) window.clearInterval(countdownTimer);
+              countdownTimer = null;
+              return;
+            }
+            var remaining = deadlineMs - Date.now();
+            if (remaining <= 0) {
+              countdown.textContent = 'Temps restant : délai écoulé';
+              if (countdownTimer !== null) window.clearInterval(countdownTimer);
+              countdownTimer = null;
+              return;
+            }
+            var totalSeconds = Math.floor(remaining / 1000);
+            var days = Math.floor(totalSeconds / 86400);
+            var hours = Math.floor((totalSeconds % 86400) / 3600);
+            var minutes = Math.floor((totalSeconds % 3600) / 60);
+            var seconds = totalSeconds % 60;
+            countdown.textContent = 'Temps restant : ' +
+              (days ? days + ' j ' : '') +
+              String(hours).padStart(2, '0') + ' h ' +
+              String(minutes).padStart(2, '0') + ' min ' +
+              String(seconds).padStart(2, '0') + ' s';
+          }
+          matchItem.appendChild(countdown);
+          body.appendChild(matchItem);
+          updateMatchCountdown();
+          if (Number.isFinite(deadlineMs) && deadlineMs > Date.now()) {
+            countdownTimer = window.setInterval(updateMatchCountdown, 1000);
+          }
         });
       }
     } catch (err) { competitionError(body, err); }
