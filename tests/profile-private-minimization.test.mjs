@@ -13,3 +13,12 @@ test('private profile fields used by the client remain explicitly selected', () 
   assert.ok(source.includes('S.priv.lang'));
   assert.ok(source.includes('S.priv.tutorial_done'));
 });
+
+test('avatar upload validates supported image types and file size before processing', () => {
+  const validation = source.slice(
+    source.indexOf("var allowedAvatarTypes"),
+    source.indexOf("var uid = SB.user().id;", source.indexOf("var allowedAvatarTypes"))
+  );
+  assert.ok(validation.includes("['image/jpeg', 'image/png', 'image/webp']"));
+  assert.ok(validation.includes('f.size > 10 * 1024 * 1024'));
+});
