@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.choose_leftover_option(p_entry bigint, p_choic
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   me uuid := auth.uid();
   e public.season_entries%rowtype;
@@ -41,7 +41,7 @@ CREATE OR REPLACE FUNCTION public.confirm_payout_received(p_payout bigint)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   me uuid := auth.uid();
   po public.payouts%rowtype;
@@ -66,7 +66,7 @@ CREATE OR REPLACE FUNCTION public.declare_payment(p_entry bigint, p_operator tex
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   me uuid := auth.uid();
   e public.season_entries%rowtype;
@@ -118,7 +118,7 @@ CREATE OR REPLACE FUNCTION public.decline_promotion()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   me uuid := auth.uid();
   sid bigint;
@@ -210,7 +210,7 @@ CREATE OR REPLACE FUNCTION public.report_payout_missing(p_payout bigint)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   me uuid := auth.uid();
   po public.payouts%rowtype;
