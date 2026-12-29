@@ -440,7 +440,12 @@
               options.save(latest);
               return latest;
             }
-            if (error && error.status >= 400 && error.status < 500) options.save(null);
+            // Un refus tardif ne doit invalider que la session qui a échoué.
+            // Une connexion plus récente, même encore en renouvellement, reste intacte.
+            if (error && error.status >= 400 && error.status < 500 &&
+                latest && latest.refresh_token === current.refresh_token) {
+              options.save(null);
+            }
             throw error;
           }
         };
