@@ -55,7 +55,8 @@ The repository already has a Playwright GitHub Actions workflow for desktop Chro
 ## What is not automated yet
 
 - No free, reliable hosted API orchestration among Claude, Gemini, Grok, and DeepSeek is assumed.
-- No model API keys are stored in the repository.
+- Provider credentials are stored only as GitHub Actions repository secrets; they must never appear in code, prompts, artifacts, or logs.
+- Gemini has an isolated, manual-only review workflow on the feature branch. It makes one text-generation request per dispatch and saves the result as a short-lived artifact; it does not comment on issues, write code, merge, or deploy.
 - No agent is allowed to merge or deploy the production application.
 - AI-generated code is not trusted until tests and review evidence exist.
 
@@ -70,4 +71,4 @@ If a provider later offers a stable free integration, add it behind a separate w
 - no automatic merge or deployment;
 - a fallback path that keeps all existing CI checks working without the provider.
 
-Before enabling any provider, verify current free-tier terms and usage limits. Never make a paid API call the default.
+Before enabling any provider, verify current free-tier terms and usage limits. Never make a paid API call the default. A GitHub secret does not prove free-tier eligibility or prevent charges if billing is attached. Do not dispatch the Gemini workflow until the account's AI Studio project clearly shows an eligible free tier and no paid billing is enabled. If free-tier access is unavailable, stop; do not add billing or prepay credits.
