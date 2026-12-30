@@ -24,10 +24,10 @@ async function createEvent(page, title, trophyMode = 'manual', trophyChoice = 'c
   if (trophyMode === 'manual') {
     await page.getByLabel('Modèle de trophée').selectOption(trophyChoice);
   } else if (trophyMode === 'event') {
-    await page.getByLabel('Type d’événement').selectOption('championship');
+    await page.getByLabel('Type d’événement', { exact: true }).selectOption('championship');
   } else if (trophyMode === 'division') {
-    await page.getByLabel('Public concerné').selectOption('division');
-    await page.getByLabel('Division concernée').selectOption('Jade');
+    await page.getByLabel('Public concerné', { exact: true }).selectOption('division');
+    await page.getByLabel('Division concernée', { exact: true }).selectOption('Jade');
   }
   await page.getByRole('button', { name: 'Créer l’événement' }).click();
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
@@ -44,7 +44,8 @@ async function registerAndApprove(page, player) {
   const proofRow = page.locator('.card').filter({ hasText: player.name }).last();
   await expect(proofRow.getByRole('button', { name: 'Valider' })).toBeVisible();
   await proofRow.getByRole('button', { name: 'Valider' }).click();
-  await expect(page.getByText(new RegExp(player.name + '.*' , 's')).first()).toBeVisible();
+  const eventCard = page.locator('.card').filter({ has: page.getByRole('heading', { name: 'Parcours complet Ascendia' }) }).last();
+  await expect(eventCard.getByText(/1 \/ 8 places confirmées|2 \/ 8 places confirmées/)).toBeVisible();
 }
 
 test('trophies: all manual models render and event/division mapping is applied', async ({ page }, testInfo) => {
