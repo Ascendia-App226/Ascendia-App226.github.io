@@ -1199,7 +1199,8 @@
       el('h2', { text: 'Compétition' }),
       el('div', { class: 'btn-row' },
         el('button', { class: 'btn btn-ghost', text: 'Ma poule', onclick: function () { goto('/poule'); } }),
-        el('button', { class: 'btn btn-primary', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }))));
+        el('button', { class: 'btn btn-primary', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
+        el('button', { class: 'btn btn-ghost', text: 'Mes gains', onclick: function () { goto('/gains'); } }))));
     cards.push(channelCard());
     mount(appScreen('home', null, cards));
     try { await renderSeasonPanel(seasonCard); } catch (err) { logError(err, 'seasons'); }
@@ -1521,6 +1522,53 @@
         await SB.patch('notifications', 'user_id=eq.' + SB.user().id + '&read_at=is.null', { read_at: new Date().toISOString() });
         S.unread = 0;
       } catch (err) { logError(err, 'markread'); }
+    }
+  }, ['active']);
+
+  routes['/gains'] = authed(async function () {
+    var body = el('div', { class: 'list' });
+    var holder = el('div', { class: 'spinner', role: 'status' });
+    mount(appScreen('home', 'Mes gains', [body, holder]));
+    try {
+      var rows = await SB.select('payouts',
+        'select=id,rank,amount,status,reference,sent_at,received_at,created_at&player_id=eq.' + encodeURIComponent(SB.user().id) + '&order=created_at.desc&limit=100');
+      holder.remove();
+      if (!rows.length) {
+        body.appendChild(el('p', { class: 'info-box', text: 'Aucun gain enregistré pour le moment.' }));
+      }
+      rows.forEach(function (payout) {
+        var state = {
+          to_pay: 'En attente de versement',
+          sent: 'Versement envoyé, réception à confirmer',
+          received: 'Réception confirmée',
+          disputed: 'Versement signalé comme non reçu',
+          withheld: 'Versement retenu'
+        }[payout.status] || payout.status;
+        var actions = el('div', { class: 'btn-row' });
+        if (payout.status === 'sent') {
+          actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Confirmer la réception' }), async function () {
+            if (!window.confirm('Confirmer que tu as bien reçu ' + payout.amount + ' FCFA ?')) return false;
+            await SB.rpc('confirm_payout_received', { p_payout: payout.id });
+          }));
+          actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Signaler un problème' }), async function () {
+            if (!window.confirm('Tu n’as pas reçu ce versement ? Le signaler ouvrira une vérification par l’organisateur.')) return false;
+            await SB.rpc('report_payout_missing', { p_payout: payout.id });
+          }));
+        }
+        body.appendChild(el('div', { class: 'card' },
+          el('h2', { text: payout.amount + ' FCFA' }),
+          kv([
+            ['Place', payout.rank + (payout.rank === 1 ? 're' : 'e')],
+            ['Statut', state],
+            ['Envoyé le', payout.sent_at ? fmtDate(payout.sent_at) : ''],
+            ['Référence', payout.reference || '']
+          ]),
+          payout.status === 'sent' ? el('p', { class: 'hint', text: 'Confirme la réception uniquement après avoir vérifié ton compte de paiement. Si le versement manque, signale-le avant la confirmation automatique.' }) : null,
+          actions));
+      });
+    } catch (err) {
+      holder.remove();
+      competitionError(body, err);
     }
   }, ['active']);
 
