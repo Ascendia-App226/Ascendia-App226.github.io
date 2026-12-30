@@ -1200,12 +1200,182 @@
       el('div', { class: 'btn-row' },
         el('button', { class: 'btn btn-ghost', text: 'Ma poule', onclick: function () { goto('/poule'); } }),
         el('button', { class: 'btn btn-primary', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
-        el('button', { class: 'btn btn-ghost', text: 'Mes gains', onclick: function () { goto('/gains'); } }))));
+        el('button', { class: 'btn btn-ghost', text: 'Mes gains', onclick: function () { goto('/gains'); } }),
+        el('button', { class: 'btn btn-ghost', text: 'Événements', onclick: function () { goto('/evenements'); } }))));
     cards.push(channelCard());
     mount(appScreen('home', null, cards));
     try { await renderSeasonPanel(seasonCard); } catch (err) { logError(err, 'seasons'); }
   };
   routes['/accueil'] = authed(homeFn, ['active']);
+
+
+  /* ---------- événements : démonstration locale ---------- */
+  var EVENT_DEMO_KEY = 'asc.events.demo.v1';
+  function readDemoEvents() {
+    try {
+      var data = JSON.parse(localStorage.getItem(EVENT_DEMO_KEY) || '[]');
+      return Array.isArray(data) ? data : [];
+    } catch (e) { logError(e, 'events-demo-read'); return []; }
+  }
+  function writeDemoEvents(rows) {
+    localStorage.setItem(EVENT_DEMO_KEY, JSON.stringify(rows));
+  }
+  function demoEventDate(value) {
+    if (!value) return 'Non définie';
+    return fmtDate(value);
+  }
+  function demoEventCard(event, registration, isOrganizer) {
+    var snapshot = AscendiaEventsCore.capacitySnapshot(event, event.registrations || []);
+    var card = el('div', { class: 'card' },
+      el('div', { class: 'row-actions' },
+        el('h2', { text: event.title }),
+        el('span', { class: 'tag', text: event.status === 'open' ? 'Inscriptions ouvertes' :
+          event.status === 'registration_closed' ? 'Inscriptions fermées' :
+          event.status === 'draw_published' ? 'Tirage publié' :
+          event.status === 'finished' ? 'Terminé' : event.status })),
+      el('p', { text: event.description || 'Aucune description.' }),
+      kv([['Places', snapshot.confirmed + ' / ' + snapshot.capacity + ' confirmées'],
+        ['En attente', snapshot.pending], ['Début', demoEventDate(event.starts_at)],
+        ['Clôture des inscriptions', demoEventDate(event.registration_closes_at)]]));
+    if (!isOrganizer) {
+      if (!registration && AscendiaEventsCore.canRegister(event, Date.now()) && !snapshot.full) {
+        card.appendChild(act(el('button', { class: 'btn btn-primary', text: 'Demander une inscription' }), async function () {
+          var all = readDemoEvents(), target = all.find(function (x) { return x.id === event.id; });
+          if (!target || !AscendiaEventsCore.canRegister(target, Date.now())) { toast('Les inscriptions sont fermées.'); return false; }
+          target.registrations = target.registrations || [];
+          if (target.registrations.some(function (r) { return r.player_id === SB.user().id && r.status !== 'cancelled'; })) {
+            toast('Tu as déjà une inscription pour cet événement.'); return false;
+          }
+          target.registrations.push({ player_id: SB.user().id, pseudo: S.profile.pseudo, status: 'pending', created_at: new Date().toISOString() });
+          writeDemoEvents(all);
+        }));
+      } else if (registration) {
+        card.appendChild(el('p', { class: registration.status === 'confirmed' ? 'ok' : 'info-box',
+          text: registration.status === 'confirmed' ? 'Inscription confirmée.' :
+            registration.status === 'pending' ? 'Inscription en attente de validation.' :
+            registration.status === 'rejected' ? 'Inscription refusée.' : 'Inscription annulée.' }));
+        if (registration.status === 'confirmed' && event.status === 'draw_published') {
+          card.appendChild(el('h3', { text: 'Ton tirage et ton calendrier' }));
+          (event.draw || []).forEach(function (match, index) {
+            if (match.player_a === SB.user().id || match.player_b === SB.user().id) {
+              var opponent = match.player_a === SB.user().id ? match.pseudo_b : match.pseudo_a;
+              card.appendChild(el('div', { class: 'item' },
+                el('div', { class: 't', text: 'Rencontre ' + (index + 1) + ' : ' + S.profile.pseudo + ' vs ' + opponent }),
+                el('div', { class: 'd', text: 'Échéance : ' + demoEventDate(match.deadline_at) })));
+            }
+          });
+        }
+      } else {
+        card.appendChild(el('p', { class: 'hint', text: snapshot.full ? 'Toutes les places sont confirmées.' : 'Les inscriptions ne sont pas ouvertes.' }));
+      }
+    } else {
+      var pending = (event.registrations || []).filter(function (r) { return r.status === 'pending'; });
+      if (pending.length) {
+        card.appendChild(el('h3', { text: 'Demandes à examiner (' + pending.length + ')' }));
+        pending.forEach(function (r) {
+          card.appendChild(el('div', { class: 'item' },
+            el('div', { class: 't', text: r.pseudo }),
+            el('div', { class: 'btn-row' },
+              act(el('button', { class: 'btn btn-primary btn-small', text: 'Confirmer' }), async function () {
+                var all = readDemoEvents(), target = all.find(function (x) { return x.id === event.id; });
+                var current = target && target.registrations.find(function (x) { return x.player_id === r.player_id; });
+                if (!target || !current || !AscendiaEventsCore.canConfirmRegistration(target, target.registrations, current)) {
+                  toast('Plus de place disponible ou demande déjà traitée.'); return false;
+                }
+                var updated = AscendiaEventsCore.transitionRegistration(current, 'confirmed', 'organizer');
+                Object.assign(current, updated); writeDemoEvents(all);
+              }),
+              act(el('button', { class: 'btn btn-ghost btn-small', text: 'Refuser' }), async function () {
+                var all = readDemoEvents(), target = all.find(function (x) { return x.id === event.id; });
+                var current = target && target.registrations.find(function (x) { return x.player_id === r.player_id; });
+                if (!current) return false;
+                Object.assign(current, AscendiaEventsCore.transitionRegistration(current, 'rejected', 'organizer'));
+                writeDemoEvents(all);
+              }))));
+        });
+      }
+      if (event.status === 'open') {
+        card.appendChild(act(el('button', { class: 'btn btn-ghost', text: 'Fermer les inscriptions' }), async function () {
+          var all = readDemoEvents(), target = all.find(function (x) { return x.id === event.id; });
+          if (!target || target.status !== 'open') return false;
+          target.status = 'registration_closed'; writeDemoEvents(all);
+        }));
+      }
+      if (event.status === 'registration_closed') {
+        card.appendChild(act(el('button', { class: 'btn btn-primary', text: 'Publier le tirage' }), async function () {
+          var all = readDemoEvents(), target = all.find(function (x) { return x.id === event.id; });
+          var confirmed = (target && target.registrations || []).filter(function (r) { return r.status === 'confirmed'; });
+          if (!target || confirmed.length < 2) { toast('Il faut au moins deux participants confirmés.'); return false; }
+          for (var i = confirmed.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1)), temp = confirmed[i]; confirmed[i] = confirmed[j]; confirmed[j] = temp;
+          }
+          var draw = [];
+          for (var k = 0; k + 1 < confirmed.length; k += 2) {
+            draw.push({ player_a: confirmed[k].player_id, player_b: confirmed[k + 1].player_id,
+              pseudo_a: confirmed[k].pseudo, pseudo_b: confirmed[k + 1].pseudo,
+              deadline_at: new Date(Date.parse(target.starts_at) + 48 * 60 * 60 * 1000).toISOString() });
+          }
+          target.draw = draw; target.status = 'draw_published'; writeDemoEvents(all);
+        }));
+      }
+    }
+    return card;
+  }
+
+  routes['/evenements'] = authed(async function () {
+    if (S.profile.role === 'organizer') { goto('/org/evenements'); return; }
+    var body = el('div', { class: 'list' });
+    mount(appScreen('home', 'Événements', [
+      el('p', { class: 'info-box', text: 'Mode démonstration : les données restent uniquement sur cet appareil. Aucun paiement réel.' }),
+      body
+    ]));
+    var rows = readDemoEvents().filter(function (e) { return e.status !== 'cancelled'; });
+    if (!rows.length) body.appendChild(el('p', { class: 'info-box', text: 'Aucun événement disponible pour le moment.' }));
+    rows.forEach(function (event) {
+      var registration = (event.registrations || []).find(function (r) { return r.player_id === SB.user().id; });
+      body.appendChild(demoEventCard(event, registration, false));
+    });
+  }, ['active']);
+
+  routes['/org/evenements'] = authedOrg(async function () {
+    var body = el('div', { class: 'list' });
+    var form = el('div', { class: 'form' });
+    mount(orgShell('Gestion des événements', [
+      el('p', { class: 'info-box', text: 'Mode démonstration local : les événements et inscriptions ne sont pas encore synchronisés entre les appareils.' }),
+      el('div', { class: 'card' }, el('h2', { text: 'Créer un événement gratuit' }), form),
+      body
+    ]));
+    var d = { title: '', description: '', capacity: '8',
+      opens: new Date(Date.now() - 60000).toISOString().slice(0, 16),
+      closes: new Date(Date.now() + 86400000).toISOString().slice(0, 16),
+      starts: new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 16) };
+    form.appendChild(field('ev-title', 'Nom de l’événement', { maxlength: 70, onInput: function (v) { d.title = v; } }));
+    form.appendChild(field('ev-desc', 'Description', { onInput: function (v) { d.description = v; } }));
+    form.appendChild(field('ev-capacity', 'Nombre de places', { type: 'number', value: d.capacity, inputmode: 'numeric', onInput: function (v) { d.capacity = v; } }));
+    form.appendChild(field('ev-opens', 'Ouverture des inscriptions', { type: 'datetime-local', value: d.opens, onInput: function (v) { d.opens = v; } }));
+    form.appendChild(field('ev-closes', 'Clôture des inscriptions', { type: 'datetime-local', value: d.closes, onInput: function (v) { d.closes = v; } }));
+    form.appendChild(field('ev-starts', 'Début de l’événement', { type: 'datetime-local', value: d.starts, onInput: function (v) { d.starts = v; } }));
+    form.appendChild(act(el('button', { class: 'btn btn-primary', text: 'Créer l’événement' }), async function () {
+      var capacity = Number(d.capacity);
+      var opens = Date.parse(d.opens), closes = Date.parse(d.closes), starts = Date.parse(d.starts);
+      if (!d.title.trim() || !Number.isInteger(capacity) || capacity < 2 || capacity > 64 ||
+          !Number.isFinite(opens) || !Number.isFinite(closes) || !Number.isFinite(starts) ||
+          opens >= closes || closes >= starts) {
+        toast('Vérifie le nom, les places (2 à 64) et l’ordre des dates.'); return false;
+      }
+      var all = readDemoEvents();
+      all.unshift({ id: 'demo-' + Date.now(), title: d.title.trim(), description: d.description.trim(),
+        capacity: capacity, status: 'open', registration_opens_at: new Date(opens).toISOString(),
+        registration_closes_at: new Date(closes).toISOString(), starts_at: new Date(starts).toISOString(),
+        registrations: [], draw: [], created_at: new Date().toISOString() });
+      writeDemoEvents(all);
+    }));
+    var rows = readDemoEvents();
+    if (!rows.length) body.appendChild(el('p', { class: 'info-box', text: 'Tu n’as encore créé aucun événement.' }));
+    rows.forEach(function (event) {
+      body.appendChild(demoEventCard(event, null, true));
+    });
+  });
 
   /* ---------- compétition : vues joueur en lecture seule ---------- */
   async function currentPaidEntry() {
@@ -1836,7 +2006,8 @@
         tile(q[2].length, 'Litiges ouverts', '/org/litiges', true, '#E0245E'),
         plain('Saisons', '/org/saisons', '#9B5DE5'),
         plain('Réglages et tarifs', '/org/reglages', '#FFB000'),
-        plain('Annonces', '/org/annonces', '#00A878'))
+        plain('Annonces', '/org/annonces', '#00A878'),
+        plain('Événements', '/org/evenements', '#00D4FF'))
     ]));
   });
   function orgScreen0(body) { return appScreen('org', 'Espace organisateur', body); }
