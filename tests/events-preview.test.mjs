@@ -25,6 +25,13 @@ test('player view gates the draw behind a confirmed registration and publication
   assert.match(html, /Mon tirage et mon calendrier/);
 });
 
+test('preview supports multiple fictional player identities on the same device', () => {
+  assert.match(html, /player-kaito/);
+  assert.match(html, /player-manga/);
+  assert.match(html, /player-itachi/);
+  assert.match(html, /Identité du joueur/);
+});
+
 test('preview persists demo data locally and offers a reset', () => {
   assert.match(html, /localStorage\.setItem\(KEY/);
   assert.match(html, /Réinitialiser toutes les données de test/);
