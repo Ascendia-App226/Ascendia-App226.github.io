@@ -110,6 +110,7 @@ as $function$
 declare
   me uuid := auth.uid();
   m public.matches%rowtype;
+  v_proof text := nullif(btrim(coalesce(p_proof, '')), '');
 begin
   if me is null then raise exception 'NOT_AUTHENTICATED'; end if;
   if not exists (select 1 from public.profiles where id = me and status = 'active') then
@@ -122,8 +123,24 @@ begin
   if me = m.entered_by then raise exception 'CANNOT_DISPUTE_OWN_SCORE'; end if;
   if char_length(btrim(coalesce(p_reason, ''))) < 3 then raise exception 'REASON_REQUIRED'; end if;
 
+  if v_proof is not null then
+    if split_part(v_proof, '/', 1) <> me::text
+       or array_length(string_to_array(v_proof, '/'), 1) <> 2
+       or split_part(v_proof, '/', 2) not like 'match-' || p_match::text || '-%.jpg' then
+      raise exception 'PROOF_INVALID';
+    end if;
+    if not exists (
+      select 1 from storage.objects o
+      where o.bucket_id = 'proofs'
+        and o.name = v_proof
+        and (o.owner_id = me::text or o.owner = me)
+    ) then
+      raise exception 'PROOF_NOT_FOUND';
+    end if;
+  end if;
+
   update public.matches
-  set status = 'disputed', proof_path_b = nullif(btrim(coalesce(p_proof, '')), '')
+  set status = 'disputed', proof_path_b = v_proof
   where id = p_match;
 
   insert into public.disputes (match_id, opened_by, reason)
