@@ -24,10 +24,10 @@ async function createEvent(page, title, trophyMode = 'manual', trophyChoice = 'c
   if (trophyMode === 'manual') {
     await page.getByLabel('Modèle de trophée').selectOption(trophyChoice);
   } else if (trophyMode === 'event') {
-    await page.getByLabel('Type d’événement', { exact: true }).selectOption('championship');
+    await page.locator('label.field').filter({ hasText: 'Type d’événement' }).locator('select').selectOption('championship');
   } else if (trophyMode === 'division') {
-    await page.getByLabel('Public concerné', { exact: true }).selectOption('division');
-    await page.getByLabel('Division concernée', { exact: true }).selectOption('Jade');
+    await page.locator('label.field').filter({ hasText: 'Public concerné' }).locator('select').selectOption('division');
+    await page.locator('label.field').filter({ hasText: 'Division concernée' }).locator('select').selectOption('Jade');
   }
   await page.getByRole('button', { name: 'Créer l’événement' }).click();
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
@@ -89,7 +89,7 @@ test('full tournament flow: two fictional players, approvals, draw, score, dispu
   await event.getByRole('button', { name: 'Fermer les inscriptions' }).click();
   await expect(event.getByText('Inscriptions fermées')).toBeVisible();
   await event.getByRole('button', { name: 'Publier le tirage' }).click();
-  await expect(event.getByText('Tirage publié')).toBeVisible();
+  await expect(event.getByRole('heading', { name: 'Tirage publié', exact: true })).toBeVisible();
   await expect(event.locator('.match-box')).toHaveCount(1);
   await page.screenshot({ path: testInfo.outputPath('draw-published.png'), fullPage: true });
 
@@ -101,7 +101,7 @@ test('full tournament flow: two fictional players, approvals, draw, score, dispu
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lZ8AAAAASUVORK5CYII=', 'base64');
   await page.getByLabel('Capture du résultat (image)').setInputFiles({ name: 'resultat-test.png', mimeType: 'image/png', buffer: png });
   await page.getByRole('button', { name: 'Soumettre le résultat' }).click();
-  await expect(page.getByText('Résultat soumis')).toBeVisible();
+  await expect(page.getByText('Résultat soumis', { exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('score-submitted.png'), fullPage: true });
 
   await choosePlayer(page, identities[1].id);
