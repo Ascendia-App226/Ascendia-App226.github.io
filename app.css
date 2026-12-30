@@ -400,3 +400,20 @@ html[data-event="default"] .splash::after { display: none; }
 @media (max-width: 360px) {
   .splash::after { width: 54px; height: 54px; top: 13%; right: 12px; }
 }
+
+
+/* ---------- Déclaration de score ---------- */
+.score-entry {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(202, 211, 238, .22);
+  border-radius: 14px;
+  background: rgba(17, 21, 47, .58);
+}
+.score-entry[hidden] { display: none; }
+.score-entry .input { width: 100%; min-width: 0; }
+.score-entry input[type="file"] { padding: 12px; min-height: 48px; font-size: 13px; }
+.score-entry .hint { color: var(--perle-dim); font-size: 13px; line-height: 1.45; }
