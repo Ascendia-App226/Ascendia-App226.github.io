@@ -24,10 +24,10 @@ async function createEvent(page, title, trophyMode = 'manual', trophyChoice = 'c
   if (trophyMode === 'manual') {
     await page.getByLabel('Modèle de trophée').selectOption(trophyChoice);
   } else if (trophyMode === 'event') {
-    await page.locator('label.field').filter({ hasText: 'Type d’événement' }).locator('select').selectOption('championship');
+    await page.locator('label.field').filter({ hasText: /^Type d’événement/ }).locator('select').selectOption('championship');
   } else if (trophyMode === 'division') {
-    await page.locator('label.field').filter({ hasText: 'Public concerné' }).locator('select').selectOption('division');
-    await page.locator('label.field').filter({ hasText: 'Division concernée' }).locator('select').selectOption('Jade');
+    await page.locator('label.field').filter({ hasText: /^Public concerné/ }).locator('select').selectOption('division');
+    await page.locator('label.field').filter({ hasText: /^Division concernée/ }).locator('select').selectOption('Jade');
   }
   await page.getByRole('button', { name: 'Créer l’événement' }).click();
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
