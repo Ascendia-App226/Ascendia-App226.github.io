@@ -10,6 +10,8 @@ Point de reprise établi le 28 décembre 2026. Réordonner après chaque session
 - [ ] Vérifier l'état actuel de la branche main et les commits récents avant toute intervention.
 
 ## Priorité 2 — Tests non destructifs
+- [x] Corriger le service worker pour ne mettre en cache que les réponses réussies, isoler les caches Ascendia et limiter le fallback HTML aux navigations.
+- [ ] Valider les tests Playwright du service worker sur Chromium desktop et mobile, puis intégrer la PR #30 après succès.
 - [ ] Vérifier l'accessibilité publique du site.
 - [ ] Tester l'installation PWA, le service worker et le mode hors ligne sur Android.
 - [ ] Vérifier les parcours non financiers et les erreurs d'interface.
