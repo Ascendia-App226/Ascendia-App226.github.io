@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0B24"><title>Ascendia | Annonces bêta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0B24;--panel:#1A1640;--panel2:#272160;--ink:#F3E9DC;--muted:#bcb3ce;--line:#F3E9DC22;--jade:#00A878;--amber:#FFB000;--purple:#9B5DE5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(100% 50% at 50% -10%,#4934a866,transparent 65%),var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif}
+main{width:min(100%,560px);margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(42px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.brand img{width:44px;height:44px;object-fit:contain}.brand strong{display:block;font-size:19px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.08em;margin-top:3px}.tag{border:1px solid #9B5DE566;background:#9B5DE51A;color:#decaff;border-radius:30px;padding:7px 9px;font-size:9px;font-weight:800}
+h1{font-size:24px;margin:18px 0 5px}.sub{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 16px}.notice{border:1px solid #FFB00055;background:#FFB00012;color:#ead9b9;border-radius:13px;padding:12px;font-size:10px;line-height:1.6;margin:14px 0}.notice b{color:#ffd27a}
+.panel{background:linear-gradient(145deg,#211c4a,#15112f);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}.panel h2{font-size:13px;margin:0 0 13px}.field{display:block;margin:11px 0}.field span{display:block;font-size:10px;font-weight:700;margin-bottom:6px;color:#ded5ee}.field input,.field textarea,.field select{width:100%;border:1px solid #ffffff24;border-radius:11px;background:#0d0a24;color:var(--ink);font:inherit;font-size:12px;padding:12px;outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9B5DE5;box-shadow:0 0 0 3px #9B5DE522}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;padding:12px 14px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(110deg,#9B5DE5,#5540b8);color:white}.secondary{background:#ffffff0d;border:1px solid var(--line);color:var(--ink)}.danger{color:#ff9cb3;border-color:#e0245e55}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.preview{display:none;border:1px dashed #9B5DE577;border-radius:13px;padding:10px;margin-top:10px}.preview img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:9px}.preview small{display:block;color:var(--muted);font-size:9px;margin-top:7px}.empty{font-size:11px;color:var(--muted);line-height:1.6}.post{border-top:1px solid var(--line);padding:13px 0}.post:first-of-type{border-top:0}.post-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.post-title{font-size:12px;font-weight:800}.status{font-size:9px;border-radius:30px;padding:5px 8px;background:#ffffff12;color:#d9cfff;white-space:nowrap}.status.published{background:#00A87820;color:#79e5bd}.status.scheduled{background:#FFB0001c;color:#ffd27a}.post p{font-size:10px;color:#c8bfd8;line-height:1.6;white-space:pre-wrap}.meta{font-size:9px;color:#9991b3}.post img{width:100%;max-height:210px;object-fit:contain;border-radius:10px;background:#0c0920;margin-top:8px}.back{display:inline-block;color:#d2bcff;text-decoration:none;font-size:10px;margin-top:12px}.foot{text-align:center;color:#8e86a9;font-size:9px;line-height:1.6;margin:20px 8px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><img src="logo.png" alt="Logo Ascendia"><div><strong>ASCENDIA</strong><small>Chaque match, une marche de plus.</small></div></div><span class="tag">BÊTA LOCALE</span></header>
+<h1>Centre de communication</h1><p class="sub">Prépare les annonces de la plateforme, les affiches de tournois et les notes de mise à jour.</p>
+<div class="notice"><b>Prototype de test :</b> les publications et programmations sont enregistrées uniquement dans ce navigateur. Rien n'est envoyé aux joueurs et aucun envoi automatique ne fonctionne en arrière-plan.</div>
+<section class="panel">
+<h2>Composer une annonce</h2>
+<form id="postForm">
+<label class="field"><span>Titre de l'annonce</span><input id="title" maxlength="90" required placeholder="Ex. Ouverture des inscriptions"></label>
+<div class="grid">
+<label class="field"><span>Type</span><select id="kind"><option value="Tournoi">Tournoi / événement</option><option value="Mise à jour">Mise à jour</option><option value="Information">Information générale</option><option value="Résultat">Résultat / classement</option></select></label>
+<label class="field"><span>Diffusion</span><select id="audience"><option value="Tous les joueurs">Tous les joueurs</option><option value="Participants">Participants</option><option value="Organisateurs">Organisateurs</option></select></label>
+</div>
+<label class="field"><span>Message</span><textarea id="body" maxlength="1800" required placeholder="Écris ici les informations utiles..."></textarea></label>
+<label class="field"><span>Affiche ou visuel (facultatif)</span><input id="poster" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div id="preview" class="preview"><img id="previewImage" alt="Aperçu de l'affiche"><small id="previewName"></small></div>
+<label class="field"><span>Date de publication (pour programmer)</span><input id="when" type="datetime-local"></label>
+<div class="actions"><button class="btn primary" type="submit" id="publish">Publier maintenant</button><button class="btn secondary" type="button" id="schedule">Programmer</button><button class="btn secondary" type="reset">Effacer</button></div>
+</form></section>
+<section class="panel"><h2>Journal des annonces</h2><div id="posts" class="empty">Aucune annonce pour le moment. Crée une publication de test ci-dessus.</div></section>
+<a class="back" href="beta.html">← Retour au tableau de bord bêta</a>
+<p class="foot">Prototype local Ascendia · Les données restent sur cet appareil.<br>La version connectée au serveur nécessitera une intégration et des autorisations distinctes.</p>
+</main>
+<script>
+(function(){
+'use strict';
+const KEY='ascendia.announcements.preview.v1';
+const $=id=>document.getElementById(id);
+let posterData='',posterName='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(items){localStorage.setItem(KEY,JSON.stringify(items))}
+function stamp(value){return new Date(value).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}
+function updateDue(items){const now=Date.now();let changed=false;items.forEach(p=>{if(p.status==='Programmé'&&new Date(p.when).getTime()<=now){p.status='Publié';p.publishedAt=new Date().toISOString();changed=true}});if(changed)save(items);return items}
+function render(){const host=$('posts'),items=updateDue(load());host.replaceChildren();if(!items.length){host.className='empty';host.textContent='Aucune annonce pour le moment. Crée une publication de test ci-dessus.';return}host.className='';items.slice().reverse().forEach(p=>{const article=document.createElement('article');article.className='post';const head=document.createElement('div');head.className='post-head';const title=document.createElement('div');title.className='post-title';title.textContent=p.title;const badge=document.createElement('span');badge.className='status '+(p.status==='Publié'?'published':'scheduled');badge.textContent=p.status;head.append(title,badge);article.append(head);const meta=document.createElement('div');meta.className='meta';meta.textContent=p.kind+' · '+p.audience+' · '+(p.status==='Programmé'?'Prévu le '+stamp(p.when):'Publié le '+stamp(p.publishedAt));article.append(meta);const body=document.createElement('p');body.textContent=p.body;article.append(body);if(p.poster){const img=document.createElement('img');img.src=p.poster;img.alt='Affiche : '+p.title;article.append(img)}const actions=document.createElement('div');actions.className='actions';const del=document.createElement('button');del.className='btn secondary danger';del.type='button';del.textContent='Supprimer';del.addEventListener('click',()=>{save(load().filter(x=>x.id!==p.id));render()});actions.append(del);article.append(actions);host.append(article)})}
+function resetPoster(){posterData='';posterName='';$('preview').style.display='none';$('previewImage').removeAttribute('src')}
+$('poster').addEventListener('change',()=>{const file=$('poster').files[0];if(!file){resetPoster();return}if(file.size>1400000){alert('Image trop lourde pour cette bêta locale. Choisis une image de moins de 1,4 Mo.');$('poster').value='';resetPoster();return}const reader=new FileReader();reader.onload=()=>{posterData=String(reader.result);posterName=file.name;$('previewImage').src=posterData;$('previewName').textContent=file.name+' · aperçu local';$('preview').style.display='block'};reader.readAsDataURL(file)});
+function submit(mode){const title=$('title').value.trim(),body=$('body').value.trim(),when=$('when').value;if(!title||!body){alert('Renseigne le titre et le message.');return}let status='Publié',date=new Date().toISOString();if(mode==='scheduled'){if(!when){alert('Choisis une date et une heure de publication.');return}const target=new Date(when);if(Number.isNaN(target.getTime())||target.getTime()<=Date.now()){alert('La date programmée doit être dans le futur.');return}status='Programmé';date=target.toISOString()}const items=load();items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,body,kind:$('kind').value,audience:$('audience').value,status,when:date,publishedAt:status==='Publié'?date:null,poster:posterData,posterName});try{save(items)}catch(e){alert('Stockage local saturé. Réduis la taille de l’affiche puis réessaie.');return}$('postForm').reset();resetPoster();render()}
+$('postForm').addEventListener('submit',e=>{e.preventDefault();submit('publish')});$('schedule').addEventListener('click',()=>submit('scheduled'));$('postForm').addEventListener('reset',()=>setTimeout(resetPoster,0));render();
+})();
+</script></body></html>
