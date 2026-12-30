@@ -7,6 +7,7 @@ const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 test('organizer dashboard links to an actionable dispute queue', () => {
   assert.match(app, /Litiges ouverts', '\/org\/litiges'/);
   assert.match(app, /routes\['\/org\/litiges'\]/);
+  assert.match(app, /tile\(q\[2\]\.length, 'Litiges ouverts', '\/org\/litiges', true/);
   assert.match(app, /disputes_match_id_fkey/);
 });
 
