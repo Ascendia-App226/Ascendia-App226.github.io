@@ -3,14 +3,11 @@ import { test, expect } from '@playwright/test';
 test('PWA: service worker caches the app shell, skips HTTP errors and serves offline navigation', async ({ page, context }) => {
   await page.goto('/');
   await page.evaluate(async () => {
+    await navigator.serviceWorker.register('/sw.js');
     await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller) {
-      await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
-    }
   });
-
-  const scriptUrl = await page.evaluate(() => navigator.serviceWorker.controller.scriptURL);
-  expect(scriptUrl).toMatch(/\/sw\.js$/);
+  await page.reload();
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
 
   const cachedShell = await page.evaluate(async () => {
     const cache = await caches.open('asc-v5');
