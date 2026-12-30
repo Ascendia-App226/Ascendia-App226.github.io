@@ -23,7 +23,7 @@ main{width:min(100%,560px);margin:auto;padding:20px 16px 60px}.top{display:flex;
 <script>
 (function(){
 'use strict';
-var KEY='ascendia.events.preview.v1', role='player', screen=document.getElementById('screen');
+var KEY='ascendia.events.preview.v1', role='player', playerId='preview-player', playerName='Joueur Bêta', screen=document.getElementById('screen');
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
 function save(v){localStorage.setItem(KEY,JSON.stringify(v))}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
@@ -32,7 +32,7 @@ function date(v){return v?new Date(v).toLocaleString('fr-FR',{dateStyle:'short',
 function statusName(s){return({open:'Inscriptions ouvertes',closed:'Inscriptions fermées',published:'Tirage publié',finished:'Terminé',cancelled:'Annulé'})[s]||s}
 function card(title,sub){var c=el('section','card');c.appendChild(el('h2','',title));if(sub)c.appendChild(el('p','muted',sub));return c}
 function makeField(label,type,value,placeholder){var l=el('label','field',label),i=document.createElement(type==='textarea'?'textarea':'input');if(type!=='textarea')i.type=type;i.value=value||'';i.placeholder=placeholder||'';l.appendChild(i);return{wrap:l,input:i}}
-function currentRegistration(e){return(e.registrations||[]).find(function(r){return r.playerId==='preview-player'})}
+function currentRegistration(e){return(e.registrations||[]).find(function(r){return r.playerId===playerId&&r.status!=='cancelled'})}
 function count(e){return(e.registrations||[]).filter(function(r){return r.status==='confirmed'}).length}
 function render(){
  screen.replaceChildren();
@@ -87,20 +87,21 @@ function orgEvent(e){
  return c;
 }
 function renderPlayer(){
- var list=load(),intro=card('Espace joueur test','Choisis un événement ouvert et demande une place. Change ensuite de rôle pour valider ton inscription comme organisateur.');
- screen.appendChild(intro);
+ var list=load(),intro=card('Espace joueur test','Choisis une identité fictive pour simuler plusieurs participants. Change ensuite de rôle pour valider leurs demandes comme organisateur.');
+ var chooser=document.createElement('label');chooser.className='field';chooser.textContent='Identité du joueur';var select=document.createElement('select');select.className='field-input';select.style.cssText='display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:#0e0b24;color:var(--ink);padding:11px;font:inherit';
+ [['preview-player','Joueur Bêta'],['player-kaito','Kaito_09'],['player-manga','MangaPro'],['player-zen','Zenitsu77'],['player-ryu','Ryu_226'],['player-sora','SoraX'],['player-neko','NekoFC'],['player-itachi','Itachi_B']].forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];select.appendChild(o)});select.value=playerId;select.addEventListener('change',function(){playerId=select.value;playerName=select.options[select.selectedIndex].textContent;render()});chooser.appendChild(select);intro.appendChild(chooser);screen.appendChild(intro);
  if(!list.length){screen.appendChild(el('div','empty','Aucun événement créé. Passe en mode organisateur test pour en créer un.'));return}
  list.forEach(function(e){
   var c=card(e.title,e.description||'Sans description.'),r=currentRegistration(e),confirmed=count(e);
   c.appendChild(el('div','stats',statusName(e.status)+' · '+confirmed+' / '+e.capacity+' places confirmées'));
   c.appendChild(el('p','muted','Début : '+date(e.starts)+' · Clôture : '+date(e.closes)));
   if(!r&&e.status==='open'&&Date.now()>=Date.parse(e.opens)&&Date.now()<=Date.parse(e.closes)&&Date.now()<Date.parse(e.starts)&&confirmed<e.capacity){
-   c.appendChild(button('Demander une inscription',function(){var all=load(),x=all.find(function(z){return z.id===e.id});if(x.registrations.some(function(z){return z.playerId==='preview-player'&&z.status!=='cancelled'})){alert('Une demande existe déjà.');return}x.registrations.push({playerId:'preview-player',pseudo:'Joueur Bêta',status:'pending'});save(all);render()},'primary'));
+   c.appendChild(button('Demander une inscription',function(){var all=load(),x=all.find(function(z){return z.id===e.id});if(x.registrations.some(function(z){return z.playerId===playerId&&z.status!=='cancelled'})){alert('Une demande existe déjà.');return}x.registrations.push({playerId:playerId,pseudo:playerName,status:'pending'});save(all);render()},'primary'));
   }else if(r){
    c.appendChild(el('p','pill '+(r.status==='confirmed'?'good':'wait'),'Mon inscription : '+({pending:'En attente',confirmed:'Confirmée',rejected:'Refusée',cancelled:'Annulée'}[r.status]||r.status)));
    if(r.status==='confirmed'&&e.status==='published'){
     c.appendChild(el('h3','','Mon tirage et mon calendrier'));
-    var found=false;e.draw.forEach(function(m,i){if(m.a==='Joueur Bêta'||m.b==='Joueur Bêta'){found=true;c.appendChild(el('div','row','Match '+(i+1)+' · '+m.a+' vs '+m.b+' · échéance '+date(m.deadline)))}});if(!found)c.appendChild(el('p','muted','Aucun adversaire attribué dans ce tirage.'));
+    var found=false;e.draw.forEach(function(m,i){if(m.a===playerName||m.b===playerName){found=true;c.appendChild(el('div','row','Match '+(i+1)+' · '+m.a+' vs '+m.b+' · échéance '+date(m.deadline)))}});if(!found)c.appendChild(el('p','muted','Aucun adversaire attribué dans ce tirage.'));
    }
    if(r.status==='pending')c.appendChild(button('Annuler ma demande',function(){var all=load(),x=all.find(function(z){return z.id===e.id}),reg=currentRegistration(x);reg.status='cancelled';save(all);render()}));
   }else c.appendChild(el('p','muted',e.status==='published'?'Les inscriptions sont terminées.':confirmed>=e.capacity?'Complet.':'Les inscriptions ne sont pas disponibles.'));
