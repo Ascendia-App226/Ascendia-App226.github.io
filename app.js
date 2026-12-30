@@ -1339,7 +1339,7 @@
     var rows = readDemoEvents().filter(function (e) { return e.status !== 'cancelled'; });
     if (!rows.length) body.appendChild(el('p', { class: 'info-box', text: 'Aucun événement disponible pour le moment.' }));
     rows.forEach(function (event) {
-      var registration = (event.registrations || []).find(function (r) { return r.player_id === SB.user().id; });
+      var registration = (event.registrations || []).find(function (r) { return r.player_id === eventViewerId(); });
       body.appendChild(demoEventCard(event, registration, false));
     });
   }, ['active']);
