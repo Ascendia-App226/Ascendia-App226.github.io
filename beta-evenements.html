@@ -33,6 +33,29 @@ main{width:min(100%,520px);margin:auto;padding:calc(18px + env(safe-area-inset-t
 </main>
 <script>
 (function(){
+  function showError(message){
+    var target=document.getElementById('screen');
+    if(!target)return;
+    target.replaceChildren();
+    var box=document.createElement('section');
+    box.style.cssText='margin:14px 0;padding:16px;border:1px solid #E0245E;border-radius:14px;background:#e0245e18;color:#F3E9DC;font:12px/1.6 system-ui,sans-serif;overflow-wrap:anywhere';
+    var title=document.createElement('strong');
+    title.textContent='Diagnostic bêta : une erreur bloque le chargement';
+    var detail=document.createElement('pre');
+    detail.style.cssText='white-space:pre-wrap;font:11px/1.5 monospace;color:#ffd2dd';
+    detail.textContent=String(message||'Erreur inconnue').slice(0,1200);
+    box.appendChild(title);box.appendChild(detail);target.appendChild(box);
+  }
+  window.addEventListener('error',function(event){
+    showError(event.message||'Erreur JavaScript. Ligne : '+event.lineno);
+  });
+  window.addEventListener('unhandledrejection',function(event){
+    showError(event.reason&&event.reason.message?event.reason.message:event.reason);
+  });
+})();
+</script>
+<script>
+(function(){
 'use strict';
 var KEY='ascendia.events.preview.v1',role='player',playerId='preview-player',playerName='Joueur Bêta',screen=document.getElementById('screen');
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(v))return[];var changed=false;v.forEach(function(e){if(typeof e.fee!=='number'){e.fee=1000;changed=true}(e.registrations||[]).forEach(function(r){if(r.status==='pending'){r.status='deposit_due';r.reference=r.reference||'ASC-DEMO-'+String(Date.now()).slice(-7);r.amount=e.fee;r.proofData=null;changed=true}})});if(changed)localStorage.setItem(KEY,JSON.stringify(v));return v}catch(e){return[]}}
