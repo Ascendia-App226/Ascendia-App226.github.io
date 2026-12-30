@@ -1,0 +1,66 @@
+name: AI team task
+description: Create a scoped task for the Ascendia AI team
+title: "[AI TEAM] "
+labels: ["ai-team", "needs-triage"]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Primary role
+      description: Which specialist should lead this task?
+      options:
+        - Architect
+        - Implementer
+        - Independent reviewer
+        - QA / visual inspection
+        - Security reviewer
+        - Coordinator
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Describe the outcome, not just the proposed implementation.
+      placeholder: What should work or improve when this task is complete?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and relevant files
+      description: Add links, file paths, reproduction steps, and current behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable conditions that prove the task is complete.
+      placeholder: |
+        - [ ] Desktop behavior verified
+        - [ ] Mobile behavior verified
+        - [ ] Existing behavior remains intact
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options:
+        - Low: docs or isolated UI
+        - Medium: shared UI or application logic
+        - High: authentication, user data, organizer permissions, or production infrastructure
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety boundaries
+      options:
+        - label: Uses fictional test data only
+          required: true
+        - label: Does not modify the production database
+          required: true
+        - label: Does not merge or deploy the main application without explicit authorization
+          required: true
