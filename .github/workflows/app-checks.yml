@@ -1,0 +1,29 @@
+name: Ascendia app checks
+
+on:
+  push:
+    paths:
+      - 'app.js'
+      - 'app.css'
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'tests/**'
+      - '.github/workflows/app-checks.yml'
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'tests/**'
+      - '.github/workflows/app-checks.yml'
+
+jobs:
+  app-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Run app tests
+        run: node --test tests/*.test.mjs

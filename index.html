@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0B24">
+<meta name="theme-color" content="#11152F">
 <title>Ascendia</title>
 <meta name="description" content="Ascendia : la compétition eFootball en 1 contre 1 où seul le niveau compte.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,6 +16,47 @@
 <body>
 <div id="app" aria-live="polite"><div class="spinner" role="status"></div></div>
 <noscript><p style="padding:24px">Ascendia a besoin de JavaScript pour fonctionner.</p></noscript>
+<script>
+(function () {
+  var now = new Date();
+  var month = now.getMonth() + 1;
+  var day = now.getDate();
+  var event = '';
+
+  // Dates fixes ; les événements mobiles (ex. fêtes lunaires, tournois)
+  // seront ajoutés avec leurs dates officielles dans EVENT_OVERRIDES.
+  var fixedEvents = [
+    { id: 'new-year', start: [1, 1], end: [1, 2] },
+    { id: 'valentines', start: [2, 12], end: [2, 15] },
+    { id: 'halloween', start: [10, 25], end: [11, 1] },
+    { id: 'christmas', start: [12, 20], end: [12, 31] }
+  ];
+  var EVENT_OVERRIDES = [];
+
+  function inRange(start, end) {
+    var current = month * 100 + day;
+    var first = start[0] * 100 + start[1];
+    var last = end[0] * 100 + end[1];
+    return first <= last ? current >= first && current <= last
+      : current >= first || current <= last;
+  }
+
+  fixedEvents.some(function (item) {
+    if (inRange(item.start, item.end)) { event = item.id; return true; }
+    return false;
+  });
+
+  EVENT_OVERRIDES.some(function (item) {
+    if (item.start && item.end && now >= new Date(item.start) && now <= new Date(item.end)) {
+      event = item.id;
+      return true;
+    }
+    return false;
+  });
+
+  document.documentElement.setAttribute('data-event', event || 'default');
+})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>
