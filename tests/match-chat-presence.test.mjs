@@ -16,3 +16,8 @@ test('match chat is bounded to the selected match and capped at 40 messages', ()
   assert.match(app, /limit=40/);
   assert.match(app, /maxlength: 500/);
 });
+
+test('match chat fetches the newest 40 messages and displays them chronologically', () => {
+  assert.match(app, /order=created_at\.desc&limit=40/);
+  assert.match(app, /messages\.reverse\(\)\.forEach\(function \(message\)/);
+});
