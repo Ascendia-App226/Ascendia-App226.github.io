@@ -46,8 +46,20 @@ main{width:min(100%,520px);margin:auto;padding:calc(18px + env(safe-area-inset-t
     detail.textContent=String(message||'Erreur inconnue').slice(0,1200);
     box.appendChild(title);box.appendChild(detail);target.appendChild(box);
   }
+  (function(){
+    var original=Node.prototype.appendChild;
+    Node.prototype.appendChild=function(child){
+      try{return original.call(this,child)}catch(err){
+        if(err&&String(err.message||'').indexOf('parameter 1 is not of type')!==-1){
+          throw new TypeError('appendChild a reçu un objet invalide. Appelant : '+(new Error()).stack);
+        }
+        throw err;
+      }
+    };
+  })();
   window.addEventListener('error',function(event){
-    showError(event.message||'Erreur JavaScript. Ligne : '+event.lineno);
+    var detail=event.error&&event.error.stack?event.error.stack:(event.message||'Erreur JavaScript. Ligne : '+event.lineno);
+    showError(detail);
   });
   window.addEventListener('unhandledrejection',function(event){
     showError(event.reason&&event.reason.message?event.reason.message:event.reason);
