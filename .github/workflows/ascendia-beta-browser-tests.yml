@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'app.js'
+      - 'sw.js'
+      - 'index.html'
+      - 'manifest.webmanifest'
       - 'tests/browser/**'
       - 'playwright.config.js'
       - 'package.json'
@@ -13,6 +16,9 @@ on:
     branches: [main]
     paths:
       - 'beta-evenements.html'
+      - 'sw.js'
+      - 'index.html'
+      - 'manifest.webmanifest'
       - 'tests/browser/**'
       - 'playwright.config.js'
       - 'package.json'
