@@ -17,7 +17,7 @@ begin
 
   select * into m from public.matches where id = p_match for update;
   if m.id is null or me not in (m.player_a, m.player_b) then raise exception 'MATCH_NOT_FOUND'; end if;
-  if exists (select 1 from public.profiles where id = me and status <> 'active') then
+  if not exists (select 1 from public.profiles where id = me and status = 'active') then
     raise exception 'ACCOUNT_NOT_ACTIVE';
   end if;
   if m.status <> 'scheduled' then raise exception 'MATCH_NOT_OPEN'; end if;
