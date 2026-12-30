@@ -21,3 +21,11 @@ test('match chat fetches the newest 40 messages and displays them chronologicall
   assert.match(app, /order=created_at\.desc&limit=40/);
   assert.match(app, /messages\.reverse\(\)\.forEach\(function \(message\)/);
 });
+
+test('match chat controls expose accessible labels and expanded state', () => {
+  assert.match(app, /role: 'region', 'aria-label': 'Chat du match'/);
+  assert.match(app, /'aria-live': 'polite'/);
+  assert.match(app, /'aria-label': 'Message à envoyer'/);
+  assert.match(app, /'aria-expanded': 'false', 'aria-controls': 'match-chat-' \+ m\.id/);
+  assert.match(app, /chatToggle\.setAttribute\('aria-expanded', String\(opening\)\)/);
+});
