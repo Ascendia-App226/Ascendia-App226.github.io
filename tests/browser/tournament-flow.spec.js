@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.goto('/beta-evenements.html?e2e=1');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+});
+
 const identities = [
   { id: 'player-kaito', name: 'Kaito_09' },
   { id: 'player-manga', name: 'MangaPro' }
