@@ -1383,11 +1383,12 @@
                   p_proof: proofPath
                 });
                 toast('Score envoyé. En attente de la validation adverse.');
-                await navigate('/poule');
+                goto('/poule');
               } catch (err) {
                 submitScoreButton.disabled = false;
                 submitScoreButton.textContent = 'Envoyer le score et la capture';
-                throw err;
+                toast(humanError(err));
+                return false;
               }
             });
             matchItem.appendChild(scorePanel);
