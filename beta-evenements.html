@@ -35,7 +35,7 @@ main{width:min(100%,520px);margin:auto;padding:calc(18px + env(safe-area-inset-t
 (function(){
 'use strict';
 var KEY='ascendia.events.preview.v1',role='player',playerId='preview-player',playerName='Joueur Bêta',screen=document.getElementById('screen');
-function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(v))return[];var changed=false;v.forEach(function(e){if(typeof e.fee!=='number'){e.fee=1000;changed=true}(e.registrations||[]).forEach(function(r){if(r.status==='pending'){r.status='deposit_due';r.reference=r.reference||'ASC-DEMO-'+String(Date.now()).slice(-7);r.amount=e.fee;r.proofData=null;changed=true}})});if(changed)localStorage.setItem(KEY,JSON.stringify(v));return v}catch(e){return[]}}
 function save(v){localStorage.setItem(KEY,JSON.stringify(v))}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function button(txt,fn,cls){var b=el('button','btn '+(cls||''),txt);b.type='button';b.addEventListener('click',fn);return b}
