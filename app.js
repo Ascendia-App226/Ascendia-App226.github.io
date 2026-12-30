@@ -1425,7 +1425,7 @@
               if (!messages.length) {
                 chatMessages.appendChild(el('p', { class: 'hint', text: 'Aucun message pour le moment. Échangez ici pour confirmer votre présence.' }));
               }
-              messages.forEach(function (message) {
+              messages.reverse().forEach(function (message) {
                 var sender = one(message.senderProfile) || {};
                 chatMessages.appendChild(el('div', { class: 'item' },
                   el('div', { class: 't', text: message.sender === uid ? 'Toi' : (sender.pseudo || 'Adversaire') }),
