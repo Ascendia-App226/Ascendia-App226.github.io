@@ -1401,7 +1401,7 @@
         tile(q[0].length, 'Comptes à valider', '/org/comptes', true, '#FFB000'),
         tile(q[1].length, 'Paiements à confirmer', '/org/paiements', true, '#00A878'),
         tile(q[3].length + q[4].length, 'Gains et remboursements', '/org/gains', true, '#2F6BFF'),
-        tile(q[2].length, 'Litiges ouverts (bientôt)', '/org', false, '#E0245E'),
+        tile(q[2].length, 'Litiges ouverts', '/org/litiges', true, '#E0245E'),
         plain('Saisons', '/org/saisons', '#9B5DE5'),
         plain('Réglages et tarifs', '/org/reglages', '#FFB000'),
         plain('Annonces', '/org/annonces', '#00A878'))
@@ -1454,6 +1454,72 @@
         box, el('p', { class: 'hint', text: 'Vérifie le paiement dans ton appli Wave ou Orange Money avant de confirmer.' }),
         el('div', { class: 'btn-row' }, view, ok, no));
     }, 'Aucun paiement en attente.');
+  });
+
+  routes['/org/litiges'] = authedOrg(async function () {
+    var box = el('div', { class: 'list' });
+    var holder = el('div', { class: 'spinner', role: 'status' });
+    mount(orgShell('Centre des litiges', [box, holder]));
+    var rows = [];
+    try {
+      rows = await SB.select('disputes',
+        'select=id,opened_by,reason,status,created_at,match:matches!disputes_match_id_fkey(id,round,status,score_a,score_b,proof_path,proof_path_b,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id,season_id))&status=eq.open&order=created_at.asc&limit=100');
+    } catch (err) {
+      box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
+    }
+    holder.remove();
+    if (!rows.length) {
+      box.appendChild(el('p', { class: 'info-box', text: 'Aucun litige ouvert. Les nouveaux dossiers apparaîtront ici.' }));
+      return;
+    }
+    rows.forEach(function (d) {
+      var m = one(d.match) || {}, a = one(m.playerA) || {}, b = one(m.playerB) || {};
+      var card = el('div', { class: 'card' });
+      var proofA = el('div'), proofB = el('div');
+      card.appendChild(el('h2', { text: (a.pseudo || 'Joueur A') + ' vs ' + (b.pseudo || 'Joueur B') }));
+      card.appendChild(kv([
+        ['Match', '#' + m.id + ' · journée ' + m.round],
+        ['Statut du match', m.status],
+        ['Score déclaré', m.score_a == null ? 'Non confirmé' : m.score_a + ' – ' + m.score_b],
+        ['Motif', d.reason || 'Non précisé'],
+        ['Ouvert le', fmtDate(d.created_at)]
+      ]));
+      var proofs = el('div', { class: 'btn-row' });
+      var pa = el('button', { class: 'btn btn-ghost btn-small', text: 'Preuve de ' + (a.pseudo || 'A') });
+      pa.addEventListener('click', function () { showProof(proofA, m.proof_path); });
+      var pb = el('button', { class: 'btn btn-ghost btn-small', text: 'Preuve de ' + (b.pseudo || 'B') });
+      pb.addEventListener('click', function () { showProof(proofB, m.proof_path_b); });
+      proofs.appendChild(pa); proofs.appendChild(pb); card.appendChild(proofs);
+      card.appendChild(proofA); card.appendChild(proofB);
+
+      var scoreA = field('dispute-a-' + d.id, 'Score de ' + (a.pseudo || 'A'), { value: m.score_a == null ? '' : String(m.score_a), inputmode: 'numeric' });
+      var scoreB = field('dispute-b-' + d.id, 'Score de ' + (b.pseudo || 'B'), { value: m.score_b == null ? '' : String(m.score_b), inputmode: 'numeric' });
+      var note = field('dispute-note-' + d.id, 'Note de décision (facultatif)', { hint: 'Visible dans la notification envoyée aux deux joueurs.' });
+      var resolveScore = act(el('button', { class: 'btn btn-primary btn-small', text: 'Valider ce score' }), async function () {
+        var sa = parseInt(scoreA.querySelector('input').value, 10);
+        var sb = parseInt(scoreB.querySelector('input').value, 10);
+        if (!Number.isInteger(sa) || !Number.isInteger(sb) || sa < 0 || sb < 0 || sa > 30 || sb > 30) {
+          toast('Chaque score doit être compris entre 0 et 30'); return false;
+        }
+        if (!window.confirm('Confirmer le score ' + sa + ' – ' + sb + ' et clôturer ce litige ?')) return false;
+        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'score', p_score_a: sa, p_score_b: sb, p_winner: null, p_note: note.querySelector('input').value.trim() || null });
+      });
+      var replay = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Faire rejouer' }), async function () {
+        if (!window.confirm('Annuler le score et programmer une nouvelle échéance pour ce match ?')) return false;
+        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'replay', p_score_a: null, p_score_b: null, p_winner: null, p_note: note.querySelector('input').value.trim() || null });
+      });
+      var forfeit = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Victoire de ' + (a.pseudo || 'A') }), async function () {
+        if (!window.confirm('Attribuer la victoire par forfait à ' + (a.pseudo || 'A') + ' ?')) return false;
+        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'forfeit', p_score_a: null, p_score_b: null, p_winner: m.player_a, p_note: note.querySelector('input').value.trim() || null });
+      });
+      var forfeitB = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Victoire de ' + (b.pseudo || 'B') }), async function () {
+        if (!window.confirm('Attribuer la victoire par forfait à ' + (b.pseudo || 'B') + ' ?')) return false;
+        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'forfeit', p_score_a: null, p_score_b: null, p_winner: m.player_b, p_note: note.querySelector('input').value.trim() || null });
+      });
+      card.appendChild(el('div', { class: 'form' }, scoreA, scoreB, note));
+      card.appendChild(el('div', { class: 'btn-row' }, resolveScore, replay, forfeit, forfeitB));
+      box.appendChild(card);
+    });
   });
 
   routes['/org/gains'] = authedOrg(async function () {
