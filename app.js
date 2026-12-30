@@ -1769,7 +1769,7 @@
         tile(q[0].length, 'Comptes à valider', '/org/comptes', true, '#FFB000'),
         tile(q[1].length, 'Paiements à confirmer', '/org/paiements', true, '#00A878'),
         tile(q[3].length + q[4].length, 'Gains et remboursements', '/org/gains', true, '#2F6BFF'),
-        tile(q[2].length, 'Litiges ouverts', '/org/litiges', q[2].length > 0, '#E0245E'),
+        tile(q[2].length, 'Litiges ouverts', '/org/litiges', true, '#E0245E'),
         plain('Saisons', '/org/saisons', '#9B5DE5'),
         plain('Réglages et tarifs', '/org/reglages', '#FFB000'),
         plain('Annonces', '/org/annonces', '#00A878'))
