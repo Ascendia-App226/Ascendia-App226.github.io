@@ -1785,7 +1785,7 @@
         tile(q[0].length, 'Comptes à valider', '/org/comptes', true, '#FFB000'),
         tile(q[1].length, 'Paiements à confirmer', '/org/paiements', true, '#00A878'),
         tile(q[3].length + q[4].length, 'Gains et remboursements', '/org/gains', true, '#2F6BFF'),
-        tile(q[2].length, 'Litiges ouverts (bientôt)', '/org', false, '#E0245E'),
+        tile(q[2].length, 'Litiges ouverts', '/org/litiges', true, '#E0245E'),
         plain('Saisons', '/org/saisons', '#9B5DE5'),
         plain('Réglages et tarifs', '/org/reglages', '#FFB000'),
         plain('Annonces', '/org/annonces', '#00A878'))
@@ -1814,6 +1814,78 @@
           ['WhatsApp', pr.whatsapp], ['Naissance', pr.birth_date], ['Inscrit le', fmtDate(a.created_at)], ['Capture', pr.id_proof_path ? 'envoyée' : 'manquante']]),
         box, el('div', { class: 'btn-row' }, view, ok, no));
     }, 'Aucun compte en attente.');
+  });
+
+  routes['/org/litiges'] = authedOrg(function () {
+    return orgList('Litiges à examiner', function () {
+      return SB.select('disputes',
+        'select=id,match_id,opened_by,reason,created_at,' +
+        'match:matches!disputes_match_id_fkey(id,round,status,score_a,score_b,player_a,player_b,proof_path,proof_path_b,' +
+        'playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo))' +
+        '&status=eq.open&order=created_at.asc');
+    }, function (d) {
+      var m = one(d.match) || {};
+      var pa = one(m.playerA) || {}, pb = one(m.playerB) || {};
+      var proofBox = el('div');
+      var evidenceButtons = el('div', { class: 'btn-row' });
+      if (m.proof_path) {
+        evidenceButtons.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture du score', onclick: function () { showProof(proofBox, m.proof_path); } }));
+      }
+      if (m.proof_path_b) {
+        evidenceButtons.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la preuve de contestation', onclick: function () { showProof(proofBox, m.proof_path_b); } }));
+      }
+      var decideScore = act(el('button', { class: 'btn btn-primary btn-small', text: 'Valider / corriger le score' }), async function () {
+        var a = window.prompt('Score du joueur A (' + (pa.pseudo || 'Joueur A') + ') :');
+        if (a === null) return false;
+        var b = window.prompt('Score du joueur B (' + (pb.pseudo || 'Joueur B') + ') :');
+        if (b === null) return false;
+        if (!/^(?:[0-9]|[12][0-9]|30)$/.test(a.trim()) || !/^(?:[0-9]|[12][0-9]|30)$/.test(b.trim())) {
+          toast('Entre deux scores entiers compris entre 0 et 30.');
+          return false;
+        }
+        var note = window.prompt('Note de décision (facultatif) :');
+        if (note === null) return false;
+        await SB.rpc('resolve_dispute', {
+          p_dispute: d.id, p_decision: 'score',
+          p_score_a: Number(a), p_score_b: Number(b),
+          p_winner: null, p_note: note.trim() || null
+        });
+      });
+      var forfeit = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Attribuer un forfait' }), async function () {
+        var choice = window.prompt('Entre 1 pour ' + (pa.pseudo || 'Joueur A') + ' ou 2 pour ' + (pb.pseudo || 'Joueur B') + ' :');
+        if (choice === null) return false;
+        if (choice.trim() !== '1' && choice.trim() !== '2') { toast('Choisis 1 ou 2.'); return false; }
+        var winner = choice.trim() === '1' ? m.player_a : m.player_b;
+        var note = window.prompt('Motif de la décision (facultatif) :');
+        if (note === null) return false;
+        await SB.rpc('resolve_dispute', {
+          p_dispute: d.id, p_decision: 'forfeit',
+          p_score_a: null, p_score_b: null,
+          p_winner: winner, p_note: note.trim() || null
+        });
+      });
+      var replay = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Faire rejouer le match' }), async function () {
+        if (!window.confirm('Confirmer la remise à zéro du match et le lancement d’un nouveau délai ?')) return false;
+        var note = window.prompt('Motif du replay (facultatif) :');
+        if (note === null) return false;
+        await SB.rpc('resolve_dispute', {
+          p_dispute: d.id, p_decision: 'replay',
+          p_score_a: null, p_score_b: null,
+          p_winner: null, p_note: note.trim() || null
+        });
+      });
+      return el('div', { class: 'card' },
+        el('h2', { text: 'Journée ' + (m.round || '?') + ' · Litige #' + d.id }),
+        kv([
+          ['Joueur A', pa.pseudo || m.player_a],
+          ['Joueur B', pb.pseudo || m.player_b],
+          ['Score déclaré', m.score_a === null || m.score_b === null ? 'Aucun' : m.score_a + ' - ' + m.score_b],
+          ['Motif', d.reason || 'Aucun motif fourni'],
+          ['Ouvert le', fmtDate(d.created_at)]
+        ]),
+        proofBox, evidenceButtons,
+        el('div', { class: 'btn-row' }, decideScore, forfeit, replay));
+    }, 'Aucun litige ouvert.');
   });
 
   routes['/org/paiements'] = authedOrg(function () {
