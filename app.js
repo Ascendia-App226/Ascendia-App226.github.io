@@ -1266,7 +1266,7 @@
             if (match.player_a === eventViewerId() || match.player_b === eventViewerId()) {
               var opponent = match.player_a === eventViewerId() ? match.pseudo_b : match.pseudo_a;
               card.appendChild(el('div', { class: 'item' },
-                el('div', { class: 't', text: 'Rencontre ' + (index + 1) + ' : ' + S.profile.pseudo + ' vs ' + opponent }),
+                el('div', { class: 't', text: 'Rencontre ' + (index + 1) + ' : ' + eventViewerPseudo() + ' vs ' + opponent }),
                 el('div', { class: 'd', text: 'Échéance : ' + demoEventDate(match.deadline_at) })));
             }
           });
