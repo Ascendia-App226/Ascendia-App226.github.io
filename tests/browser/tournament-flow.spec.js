@@ -70,7 +70,7 @@ test('trophies: all manual models render and event/division mapping is applied',
   await createEvent(page, 'Trophée division Jade', 'division');
   const divisionTrophy = page.locator('.card').filter({ hasText: 'Trophée division Jade' }).last();
   await expect(divisionTrophy.locator('svg.poster-art')).toHaveCount(1);
-  await expect(divisionTrophy.locator('.poster')).toHaveCSS('--event-color', 'rgb(0, 168, 120)');
+  await expect(divisionTrophy.locator('.poster')).toHaveAttribute('style', /--event-color:\s*#00A878/i);
 });
 
 test('full tournament flow: two fictional players, approvals, draw, score, dispute and organizer review', async ({ page }, testInfo) => {
