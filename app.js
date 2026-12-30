@@ -1412,10 +1412,10 @@
               matchItem.appendChild(counterProofBox);
             }
           }
-          var chatPanel = el('div', { class: 'card', style: 'display:none;margin-top:10px' });
-          var chatMessages = el('div', { class: 'list' });
-          var chatInput = el('input', { class: 'input', type: 'text', maxlength: 500, placeholder: 'Écris un message à ton adversaire…' });
-          var chatSend = el('button', { class: 'btn btn-primary btn-small', text: 'Envoyer' });
+          var chatPanel = el('div', { class: 'card', id: 'match-chat-' + m.id, role: 'region', 'aria-label': 'Chat du match', style: 'display:none;margin-top:10px' });
+          var chatMessages = el('div', { class: 'list', 'aria-live': 'polite', 'aria-relevant': 'additions text' });
+          var chatInput = el('input', { class: 'input', type: 'text', maxlength: 500, placeholder: 'Écris un message à ton adversaire…', 'aria-label': 'Message à envoyer', autocomplete: 'off' });
+          var chatSend = el('button', { class: 'btn btn-primary btn-small', text: 'Envoyer', 'aria-label': 'Envoyer le message' });
           async function refreshMatchChat() {
             try {
               var messages = await SB.select('match_messages',
@@ -1452,11 +1452,15 @@
           });
           chatPanel.appendChild(chatMessages);
           chatPanel.appendChild(el('div', { class: 'row-actions' }, chatInput, chatSend));
-          var chatToggle = el('button', { class: 'btn btn-ghost btn-small', text: 'Chat du match' });
+          var chatToggle = el('button', { class: 'btn btn-ghost btn-small', text: 'Chat du match', 'aria-expanded': 'false', 'aria-controls': 'match-chat-' + m.id });
           chatToggle.addEventListener('click', async function () {
             var opening = chatPanel.style.display === 'none';
             chatPanel.style.display = opening ? 'block' : 'none';
-            if (opening) await refreshMatchChat();
+            chatToggle.setAttribute('aria-expanded', String(opening));
+            if (opening) {
+              chatInput.focus();
+              await refreshMatchChat();
+            }
           });
           actions.appendChild(chatToggle);
           if (actions.childNodes.length) matchItem.appendChild(actions);
