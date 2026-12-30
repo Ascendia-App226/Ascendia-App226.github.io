@@ -42,7 +42,7 @@ function button(txt,fn,cls){var b=el('button','btn '+(cls||''),txt);b.type='butt
 function date(v){return v?new Date(v).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Non définie'}
 function statusName(s){return({open:'Inscriptions ouvertes',closed:'Inscriptions fermées',published:'Tirage publié',finished:'Terminé',cancelled:'Annulé'})[s]||s}
 function card(title,sub){var c=el('section','card');c.appendChild(el('h2','',title));if(sub)c.appendChild(el('p','muted',sub));return c}
-function makeField(label,type,value,placeholder){var l=el('label','field',label),i=document.createElement(type==='textarea'?'textarea':'input');if(type!=='textarea')i.type=type;i.value=value||'';i.placeholder=placeholder||'';l.appendChild(i);return{wrap:l,input:i}}
+function makeField(label,type,value,placeholder){var l=el('label','field',label),i=document.createElement(type==='textarea'?'textarea':type==='select'?'select':'input');if(type!=='textarea'&&type!=='select')i.type=type;if(type!=='file'){i.value=value||''}if(placeholder&&type!=='select')i.placeholder=placeholder;l.appendChild(i);return{wrap:l,input:i}}
 function currentRegistration(e){return(e.registrations||[]).find(function(r){return r.playerId===playerId&&r.status!=='cancelled'})}
 function count(e){return(e.registrations||[]).filter(function(r){return r.status==='confirmed'}).length}
 function trophySvg(id){
