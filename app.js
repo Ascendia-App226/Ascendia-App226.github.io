@@ -1224,6 +1224,12 @@
     if (!value) return 'Non définie';
     return fmtDate(value);
   }
+  function eventViewerId() {
+    return S.profile && S.profile.role === 'organizer' ? 'demo-player-preview' : SB.user().id;
+  }
+  function eventViewerPseudo() {
+    return S.profile && S.profile.role === 'organizer' ? 'Joueur test' : S.profile.pseudo;
+  }
   function demoEventCard(event, registration, isOrganizer) {
     var snapshot = AscendiaEventsCore.capacitySnapshot(event, event.registrations || []);
     var card = el('div', { class: 'card' },
@@ -1243,10 +1249,10 @@
           var all = readDemoEvents(), target = all.find(function (x) { return x.id === event.id; });
           if (!target || !AscendiaEventsCore.canRegister(target, Date.now())) { toast('Les inscriptions sont fermées.'); return false; }
           target.registrations = target.registrations || [];
-          if (target.registrations.some(function (r) { return r.player_id === SB.user().id && r.status !== 'cancelled'; })) {
+          if (target.registrations.some(function (r) { return r.player_id === eventViewerId() && r.status !== 'cancelled'; })) {
             toast('Tu as déjà une inscription pour cet événement.'); return false;
           }
-          target.registrations.push({ player_id: SB.user().id, pseudo: S.profile.pseudo, status: 'pending', created_at: new Date().toISOString() });
+          target.registrations.push({ player_id: eventViewerId(), pseudo: eventViewerPseudo(), status: 'pending', created_at: new Date().toISOString() });
           writeDemoEvents(all);
         }));
       } else if (registration) {
@@ -1257,8 +1263,8 @@
         if (registration.status === 'confirmed' && event.status === 'draw_published') {
           card.appendChild(el('h3', { text: 'Ton tirage et ton calendrier' }));
           (event.draw || []).forEach(function (match, index) {
-            if (match.player_a === SB.user().id || match.player_b === SB.user().id) {
-              var opponent = match.player_a === SB.user().id ? match.pseudo_b : match.pseudo_a;
+            if (match.player_a === eventViewerId() || match.player_b === eventViewerId()) {
+              var opponent = match.player_a === eventViewerId() ? match.pseudo_b : match.pseudo_a;
               card.appendChild(el('div', { class: 'item' },
                 el('div', { class: 't', text: 'Rencontre ' + (index + 1) + ' : ' + S.profile.pseudo + ' vs ' + opponent }),
                 el('div', { class: 'd', text: 'Échéance : ' + demoEventDate(match.deadline_at) })));
@@ -1323,10 +1329,11 @@
   }
 
   routes['/evenements'] = authed(async function () {
-    if (S.profile.role === 'organizer') { goto('/org/evenements'); return; }
+    var preview = S.profile.role === 'organizer';
     var body = el('div', { class: 'list' });
     mount(appScreen('home', 'Événements', [
-      el('p', { class: 'info-box', text: 'Mode démonstration : les données restent uniquement sur cet appareil. Aucun paiement réel.' }),
+      el('p', { class: 'info-box', text: preview ? 'Aperçu joueur simulé : les inscriptions sont locales et utilisent le profil fictif « Joueur test ». Aucun compte ni paiement réel.' : 'Mode démonstration : les données restent uniquement sur cet appareil. Aucun paiement réel.' }),
+      preview ? el('button', { class: 'btn btn-ghost', text: 'Retour à la gestion', onclick: function () { goto('/org/evenements'); } }) : null,
       body
     ]));
     var rows = readDemoEvents().filter(function (e) { return e.status !== 'cancelled'; });
@@ -1342,6 +1349,7 @@
     var form = el('div', { class: 'form' });
     mount(orgShell('Gestion des événements', [
       el('p', { class: 'info-box', text: 'Mode démonstration local : les événements et inscriptions ne sont pas encore synchronisés entre les appareils.' }),
+      el('button', { class: 'btn btn-ghost', text: 'Aperçu côté joueur', onclick: function () { goto('/evenements'); } }),
       el('div', { class: 'card' }, el('h2', { text: 'Créer un événement gratuit' }), form),
       body
     ]));
