@@ -1515,7 +1515,7 @@
     mount(appScreen('home', 'Mes gains', [body, holder]));
     try {
       var rows = await SB.select('payouts',
-        'select=id,rank,amount,status,reference,sent_at,received_at,created_at&order=created_at.desc&limit=100');
+        'select=id,rank,amount,status,reference,sent_at,received_at,created_at&player_id=eq.' + encodeURIComponent(SB.user().id) + '&order=created_at.desc&limit=100');
       holder.remove();
       if (!rows.length) {
         body.appendChild(el('p', { class: 'info-box', text: 'Aucun gain enregistré pour le moment.' }));
