@@ -25,8 +25,8 @@ for (const name of functions) {
     assert.ok(match, `missing SQL definition for ${name}`);
     assert.match(match[1], /security definer/i);
     assert.match(match[1], /set search_path to 'public'/i);
-    assert.match(match[1], /auth\\.uid\\(\\)/i);
-    assert.match(match[1], /status\\s*=\\s*'active'/i);
+    assert.ok(match[1].includes('auth.uid()'));
+    assert.ok(match[1].includes("status = 'active'"));
     assert.match(match[1], /raise exception 'ACCOUNT_NOT_ACTIVE'/i);
   });
 }
