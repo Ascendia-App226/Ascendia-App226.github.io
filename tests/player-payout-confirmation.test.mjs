@@ -8,6 +8,7 @@ test('player home exposes a dedicated payout screen', () => {
   assert.match(app, /text: 'Mes gains', onclick: function \(\) \{ goto\('\/gains'\); \}/);
   assert.match(app, /routes\['\/gains'\]/);
   assert.match(app, /SB\.select\('payouts'/);
+  assert.match(app, /player_id=eq\.?' \+ encodeURIComponent\(SB\.user\(\)\.id\)/);
 });
 
 test('player can confirm receipt or report a missing payout', () => {
