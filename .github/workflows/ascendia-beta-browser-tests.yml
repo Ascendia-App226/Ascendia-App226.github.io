@@ -1,6 +1,14 @@
 name: Ascendia beta browser tests
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'tests/browser/**'
+      - 'playwright.config.js'
+      - 'package.json'
+      - '.github/workflows/ascendia-beta-browser-tests.yml'
   push:
     branches: [main]
     paths:
@@ -29,6 +37,8 @@ jobs:
         run: npm install
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Check application JavaScript syntax
+        run: node --check app.js
       - name: Run browser tests
         run: npm test
       - name: Upload screenshots, traces and report
