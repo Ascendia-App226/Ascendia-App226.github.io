@@ -1345,13 +1345,23 @@
                 await SB.rpc('request_extension', { p_match: m.id });
               }));
             }
-            actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Déclarer le score' }), async function () {
-              var myRaw = window.prompt('Ton nombre de buts (0 à 30) :');
-              if (myRaw === null) return false;
-              var oppRaw = window.prompt('Nombre de buts de ton adversaire (0 à 30) :');
-              if (oppRaw === null) return false;
-              if (!/^(?:[0-9]|[12][0-9]|30)$/.test(myRaw.trim()) ||
-                  !/^(?:[0-9]|[12][0-9]|30)$/.test(oppRaw.trim())) {
+            var scorePanel = el('div', { class: 'score-entry', hidden: true });
+            var myScoreInput = el('input', { class: 'input', type: 'number', min: '0', max: '30', step: '1', inputmode: 'numeric', placeholder: 'Tes buts', 'aria-label': 'Tes buts' });
+            var opponentScoreInput = el('input', { class: 'input', type: 'number', min: '0', max: '30', step: '1', inputmode: 'numeric', placeholder: 'Buts adversaire', 'aria-label': 'Buts adversaire' });
+            var proofInput = el('input', { class: 'input', type: 'file', accept: 'image/jpeg,image/png,image/webp', 'aria-label': 'Capture obligatoire du résultat' });
+            var submitScoreButton = el('button', { class: 'btn btn-primary btn-small', text: 'Envoyer le score et la capture' });
+            scorePanel.appendChild(el('p', { class: 'hint', text: 'Saisis le score vu depuis ton équipe et joins la capture du résultat. Seul le vainqueur peut déclarer.' }));
+            scorePanel.appendChild(myScoreInput);
+            scorePanel.appendChild(opponentScoreInput);
+            scorePanel.appendChild(proofInput);
+            scorePanel.appendChild(submitScoreButton);
+            actions.appendChild(el('button', { class: 'btn btn-primary btn-small', text: 'Déclarer le score', 'aria-expanded': 'false' , onclick: function (event) {
+              scorePanel.hidden = !scorePanel.hidden;
+              this.setAttribute('aria-expanded', String(!scorePanel.hidden));
+            }}));
+            submitScoreButton.addEventListener('click', async function () {
+              var myRaw = myScoreInput.value.trim(), oppRaw = opponentScoreInput.value.trim();
+              if (!/^(?:[0-9]|[12][0-9]|30)$/.test(myRaw) || !/^(?:[0-9]|[12][0-9]|30)$/.test(oppRaw)) {
                 toast('Entre deux scores entiers compris entre 0 et 30.');
                 return false;
               }
@@ -1360,26 +1370,27 @@
                 toast('Seul le gagnant peut déclarer le score. En cas de nul, les deux joueurs peuvent le faire.');
                 return false;
               }
-              var fileInput = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', class: 'sr' });
-              matchItem.appendChild(fileInput);
-              return new Promise(function (resolve, reject) {
-                fileInput.addEventListener('change', async function () {
-                  var file = fileInput.files && fileInput.files[0];
-                  if (!file) { resolve(false); return; }
-                  try {
-                    var proofPath = await uploadMatchProof(file, m.id);
-                    await SB.rpc('submit_score', {
-                      p_match: m.id,
-                      p_score_a: mineA ? myScore : oppScore,
-                      p_score_b: mineA ? oppScore : myScore,
-                      p_proof: proofPath
-                    });
-                    resolve();
-                  } catch (err) { reject(err); }
-                }, { once: true });
-                fileInput.click();
-              });
-            }));
+              var file = proofInput.files && proofInput.files[0];
+              if (!file) { toast('Ajoute la capture du résultat avant l’envoi.'); return false; }
+              submitScoreButton.disabled = true;
+              submitScoreButton.textContent = 'Envoi en cours…';
+              try {
+                var proofPath = await uploadMatchProof(file, m.id);
+                await SB.rpc('submit_score', {
+                  p_match: m.id,
+                  p_score_a: mineA ? myScore : oppScore,
+                  p_score_b: mineA ? oppScore : myScore,
+                  p_proof: proofPath
+                });
+                toast('Score envoyé. En attente de la validation adverse.');
+                await navigate('/poule');
+              } catch (err) {
+                submitScoreButton.disabled = false;
+                submitScoreButton.textContent = 'Envoyer le score et la capture';
+                throw err;
+              }
+            });
+            matchItem.appendChild(scorePanel);
           } else if (m.status === 'score_pending') {
             if (m.proof_path) {
               var proofBox = el('div');
