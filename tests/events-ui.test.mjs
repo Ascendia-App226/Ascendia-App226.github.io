@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const events = app.slice(app.indexOf('/* ---------- événements : démonstration locale ---------- */'), app.indexOf('/* ---------- compétition : vues joueur en lecture seule ---------- */'));
 
 test('event screens are reachable from organizer dashboard and player home', () => {
   assert.match(app, /routes\['\/org\/evenements'\]/);
@@ -27,7 +28,7 @@ test('draw and calendar are shown only to confirmed participants after publicati
 });
 
 test('event demo is explicitly local and does not create payment records', () => {
-  assert.match(app, /les données restent uniquement sur cet appareil/);
+  assert.match(events, /les données restent uniquement sur cet appareil/);
   assert.match(app, /asc\.events\.demo\.v1/);
   assert.doesNotMatch(app, /SB\.(?:insert|rpc)\(['"](?:payments|declare_payment|confirm_payment)/);
 });
