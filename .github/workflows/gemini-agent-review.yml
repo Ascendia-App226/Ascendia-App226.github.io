@@ -3,6 +3,14 @@ name: Ascendia Gemini review
 on:
   workflow_dispatch:
     inputs:
+      free_tier_confirmed:
+        description: "Confirm in AI Studio that this project is Free tier and has no paid billing attached"
+        required: true
+        type: choice
+        options:
+          - "not-confirmed"
+          - "confirmed-free-tier-no-billing"
+        default: "not-confirmed"
       task:
         description: "Question or scoped review request for Gemini (no secrets or personal data)"
         required: true
@@ -20,10 +28,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Validate request
+      - name: Validate request and cost guard
         env:
           TASK: ${{ inputs.task }}
+          FREE_TIER_CONFIRMED: ${{ inputs.free_tier_confirmed }}
         run: |
+          if [ "$FREE_TIER_CONFIRMED" != "confirmed-free-tier-no-billing" ]; then
+            echo "Stopped: confirm Free tier and no linked paid billing in AI Studio before any API request." >&2
+            exit 1
+          fi
           if [ "${#TASK}" -gt 3000 ]; then
             echo "Request too long (maximum 3000 characters)." >&2
             exit 1
@@ -93,7 +106,7 @@ jobs:
 
           const text = parsed.candidates?.[0]?.content?.parts
             ?.map(part => part.text ?? '')
-            .join('\n')
+            .join('\\n')
             .trim();
 
           if (!text) {
@@ -114,7 +127,7 @@ jobs:
             '',
             text,
             ''
-          ].join('\n'), { mode: 0o600 });
+          ].join('\\n'), { mode: 0o600 });
           NODE
 
       - name: Upload review artifact
