@@ -1199,7 +1199,8 @@
       el('h2', { text: 'Compétition' }),
       el('div', { class: 'btn-row' },
         el('button', { class: 'btn btn-ghost', text: 'Ma poule', onclick: function () { goto('/poule'); } }),
-        el('button', { class: 'btn btn-primary', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }))));
+        el('button', { class: 'btn btn-primary', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
+        el('button', { class: 'btn btn-ghost', text: 'Mes gains', onclick: function () { goto('/gains'); } }))));
     cards.push(channelCard());
     mount(appScreen('home', null, cards));
     try { await renderSeasonPanel(seasonCard); } catch (err) { logError(err, 'seasons'); }
@@ -1233,6 +1234,17 @@
   function competitionError(box, err) {
     logError(err, 'competition');
     box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
+  }
+  async function uploadMatchProof(file, matchId) {
+    var allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!file || allowed.indexOf(file.type) === -1 || file.size > 10 * 1024 * 1024) {
+      throw new Error('Choisis une capture JPEG, PNG ou WebP de moins de 10 Mo.');
+    }
+    var uid = SB.user().id;
+    var blob = await compress(file, { max: 1600, bytes: 500000 });
+    var path = uid + '/match-' + matchId + '-' + Date.now() + '.jpg';
+    await SB.upload('proofs', path, blob, 'image/jpeg');
+    return path;
   }
   routes['/poule'] = authed(async function () {
     var body = el('div', { class: 'list' });
@@ -1276,7 +1288,7 @@
       } else {
         var uid = SB.user().id;
         var rows = await SB.select('matches',
-          'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,' +
+          'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,' +
           'playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo)' +
           '&pool_id=eq.' + entry.pool_id + '&or=(player_a.eq.' + uid + ',player_b.eq.' + uid + ')' +
           '&order=round.asc');
@@ -1317,6 +1329,155 @@
             }
           }
           matchItem.appendChild(countdown);
+
+          var actions = el('div', { class: 'btn-row' });
+          if (m.status === 'scheduled') {
+            if (m.extension_requested_by && m.extension_requested_by !== uid) {
+              actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Accepter le report' }), async function () {
+                await SB.rpc('accept_extension', { p_match: m.id });
+              }));
+              actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Refuser' }), async function () {
+                await SB.rpc('decline_extension', { p_match: m.id });
+              }));
+            } else if (m.extension_requested_by === uid) {
+              actions.appendChild(el('span', { class: 'hint', text: 'Demande de report envoyée.' }));
+            } else if (!m.extended_by) {
+              actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Demander un report' }), async function () {
+                await SB.rpc('request_extension', { p_match: m.id });
+              }));
+            }
+            var scorePanel = el('div', { class: 'score-entry', hidden: true });
+            var myScoreInput = el('input', { class: 'input', type: 'number', min: '0', max: '30', step: '1', inputmode: 'numeric', placeholder: 'Tes buts', 'aria-label': 'Tes buts' });
+            var opponentScoreInput = el('input', { class: 'input', type: 'number', min: '0', max: '30', step: '1', inputmode: 'numeric', placeholder: 'Buts adversaire', 'aria-label': 'Buts adversaire' });
+            var proofInput = el('input', { class: 'input', type: 'file', accept: 'image/jpeg,image/png,image/webp', 'aria-label': 'Capture obligatoire du résultat' });
+            var submitScoreButton = el('button', { class: 'btn btn-primary btn-small', text: 'Envoyer le score et la capture' });
+            scorePanel.appendChild(el('p', { class: 'hint', text: 'Saisis le score vu depuis ton équipe et joins la capture du résultat. Seul le vainqueur peut déclarer.' }));
+            scorePanel.appendChild(myScoreInput);
+            scorePanel.appendChild(opponentScoreInput);
+            scorePanel.appendChild(proofInput);
+            scorePanel.appendChild(submitScoreButton);
+            actions.appendChild(el('button', { class: 'btn btn-primary btn-small', text: 'Déclarer le score', 'aria-expanded': 'false' , onclick: function (event) {
+              scorePanel.hidden = !scorePanel.hidden;
+              this.setAttribute('aria-expanded', String(!scorePanel.hidden));
+            }}));
+            submitScoreButton.addEventListener('click', async function () {
+              var myRaw = myScoreInput.value.trim(), oppRaw = opponentScoreInput.value.trim();
+              if (!/^(?:[0-9]|[12][0-9]|30)$/.test(myRaw) || !/^(?:[0-9]|[12][0-9]|30)$/.test(oppRaw)) {
+                toast('Entre deux scores entiers compris entre 0 et 30.');
+                return false;
+              }
+              var myScore = Number(myRaw), oppScore = Number(oppRaw);
+              if (myScore < oppScore) {
+                toast('Seul le gagnant peut déclarer le score. En cas de nul, les deux joueurs peuvent le faire.');
+                return false;
+              }
+              var file = proofInput.files && proofInput.files[0];
+              if (!file) { toast('Ajoute la capture du résultat avant l’envoi.'); return false; }
+              submitScoreButton.disabled = true;
+              submitScoreButton.textContent = 'Envoi en cours…';
+              try {
+                var proofPath = await uploadMatchProof(file, m.id);
+                await SB.rpc('submit_score', {
+                  p_match: m.id,
+                  p_score_a: mineA ? myScore : oppScore,
+                  p_score_b: mineA ? oppScore : myScore,
+                  p_proof: proofPath
+                });
+                toast('Score envoyé. En attente de la validation adverse.');
+                goto('/poule');
+              } catch (err) {
+                submitScoreButton.disabled = false;
+                submitScoreButton.textContent = 'Envoyer le score et la capture';
+                toast(humanError(err));
+                return false;
+              }
+            });
+            matchItem.appendChild(scorePanel);
+          } else if (m.status === 'score_pending') {
+            if (m.proof_path) {
+              var proofBox = el('div');
+              actions.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture', onclick: function () { showProof(proofBox, m.proof_path); } }));
+              matchItem.appendChild(proofBox);
+            }
+            if (m.entered_by !== uid) {
+              actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Confirmer le score' }), async function () {
+                await SB.rpc('confirm_score', { p_match: m.id });
+              }));
+              actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Contester' }), async function () {
+                var reason = window.prompt('Explique brièvement pourquoi tu contestes ce score (3 caractères minimum) :');
+                if (reason === null) return false;
+                if (reason.trim().length < 3) { toast('Le motif doit contenir au moins 3 caractères.'); return false; }
+                await SB.rpc('dispute_score', { p_match: m.id, p_reason: reason.trim(), p_proof: null });
+              }));
+            } else {
+              actions.appendChild(el('span', { class: 'hint', text: 'En attente de la validation de ton adversaire.' }));
+            }
+          } else if (m.status === 'disputed') {
+            actions.appendChild(el('span', { class: 'hint', text: 'Le litige est transmis à l’organisateur.' }));
+            if (m.proof_path) {
+              var disputedProofBox = el('div');
+              actions.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture', onclick: function () { showProof(disputedProofBox, m.proof_path); } }));
+              matchItem.appendChild(disputedProofBox);
+            }
+            if (m.proof_path_b) {
+              var counterProofBox = el('div');
+              actions.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la preuve de contestation', onclick: function () { showProof(counterProofBox, m.proof_path_b); } }));
+              matchItem.appendChild(counterProofBox);
+            }
+          }
+          var chatPanel = el('div', { class: 'card', id: 'match-chat-' + m.id, role: 'region', 'aria-label': 'Chat du match', style: 'display:none;margin-top:10px' });
+          var chatMessages = el('div', { class: 'list', 'aria-live': 'polite', 'aria-relevant': 'additions text' });
+          var chatInput = el('input', { class: 'input', type: 'text', maxlength: 500, placeholder: 'Écris un message à ton adversaire…', 'aria-label': 'Message à envoyer', autocomplete: 'off' });
+          var chatSend = el('button', { class: 'btn btn-primary btn-small', text: 'Envoyer', 'aria-label': 'Envoyer le message' });
+          async function refreshMatchChat() {
+            try {
+              var messages = await SB.select('match_messages',
+                'select=id,sender,body,created_at,senderProfile:profiles!match_messages_sender_fkey(pseudo)' +
+                '&match_id=eq.' + m.id + '&order=created_at.desc&limit=40');
+              chatMessages.textContent = '';
+              if (!messages.length) {
+                chatMessages.appendChild(el('p', { class: 'hint', text: 'Aucun message pour le moment. Échangez ici pour confirmer votre présence.' }));
+              }
+              messages.reverse().forEach(function (message) {
+                var sender = one(message.senderProfile) || {};
+                chatMessages.appendChild(el('div', { class: 'item' },
+                  el('div', { class: 't', text: message.sender === uid ? 'Toi' : (sender.pseudo || 'Adversaire') }),
+                  el('div', { class: 'b', text: message.body }),
+                  el('div', { class: 'd', text: fmtDate(message.created_at) })));
+              });
+            } catch (err) { competitionError(chatMessages, err); }
+          }
+          chatSend.addEventListener('click', withBusy(chatSend, async function () {
+            var message = chatInput.value.trim();
+            if (!message) { toast('Écris un message avant de l’envoyer.'); return; }
+            try {
+              await SB.rpc('send_match_message', { p_match: m.id, p_body: message });
+              chatInput.value = '';
+              await refreshMatchChat();
+              toast('Message envoyé.');
+            } catch (err) { toast(humanError(err)); }
+          }));
+          chatInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              chatSend.click();
+            }
+          });
+          chatPanel.appendChild(chatMessages);
+          chatPanel.appendChild(el('div', { class: 'row-actions' }, chatInput, chatSend));
+          var chatToggle = el('button', { class: 'btn btn-ghost btn-small', text: 'Chat du match', 'aria-expanded': 'false', 'aria-controls': 'match-chat-' + m.id });
+          chatToggle.addEventListener('click', async function () {
+            var opening = chatPanel.style.display === 'none';
+            chatPanel.style.display = opening ? 'block' : 'none';
+            chatToggle.setAttribute('aria-expanded', String(opening));
+            if (opening) {
+              chatInput.focus();
+              await refreshMatchChat();
+            }
+          });
+          actions.appendChild(chatToggle);
+          if (actions.childNodes.length) matchItem.appendChild(actions);
+          matchItem.appendChild(chatPanel);
           body.appendChild(matchItem);
           updateMatchCountdown();
           if (Number.isFinite(deadlineMs) && deadlineMs > Date.now()) {
@@ -1361,6 +1522,53 @@
         await SB.patch('notifications', 'user_id=eq.' + SB.user().id + '&read_at=is.null', { read_at: new Date().toISOString() });
         S.unread = 0;
       } catch (err) { logError(err, 'markread'); }
+    }
+  }, ['active']);
+
+  routes['/gains'] = authed(async function () {
+    var body = el('div', { class: 'list' });
+    var holder = el('div', { class: 'spinner', role: 'status' });
+    mount(appScreen('home', 'Mes gains', [body, holder]));
+    try {
+      var rows = await SB.select('payouts',
+        'select=id,rank,amount,status,reference,sent_at,received_at,created_at&player_id=eq.' + encodeURIComponent(SB.user().id) + '&order=created_at.desc&limit=100');
+      holder.remove();
+      if (!rows.length) {
+        body.appendChild(el('p', { class: 'info-box', text: 'Aucun gain enregistré pour le moment.' }));
+      }
+      rows.forEach(function (payout) {
+        var state = {
+          to_pay: 'En attente de versement',
+          sent: 'Versement envoyé, réception à confirmer',
+          received: 'Réception confirmée',
+          disputed: 'Versement signalé comme non reçu',
+          withheld: 'Versement retenu'
+        }[payout.status] || payout.status;
+        var actions = el('div', { class: 'btn-row' });
+        if (payout.status === 'sent') {
+          actions.appendChild(act(el('button', { class: 'btn btn-primary btn-small', text: 'Confirmer la réception' }), async function () {
+            if (!window.confirm('Confirmer que tu as bien reçu ' + payout.amount + ' FCFA ?')) return false;
+            await SB.rpc('confirm_payout_received', { p_payout: payout.id });
+          }));
+          actions.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Signaler un problème' }), async function () {
+            if (!window.confirm('Tu n’as pas reçu ce versement ? Le signaler ouvrira une vérification par l’organisateur.')) return false;
+            await SB.rpc('report_payout_missing', { p_payout: payout.id });
+          }));
+        }
+        body.appendChild(el('div', { class: 'card' },
+          el('h2', { text: payout.amount + ' FCFA' }),
+          kv([
+            ['Place', payout.rank + (payout.rank === 1 ? 're' : 'e')],
+            ['Statut', state],
+            ['Envoyé le', payout.sent_at ? fmtDate(payout.sent_at) : ''],
+            ['Référence', payout.reference || '']
+          ]),
+          payout.status === 'sent' ? el('p', { class: 'hint', text: 'Confirme la réception uniquement après avoir vérifié ton compte de paiement. Si le versement manque, signale-le avant la confirmation automatique.' }) : null,
+          actions));
+      });
+    } catch (err) {
+      holder.remove();
+      competitionError(body, err);
     }
   }, ['active']);
 
@@ -1625,7 +1833,7 @@
         tile(q[0].length, 'Comptes à valider', '/org/comptes', true, '#FFB000'),
         tile(q[1].length, 'Paiements à confirmer', '/org/paiements', true, '#00A878'),
         tile(q[3].length + q[4].length, 'Gains et remboursements', '/org/gains', true, '#2F6BFF'),
-        tile(q[2].length, 'Litiges ouverts (bientôt)', '/org', false, '#E0245E'),
+        tile(q[2].length, 'Litiges ouverts', '/org/litiges', true, '#E0245E'),
         plain('Saisons', '/org/saisons', '#9B5DE5'),
         plain('Réglages et tarifs', '/org/reglages', '#FFB000'),
         plain('Annonces', '/org/annonces', '#00A878'))
@@ -1654,6 +1862,78 @@
           ['WhatsApp', pr.whatsapp], ['Naissance', pr.birth_date], ['Inscrit le', fmtDate(a.created_at)], ['Capture', pr.id_proof_path ? 'envoyée' : 'manquante']]),
         box, el('div', { class: 'btn-row' }, view, ok, no));
     }, 'Aucun compte en attente.');
+  });
+
+  routes['/org/litiges'] = authedOrg(function () {
+    return orgList('Litiges à examiner', function () {
+      return SB.select('disputes',
+        'select=id,match_id,opened_by,reason,created_at,' +
+        'match:matches!disputes_match_id_fkey(id,round,status,score_a,score_b,player_a,player_b,proof_path,proof_path_b,' +
+        'playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo))' +
+        '&status=eq.open&order=created_at.asc');
+    }, function (d) {
+      var m = one(d.match) || {};
+      var pa = one(m.playerA) || {}, pb = one(m.playerB) || {};
+      var proofBox = el('div');
+      var evidenceButtons = el('div', { class: 'btn-row' });
+      if (m.proof_path) {
+        evidenceButtons.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture du score', onclick: function () { showProof(proofBox, m.proof_path); } }));
+      }
+      if (m.proof_path_b) {
+        evidenceButtons.appendChild(el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la preuve de contestation', onclick: function () { showProof(proofBox, m.proof_path_b); } }));
+      }
+      var decideScore = act(el('button', { class: 'btn btn-primary btn-small', text: 'Valider / corriger le score' }), async function () {
+        var a = window.prompt('Score du joueur A (' + (pa.pseudo || 'Joueur A') + ') :');
+        if (a === null) return false;
+        var b = window.prompt('Score du joueur B (' + (pb.pseudo || 'Joueur B') + ') :');
+        if (b === null) return false;
+        if (!/^(?:[0-9]|[12][0-9]|30)$/.test(a.trim()) || !/^(?:[0-9]|[12][0-9]|30)$/.test(b.trim())) {
+          toast('Entre deux scores entiers compris entre 0 et 30.');
+          return false;
+        }
+        var note = window.prompt('Note de décision (facultatif) :');
+        if (note === null) return false;
+        await SB.rpc('resolve_dispute', {
+          p_dispute: d.id, p_decision: 'score',
+          p_score_a: Number(a), p_score_b: Number(b),
+          p_winner: null, p_note: note.trim() || null
+        });
+      });
+      var forfeit = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Attribuer un forfait' }), async function () {
+        var choice = window.prompt('Entre 1 pour ' + (pa.pseudo || 'Joueur A') + ' ou 2 pour ' + (pb.pseudo || 'Joueur B') + ' :');
+        if (choice === null) return false;
+        if (choice.trim() !== '1' && choice.trim() !== '2') { toast('Choisis 1 ou 2.'); return false; }
+        var winner = choice.trim() === '1' ? m.player_a : m.player_b;
+        var note = window.prompt('Motif de la décision (facultatif) :');
+        if (note === null) return false;
+        await SB.rpc('resolve_dispute', {
+          p_dispute: d.id, p_decision: 'forfeit',
+          p_score_a: null, p_score_b: null,
+          p_winner: winner, p_note: note.trim() || null
+        });
+      });
+      var replay = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Faire rejouer le match' }), async function () {
+        if (!window.confirm('Confirmer la remise à zéro du match et le lancement d’un nouveau délai ?')) return false;
+        var note = window.prompt('Motif du replay (facultatif) :');
+        if (note === null) return false;
+        await SB.rpc('resolve_dispute', {
+          p_dispute: d.id, p_decision: 'replay',
+          p_score_a: null, p_score_b: null,
+          p_winner: null, p_note: note.trim() || null
+        });
+      });
+      return el('div', { class: 'card' },
+        el('h2', { text: 'Journée ' + (m.round || '?') + ' · Litige #' + d.id }),
+        kv([
+          ['Joueur A', pa.pseudo || m.player_a],
+          ['Joueur B', pb.pseudo || m.player_b],
+          ['Score déclaré', m.score_a === null || m.score_b === null ? 'Aucun' : m.score_a + ' - ' + m.score_b],
+          ['Motif', d.reason || 'Aucun motif fourni'],
+          ['Ouvert le', fmtDate(d.created_at)]
+        ]),
+        proofBox, evidenceButtons,
+        el('div', { class: 'btn-row' }, decideScore, forfeit, replay));
+    }, 'Aucun litige ouvert.');
   });
 
   routes['/org/paiements'] = authedOrg(function () {
