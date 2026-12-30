@@ -1420,7 +1420,7 @@
             try {
               var messages = await SB.select('match_messages',
                 'select=id,sender,body,created_at,senderProfile:profiles!match_messages_sender_fkey(pseudo)' +
-                '&match_id=eq.' + m.id + '&order=created_at.asc&limit=40');
+                '&match_id=eq.' + m.id + '&order=created_at.desc&limit=40');
               chatMessages.textContent = '';
               if (!messages.length) {
                 chatMessages.appendChild(el('p', { class: 'hint', text: 'Aucun message pour le moment. Échangez ici pour confirmer votre présence.' }));
