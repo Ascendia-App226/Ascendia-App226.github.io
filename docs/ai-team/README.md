@@ -57,6 +57,7 @@ The repository already has a Playwright GitHub Actions workflow for desktop Chro
 - No free, reliable hosted API orchestration among Claude, Gemini, Grok, and DeepSeek is assumed.
 - Provider credentials are stored only as GitHub Actions repository secrets; they must never appear in code, prompts, artifacts, or logs.
 - Gemini has an isolated, manual-only review workflow on the feature branch. It makes one text-generation request per dispatch and saves the result as a short-lived artifact; it does not comment on issues, write code, merge, or deploy.
+- The Gemini workflow refuses to run unless the dispatcher explicitly confirms that AI Studio shows an eligible Free tier and no paid billing is linked. This is a human confirmation guard, not an automatic verification or a guarantee against charges.
 - No agent is allowed to merge or deploy the production application.
 - AI-generated code is not trusted until tests and review evidence exist.
 
