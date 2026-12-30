@@ -33,3 +33,13 @@ test('match screen exposes score declaration, confirmation, and dispute actions'
   assert.match(app, /dispute_score/);
   assert.match(app, /uploadMatchProof/);
 });
+
+
+test('score submission uses an accessible inline form and requires evidence before upload', () => {
+  assert.match(app, /class: 'score-entry', hidden: true/);
+  assert.match(app, /aria-expanded/);
+  assert.match(app, /Capture obligatoire du résultat/);
+  assert.match(app, /Ajoute la capture du résultat avant l’envoi/);
+  assert.match(app, /submitScoreButton\.disabled = true/);
+  assert.doesNotMatch(app, /window\.prompt\('Ton nombre de buts/);
+});
