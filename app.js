@@ -1396,10 +1396,12 @@
           var rival = field('match-rival-' + m.id, 'Buts adverses', { inputmode: 'numeric' });
           var proof = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', class: 'input' });
           var send = act(el('button', { class: 'btn btn-primary', text: 'Envoyer le résultat' }), async function () {
-            var ownScore = Number(own.querySelector('input').value);
-            var rivalScore = Number(rival.querySelector('input').value);
+            var ownRaw = own.querySelector('input').value.trim();
+            var rivalRaw = rival.querySelector('input').value.trim();
+            var ownScore = Number(ownRaw);
+            var rivalScore = Number(rivalRaw);
             var file = proof.files && proof.files[0];
-            if (!Number.isInteger(ownScore) || !Number.isInteger(rivalScore) || ownScore < 0 || rivalScore < 0 || ownScore > 30 || rivalScore > 30) {
+            if (!ownRaw || !rivalRaw || !Number.isInteger(ownScore) || !Number.isInteger(rivalScore) || ownScore < 0 || rivalScore < 0 || ownScore > 30 || rivalScore > 30) {
               toast('Entre deux scores entiers entre 0 et 30.'); return false;
             }
             if (!file) { toast('Ajoute la capture du résultat avant l’envoi.'); return false; }
@@ -1410,7 +1412,7 @@
             }
             var blob = await compress(file, { max: 1600, bytes: 300000 });
             if (!blob) { toast('Impossible de lire cette image.'); return false; }
-            var path = 'matches/' + m.id + '/' + uid + '-' + Date.now() + '.jpg';
+            var path = uid + '/matches/' + m.id + '-' + Date.now() + '.jpg';
             await SB.upload('proofs', path, blob, 'image/jpeg');
             await SB.rpc('submit_score', { p_match: m.id, p_score_a: scoreA, p_score_b: scoreB, p_proof: path });
           });
