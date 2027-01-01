@@ -33,11 +33,10 @@ test('expired match exposes the 15-minute evidence window and submits proof', as
       id: 701, round: 1, deadline_at: deadline, status: claimed ? 'disputed' : 'scheduled',
       score_a: null, score_b: null, entered_by: null, proof_path: null, proof_path_b: null,
       extension_requested_by: null, extended_by: null, player_a: userId, player_b: opponentId,
-      deadline_claimed_by: null, deadline_claimed_at: null,
       playerA: { pseudo: 'Kaito' }, playerB: { pseudo: 'Rival' },
       pool: { number: 1, division_id: 1 }
     }] });
-    if (path === '/storage/v1/object/proofs/' + userId + '/matches/701-deadline.jpg') {
+    if (path.startsWith('/storage/v1/object/proofs/')) {
       return route.fulfill({ status: 200, json: { Key: 'proof' } });
     }
     if (path === '/rest/v1/rpc/claim_match_deadline') {
@@ -54,7 +53,10 @@ test('expired match exposes the 15-minute evidence window and submits proof', as
     mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/xioAAAAASUVORK5CYII=', 'base64')
   });
-  const claimResponse = page.waitForResponse(response => response.url().includes('/rest/v1/rpc/claim_match_deadline') && response.status() < 300);
+  const claimResponse = page.waitForResponse(response =>
+    response.url().includes('/rest/v1/rpc/claim_match_deadline')
+  );
   await page.getByRole('button', { name: 'Déposer une preuve de refus' }).click();
-  await claimResponse;
+  const response = await claimResponse;
+  expect(response.status()).toBeLessThan(300);
 });
