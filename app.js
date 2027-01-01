@@ -1366,7 +1366,7 @@
         return;
       }
       var rows = await SB.select('matches',
-        'select=id,round,deadline_at,status,score_a,score_b,entered_by,proof_path,proof_path_b,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id)&pool_id=in.(' + ids.join(',') + ')&order=round.asc');
+        'select=id,round,deadline_at,status,score_a,score_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id)&pool_id=in.(' + ids.join(',') + ')&order=round.asc');
       if (!rows.length) {
         list.appendChild(el('p', { class: 'info-box', text: 'Le calendrier de ta poule est vide pour le moment.' }));
         return;
@@ -1390,6 +1390,26 @@
         SB.rpc('match_opponent_info', { p_match: m.id }).then(function (info) {
           if (info && info.efootball_id) details.textContent = 'ID eFootball adverse : ' + info.efootball_id;
         }).catch(function (err) { logError(err, 'match-opponent-' + m.id); });
+
+        if (m.status === 'scheduled' && m.extension_requested_by) {
+          if (m.extension_requested_by === uid) {
+            card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: 'Ta demande de report attend la réponse de ton adversaire.' }));
+          } else {
+            card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: 'Ton adversaire demande un délai supplémentaire.' }));
+            card.appendChild(el('div', { class: 'btn-row' },
+              act(el('button', { class: 'btn btn-primary btn-small', text: 'Accepter le report' }), async function () {
+                await SB.rpc('accept_extension', { p_match: m.id });
+              }),
+              act(el('button', { class: 'btn btn-ghost btn-small', text: 'Refuser le report' }), async function () {
+                await SB.rpc('decline_extension', { p_match: m.id });
+              })));
+          }
+        } else if (m.status === 'scheduled' && !m.extended_by) {
+          card.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Demander 24 h supplémentaires' }), async function () {
+            if (!window.confirm('Envoyer une demande de report à ton adversaire ?')) return false;
+            await SB.rpc('request_extension', { p_match: m.id });
+          }));
+        }
 
         if (m.status === 'scheduled') {
           var own = field('match-own-' + m.id, 'Tes buts', { inputmode: 'numeric' });
@@ -1451,6 +1471,30 @@
           disputeProof.addEventListener('click', function () { showProof(details, m.proof_path); });
           card.appendChild(disputeProof);
         }
+        var chat = el('div', { class: 'list', style: 'margin-top:12px' });
+        var chatInput = el('textarea', { class: 'input', rows: '2', maxlength: '500', placeholder: 'Écris à ton adversaire…' });
+        var chatSend = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Envoyer un message' }), async function () {
+          var body = chatInput.value.trim();
+          if (!body) { toast('Écris un message avant de l’envoyer.'); return false; }
+          await SB.rpc('send_match_message', { p_match: m.id, p_body: body });
+        });
+        card.appendChild(el('div', { class: 'field', style: 'margin-top:14px' },
+          el('label', { text: 'Discussion du match' }), chat, chatInput, chatSend));
+        SB.select('match_messages', 'select=id,sender,body,created_at,profile:profiles!match_messages_sender_fkey(pseudo)&match_id=eq.' + m.id + '&order=created_at.asc&limit=50')
+          .then(function (messages) {
+            if (!messages.length) {
+              chat.appendChild(el('p', { class: 'hint', text: 'Aucun message pour le moment.' }));
+              return;
+            }
+            messages.forEach(function (message) {
+              var sender = one(message.profile) || {};
+              chat.appendChild(el('div', { class: 'item' },
+                el('div', { class: 't', text: (message.sender === uid ? 'Toi' : (sender.pseudo || 'Adversaire')) + ' · ' + fmtDate(message.created_at) }),
+                el('div', { class: 'b', text: message.body })));
+            });
+          }).catch(function (err) {
+            chat.appendChild(el('p', { class: 'hint', text: humanError(err) }));
+          });
         list.appendChild(card);
       });
     } catch (err) {
