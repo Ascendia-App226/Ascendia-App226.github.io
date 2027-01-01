@@ -80,7 +80,9 @@ async function mockBackend(page, onRpc = () => {}) {
 test('player can submit a match result only with a screenshot', async ({ page }) => {
   const calls = [];
   await mockBackend(page, (name, request) => {
-    calls.push({ name, body: request.postDataJSON?.() });
+    let body = null;
+    try { body = request.postDataJSON(); } catch (_) { body = request.postData(); }
+    calls.push({ name, body });
   });
   await page.goto('/#/matchs');
 
