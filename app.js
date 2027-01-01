@@ -1330,7 +1330,8 @@
       card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: e.pool_id ? 'Ta place est confirmée. Consulte ton calendrier et ton classement.' : t('no_pool') }));
       if (e.pool_id) {
         card.appendChild(el('div', { class: 'row-actions', style: 'margin-top:12px' },
-          el('button', { class: 'btn btn-primary btn-small', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
+          el('button', { class: 'btn btn-primary btn-small', text: 'Calendrier', onclick: function () { goto('/calendrier'); } }),
+          el('button', { class: 'btn btn-ghost btn-small', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
           el('button', { class: 'btn btn-ghost btn-small', text: 'Classement', onclick: function () { goto('/classement'); } })));
       }
     }
@@ -1351,6 +1352,7 @@
     var holder = el('div', { class: 'spinner', role: 'status' });
     mount(appScreen('home', 'Mes matchs', [
       el('div', { class: 'row-actions', style: 'margin-bottom:14px' },
+        el('button', { class: 'btn btn-primary btn-small', text: 'Calendrier', onclick: function () { goto('/calendrier'); } }),
         el('button', { class: 'btn btn-ghost btn-small', text: 'Mon classement', onclick: function () { goto('/classement'); } })),
       list, holder
     ]));
@@ -1497,6 +1499,82 @@
           });
         list.appendChild(card);
       });
+    } catch (err) {
+      list.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
+    } finally {
+      if (holder.parentNode) holder.remove();
+    }
+  }, ['active']);
+
+
+  routes['/calendrier'] = authed(async function () {
+    var list = el('div', { class: 'list' });
+    var holder = el('div', { class: 'spinner', role: 'status' });
+    mount(appScreen('home', 'Mon calendrier', [
+      el('div', { class: 'row-actions', style: 'margin-bottom:14px' },
+        el('button', { class: 'btn btn-ghost btn-small', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
+        el('button', { class: 'btn btn-ghost btn-small', text: 'Classement', onclick: function () { goto('/classement'); } })),
+      list, holder
+    ]));
+    try {
+      var poolIds = await SB.rpc('my_pools', {});
+      if (!Array.isArray(poolIds) || !poolIds.length) {
+        list.appendChild(el('p', { class: 'info-box', text: 'Ton calendrier apparaîtra ici après le tirage de ta poule.' }));
+        return;
+      }
+      var ids = poolIds.map(Number).filter(function (n) { return Number.isInteger(n) && n > 0; });
+      if (!ids.length) {
+        list.appendChild(el('p', { class: 'info-box', text: 'Aucune poule valide trouvée.' }));
+        return;
+      }
+      var rows = await SB.select('matches',
+        'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id)&pool_id=in.(' + ids.join(',') + ')&order=deadline_at.asc');
+      if (!rows.length) {
+        list.appendChild(el('p', { class: 'info-box', text: 'Aucun match planifié pour le moment.' }));
+        return;
+      }
+      var uid = SB.user().id;
+      var valid = rows.filter(function (m) { return m.deadline_at && !Number.isNaN(new Date(m.deadline_at).getTime()); });
+      var undated = rows.filter(function (m) { return !m.deadline_at || Number.isNaN(new Date(m.deadline_at).getTime()); });
+      function dayLabel(value) {
+        return new Date(value).toLocaleDateString(I18N.lang() === 'en' ? 'en-GB' : 'fr-FR', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+      }
+      function addMatch(m) {
+        var mineA = m.player_a === uid;
+        var opponent = mineA ? matchPlayerName(m.playerB, 'Adversaire') : matchPlayerName(m.playerA, 'Adversaire');
+        var pool = one(m.pool) || {};
+        var when = new Date(m.deadline_at);
+        var card = el('div', { class: 'item' },
+          el('div', { class: 'row-actions', style: 'justify-content:space-between;align-items:center' },
+            el('div', { class: 't', text: 'Journée ' + m.round + ' · ' + opponent }),
+            el('span', { class: 'tag', text: matchStatusLabel(m.status) })),
+          el('div', { class: 'b', text: 'Poule #' + (pool.number == null ? '?' : pool.number) + ' · Échéance : ' + fmtDate(m.deadline_at) }),
+          el('div', { class: 'row-actions', style: 'margin-top:8px' },
+            el('button', { class: 'btn btn-ghost btn-small', text: 'Ouvrir le match', onclick: function () { goto('/matchs'); } })));
+        list.appendChild(card);
+      }
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      var upcoming = 0, past = 0;
+      valid.forEach(function (m) {
+        if (new Date(m.deadline_at).getTime() >= today.getTime()) upcoming++; else past++;
+      });
+      list.appendChild(el('div', { class: 'card' },
+        kv([['Matchs à venir', upcoming], ['Échéances passées', past], ['Total', rows.length]])));
+      var cursor = '';
+      valid.forEach(function (m) {
+        var key = new Date(m.deadline_at).toISOString().slice(0, 10);
+        if (key !== cursor) {
+          cursor = key;
+          list.appendChild(el('h2', { class: 'section-title', style: 'margin:16px 2px 8px;text-transform:capitalize', text: dayLabel(m.deadline_at) }));
+        }
+        addMatch(m);
+      });
+      if (undated.length) {
+        list.appendChild(el('h2', { class: 'section-title', style: 'margin:16px 2px 8px', text: 'Sans échéance' }));
+        undated.forEach(addMatch);
+      }
     } catch (err) {
       list.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
     } finally {
