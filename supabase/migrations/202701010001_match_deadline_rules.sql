@@ -135,7 +135,7 @@ begin
   where p.id = new.pool_id;
 
   if season_number = 0 then
-    new.deadline_at := date_trunc('second', now()) + make_interval(hours => 24 * new.round);
+    new.deadline_at := date_trunc('second', now()) + interval '24 hours';
   end if;
   return new;
 end;
