@@ -1387,6 +1387,58 @@
           ['Échéance', fmtDate(m.deadline_at)],
           ['Score', m.score_a == null ? 'Pas encore saisi' : m.score_a + ' – ' + m.score_b]
         ]));
+        if (m.status === 'scheduled') {
+          var deadlinePanel = el('div', { class: 'info-box', style: 'margin-top:12px' });
+          var deadlineText = el('p', { class: 'hint', style: 'font-weight:700' });
+          var deadlineClock = el('p', { style: 'font-size:20px;font-weight:700;margin-top:4px' });
+          var proofControlsShown = false;
+          deadlinePanel.appendChild(deadlineText);
+          deadlinePanel.appendChild(deadlineClock);
+          card.appendChild(deadlinePanel);
+          function showDeadlineProof() {
+            if (proofControlsShown) return;
+            proofControlsShown = true;
+            var deadlineProof = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', class: 'input' });
+            var claimButton = act(el('button', { class: 'btn btn-primary btn-small', text: 'Déposer une preuve de refus' }), async function () {
+              var file = deadlineProof.files && deadlineProof.files[0];
+              if (!file) { toast('Choisis une capture comme preuve.'); return false; }
+              var blob = await compress(file, { max: 1400, bytes: 300000 });
+              var path = SB.user().id + '/matches/' + m.id + '-deadline.jpg';
+              await SB.upload('proofs', path, blob, 'image/jpeg');
+              await SB.rpc('claim_match_deadline', { p_match: m.id, p_proof: path });
+              toast('Preuve envoyée. Le match est transmis à l’organisateur.');
+              route();
+            });
+            deadlinePanel.appendChild(el('p', { class: 'hint', style: 'margin-top:8px', text: 'Sans preuve recevable avant la fin du compte à rebours, le match sera enregistré comme nul.' }));
+            deadlinePanel.appendChild(deadlineProof);
+            deadlinePanel.appendChild(claimButton);
+          }
+          function updateDeadlineClock() {
+            var end = new Date(m.deadline_at).getTime();
+            var now = Date.now();
+            var proofEnd = end + 15 * 60 * 1000;
+            var target = now < end ? end : proofEnd;
+            var left = Math.max(0, target - now);
+            var total = Math.floor(left / 1000);
+            var hh = String(Math.floor(total / 3600)).padStart(2, '0');
+            var mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+            var ss = String(total % 60).padStart(2, '0');
+            deadlineClock.textContent = hh + ':' + mm + ':' + ss;
+            if (now < end) deadlineText.textContent = 'Temps restant pour jouer';
+            else if (now < proofEnd) {
+              deadlineText.textContent = 'Délai dépassé : 15 min pour déposer une preuve de refus';
+              showDeadlineProof();
+            } else {
+              deadlineText.textContent = 'Fenêtre de preuve terminée : clôture en match nul 0–0';
+              window.clearInterval(deadlineTimer);
+              SB.rpc('settle_match_deadline', { p_match: m.id }).then(function () {
+                route();
+              }).catch(function (err) { logError(err, 'deadline-settle-' + m.id); });
+            }
+          }
+          var deadlineTimer = window.setInterval(updateDeadlineClock, 1000);
+          updateDeadlineClock();
+        }
         var details = el('div', { class: 'hint', style: 'margin-top:8px' });
         card.appendChild(details);
         SB.rpc('match_opponent_info', { p_match: m.id }).then(function (info) {
