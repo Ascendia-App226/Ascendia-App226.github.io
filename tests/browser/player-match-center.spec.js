@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const userId = '11111111-1111-4111-8111-111111111111';
 const opponentId = '22222222-2222-4222-8222-222222222222';
@@ -92,12 +94,10 @@ test('player can submit a match result only with a screenshot', async ({ page })
   await expect(page.getByText('Ajoute la capture du résultat avant l’envoi.')).toBeVisible();
   expect(calls.some(call => call.name === 'submit_score')).toBe(false);
 
-  const png = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lZ8AAAAASUVORK5CYII=',
-    'base64'
-  );
+  const logoPath = fileURLToPath(new URL('../../logo.png', import.meta.url));
+  const screenshot = readFileSync(logoPath);
   await page.locator('input[type="file"]').setInputFiles({
-    name: 'score.png', mimeType: 'image/png', buffer: png
+    name: 'score.png', mimeType: 'image/png', buffer: screenshot
   });
   await page.getByRole('button', { name: 'Envoyer le résultat' }).click();
   await expect.poll(() => calls.some(call => call.name === 'submit_score')).toBe(true);
