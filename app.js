@@ -1368,7 +1368,7 @@
         return;
       }
       var rows = await SB.select('matches',
-        'select=id,round,deadline_at,status,score_a,score_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id)&pool_id=in.(' + ids.join(',') + ')&order=round.asc');
+        'select=id,round,deadline_at,status,score_a,score_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id),deadline_claimed_by,deadline_claimed_at&pool_id=in.(' + ids.join(',') + ')&order=round.asc');
       if (!rows.length) {
         list.appendChild(el('p', { class: 'info-box', text: 'Le calendrier de ta poule est vide pour le moment.' }));
         return;
@@ -1387,6 +1387,53 @@
           ['Échéance', fmtDate(m.deadline_at)],
           ['Score', m.score_a == null ? 'Pas encore saisi' : m.score_a + ' – ' + m.score_b]
         ]));
+        if (m.status === 'scheduled') {
+          var deadlinePanel = el('div', { class: 'info-box', style: 'margin-top:12px' });
+          var deadlineText = el('p', { class: 'hint', style: 'font-weight:700' });
+          var deadlineClock = el('p', { style: 'font-size:20px;font-weight:700;margin-top:4px' });
+          deadlinePanel.appendChild(deadlineText);
+          deadlinePanel.appendChild(deadlineClock);
+          card.appendChild(deadlinePanel);
+          function updateDeadlineClock() {
+            var end = new Date(m.deadline_at).getTime();
+            var now = Date.now();
+            var proofEnd = end + 15 * 60 * 1000;
+            var target = now < end ? end : proofEnd;
+            var left = Math.max(0, target - now);
+            var total = Math.floor(left / 1000);
+            var hh = String(Math.floor(total / 3600)).padStart(2, '0');
+            var mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+            var ss = String(total % 60).padStart(2, '0');
+            deadlineClock.textContent = hh + ':' + mm + ':' + ss;
+            if (now < end) deadlineText.textContent = 'Temps restant pour jouer';
+            else if (now < proofEnd) deadlineText.textContent = 'Délai dépassé : 15 min pour déposer une preuve de refus';
+            else deadlineText.textContent = 'Fenêtre de preuve terminée : le match sera clôturé 0–0';
+          }
+          updateDeadlineClock();
+          var deadlineTimer = window.setInterval(updateDeadlineClock, 1000);
+          if (new Date(m.deadline_at).getTime() + 15 * 60 * 1000 <= Date.now()) {
+            SB.rpc('settle_match_deadline', { p_match: m.id }).then(function () {
+              deadlineText.textContent = 'Match clôturé automatiquement : nul 0–0.';
+              deadlineClock.textContent = 'TERMINÉ';
+              window.clearInterval(deadlineTimer);
+            }).catch(function (err) { logError(err, 'deadline-settle-' + m.id); });
+          } else if (Date.now() >= new Date(m.deadline_at).getTime()) {
+            var deadlineProof = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', class: 'input' });
+            var claimButton = act(el('button', { class: 'btn btn-primary btn-small', text: 'Déposer une preuve de refus' }), async function () {
+              var file = deadlineProof.files && deadlineProof.files[0];
+              if (!file) { toast('Choisis une capture comme preuve.'); return false; }
+              var blob = await compress(file, { max: 1400, bytes: 300000 });
+              var path = SB.user().id + '/matches/' + m.id + '-deadline.jpg';
+              await SB.upload('proofs', path, blob, 'image/jpeg');
+              await SB.rpc('claim_match_deadline', { p_match: m.id, p_proof: path });
+              toast('Preuve envoyée. Le match est transmis à l’organisateur.');
+              route();
+            });
+            deadlinePanel.appendChild(el('p', { class: 'hint', style: 'margin-top:8px', text: 'Sans preuve recevable avant la fin du compte à rebours, le match sera enregistré comme nul.' }));
+            deadlinePanel.appendChild(deadlineProof);
+            deadlinePanel.appendChild(claimButton);
+          }
+        }
         var details = el('div', { class: 'hint', style: 'margin-top:8px' });
         card.appendChild(details);
         SB.rpc('match_opponent_info', { p_match: m.id }).then(function (info) {
