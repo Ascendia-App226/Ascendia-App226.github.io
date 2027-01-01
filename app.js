@@ -1391,33 +1391,13 @@
           var deadlinePanel = el('div', { class: 'info-box', style: 'margin-top:12px' });
           var deadlineText = el('p', { class: 'hint', style: 'font-weight:700' });
           var deadlineClock = el('p', { style: 'font-size:20px;font-weight:700;margin-top:4px' });
+          var proofControlsShown = false;
           deadlinePanel.appendChild(deadlineText);
           deadlinePanel.appendChild(deadlineClock);
           card.appendChild(deadlinePanel);
-          function updateDeadlineClock() {
-            var end = new Date(m.deadline_at).getTime();
-            var now = Date.now();
-            var proofEnd = end + 15 * 60 * 1000;
-            var target = now < end ? end : proofEnd;
-            var left = Math.max(0, target - now);
-            var total = Math.floor(left / 1000);
-            var hh = String(Math.floor(total / 3600)).padStart(2, '0');
-            var mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
-            var ss = String(total % 60).padStart(2, '0');
-            deadlineClock.textContent = hh + ':' + mm + ':' + ss;
-            if (now < end) deadlineText.textContent = 'Temps restant pour jouer';
-            else if (now < proofEnd) deadlineText.textContent = 'Délai dépassé : 15 min pour déposer une preuve de refus';
-            else deadlineText.textContent = 'Fenêtre de preuve terminée : le match sera clôturé 0–0';
-          }
-          updateDeadlineClock();
-          var deadlineTimer = window.setInterval(updateDeadlineClock, 1000);
-          if (new Date(m.deadline_at).getTime() + 15 * 60 * 1000 <= Date.now()) {
-            SB.rpc('settle_match_deadline', { p_match: m.id }).then(function () {
-              deadlineText.textContent = 'Match clôturé automatiquement : nul 0–0.';
-              deadlineClock.textContent = 'TERMINÉ';
-              window.clearInterval(deadlineTimer);
-            }).catch(function (err) { logError(err, 'deadline-settle-' + m.id); });
-          } else if (Date.now() >= new Date(m.deadline_at).getTime()) {
+          function showDeadlineProof() {
+            if (proofControlsShown) return;
+            proofControlsShown = true;
             var deadlineProof = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', class: 'input' });
             var claimButton = act(el('button', { class: 'btn btn-primary btn-small', text: 'Déposer une preuve de refus' }), async function () {
               var file = deadlineProof.files && deadlineProof.files[0];
@@ -1433,6 +1413,31 @@
             deadlinePanel.appendChild(deadlineProof);
             deadlinePanel.appendChild(claimButton);
           }
+          function updateDeadlineClock() {
+            var end = new Date(m.deadline_at).getTime();
+            var now = Date.now();
+            var proofEnd = end + 15 * 60 * 1000;
+            var target = now < end ? end : proofEnd;
+            var left = Math.max(0, target - now);
+            var total = Math.floor(left / 1000);
+            var hh = String(Math.floor(total / 3600)).padStart(2, '0');
+            var mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+            var ss = String(total % 60).padStart(2, '0');
+            deadlineClock.textContent = hh + ':' + mm + ':' + ss;
+            if (now < end) deadlineText.textContent = 'Temps restant pour jouer';
+            else if (now < proofEnd) {
+              deadlineText.textContent = 'Délai dépassé : 15 min pour déposer une preuve de refus';
+              showDeadlineProof();
+            } else {
+              deadlineText.textContent = 'Fenêtre de preuve terminée : clôture en match nul 0–0';
+              window.clearInterval(deadlineTimer);
+              SB.rpc('settle_match_deadline', { p_match: m.id }).then(function () {
+                route();
+              }).catch(function (err) { logError(err, 'deadline-settle-' + m.id); });
+            }
+          }
+          var deadlineTimer = window.setInterval(updateDeadlineClock, 1000);
+          updateDeadlineClock();
         }
         var details = el('div', { class: 'hint', style: 'margin-top:8px' });
         card.appendChild(details);
