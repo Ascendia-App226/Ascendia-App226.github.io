@@ -71,6 +71,55 @@ begin
 end;
 $$;
 
+-- Background settlement: the database closes expired matches even when
+-- neither player has the app open. A one-minute schedule is sufficient.
+create or replace function public.settle_expired_matches()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $
+declare
+  settled integer;
+begin
+  with expired as (
+    select id
+    from public.matches
+    where status = 'scheduled'
+      and deadline_at + interval '15 minutes' <= now()
+    for update skip locked
+  )
+  update public.matches m
+  set status = 'confirmed',
+      score_a = 0,
+      score_b = 0,
+      confirmed_at = now(),
+      entered_by = null,
+      entered_at = null,
+      proof_path = null,
+      proof_path_b = null
+  from expired e
+  where m.id = e.id and m.status = 'scheduled';
+
+  get diagnostics settled = row_count;
+  return settled;
+end;
+$;
+
+revoke all on function public.settle_expired_matches() from public;
+revoke all on function public.settle_expired_matches() from anon;
+revoke all on function public.settle_expired_matches() from authenticated;
+
+select cron.unschedule(jobid)
+from cron.job
+where jobname = 'ascendia-settle-expired-matches';
+
+select cron.schedule(
+  'ascendia-settle-expired-matches',
+  '* * * * *',
+  'select public.settle_expired_matches();'
+);
+
 -- Season 0 deadlines are 24 hours per round, regardless of the normal
 -- match_deadline_hours setting (48 hours for Season 1 and later).
 create or replace function public.apply_season_zero_match_deadline()
