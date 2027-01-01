@@ -78,7 +78,7 @@ returns integer
 language plpgsql
 security definer
 set search_path = public
-as $
+as $$
 declare
   settled integer;
 begin
@@ -104,7 +104,7 @@ begin
   get diagnostics settled = row_count;
   return settled;
 end;
-$;
+$$;
 
 revoke all on function public.settle_expired_matches() from public;
 revoke all on function public.settle_expired_matches() from anon;
