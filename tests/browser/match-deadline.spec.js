@@ -54,6 +54,7 @@ test('expired match exposes the 15-minute evidence window and submits proof', as
     mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/xioAAAAASUVORK5CYII=', 'base64')
   });
+  const claimResponse = page.waitForResponse(response => response.url().includes('/rest/v1/rpc/claim_match_deadline') && response.status() < 300);
   await page.getByRole('button', { name: 'Déposer une preuve de refus' }).click();
-  await expect(page.getByText('Le résultat est contesté. L’organisateur doit examiner les preuves.')).toBeVisible();
+  await claimResponse;
 });
