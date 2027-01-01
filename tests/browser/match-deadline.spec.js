@@ -53,7 +53,7 @@ test('expired match exposes the 15-minute evidence window and submits proof', as
 
   await page.goto('/#/matchs');
   await expect(page.getByText('15 min pour déposer une preuve de refus')).toBeVisible();
-  await page.locator('input[type=file]').last().setInputFiles({
+  await page.locator('input[type=file]').first().setInputFiles({
     name: 'preuve.png',
     mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/xioAAAAASUVORK5CYII=', 'base64')
