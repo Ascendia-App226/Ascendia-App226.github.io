@@ -14,6 +14,11 @@ test('expired match exposes the 15-minute evidence window and submits proof', as
       expires_at: 4102444800,
       user: { id: userId, email: 'player@example.test' }
     }));
+    window.createImageBitmap = async () => ({ width: 1, height: 1 });
+    HTMLCanvasElement.prototype.getContext = () => ({ drawImage() {} });
+    HTMLCanvasElement.prototype.toBlob = function (callback) {
+      callback(new Blob(['compressed-test-proof'], { type: 'image/jpeg' }));
+    };
   }, { userId });
 
   await page.route('https://dxhthvmubidybjlpjisb.supabase.co/**', async route => {
