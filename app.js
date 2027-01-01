@@ -1368,7 +1368,7 @@
         return;
       }
       var rows = await SB.select('matches',
-        'select=id,round,deadline_at,status,score_a,score_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id),deadline_claimed_by,deadline_claimed_at&pool_id=in.(' + ids.join(',') + ')&order=round.asc');
+        'select=id,round,deadline_at,status,score_a,score_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id)&pool_id=in.(' + ids.join(',') + ')&order=round.asc');
       if (!rows.length) {
         list.appendChild(el('p', { class: 'info-box', text: 'Le calendrier de ta poule est vide pour le moment.' }));
         return;
