@@ -246,3 +246,22 @@ body::before {
 .channel { background: linear-gradient(135deg, rgba(0, 168, 120, 0.28) 0%, #1A1640 70%); border-color: rgba(0, 168, 120, 0.55); }
 .badge { background: var(--rubis); color: #fff; }
 .tuto-art { background: linear-gradient(160deg, #2A2370 0%, #1A1640 70%); }
+
+/* ---------- Matchs ---------- */
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { color: var(--perle-dim); font-weight: 600; text-align: right; padding: 6px 4px; font-size: 12.5px; }
+.table td { text-align: right; padding: 9px 4px; border-top: 1px solid var(--ligne); }
+.table th:nth-child(2), .table td.who { text-align: left; }
+.table td.who { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table td.pts { font-weight: 700; }
+.table tr.me td { background: rgba(243, 233, 220, 0.10); font-weight: 600; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item.match-item { width: 100%; text-align: left; cursor: pointer; color: inherit; display: block; font: inherit; }
+.tag.ok { border-color: var(--jade); color: var(--jade); }
+.tag.warn { border-color: var(--ambre); color: var(--ambre); }
+.tag.bad { border-color: var(--erreur); color: var(--erreur); }
+.chat { display: grid; gap: 8px; max-height: 300px; overflow-y: auto; padding: 4px 0; }
+.bubble { max-width: 86%; padding: 8px 12px; border-radius: 14px; background: #231D5A; border: 1px solid var(--ligne); font-size: 15px; word-break: break-word; }
+.bubble.me { justify-self: end; background: #3A2F9A; }
+.bubble .who { font-size: 11.5px; color: var(--perle-dim); margin-bottom: 2px; }

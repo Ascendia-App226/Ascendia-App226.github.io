@@ -311,6 +311,133 @@
     e_reference_req: 'Enter the transaction reference.'
   });
 
+  Object.assign(T.fr, {
+    tab_matches: 'Matchs',
+    pool_title: 'Ma poule',
+    pool_head: 'Poule {n} · Division {div}',
+    standings: 'Classement',
+    player: 'Joueur',
+    my_matches: 'Mes matchs',
+    me: 'Moi',
+    no_pool_yet: 'Tu n’as pas encore de poule. Tes matchs apparaîtront ici après le tirage.',
+    round_n: 'Journée {n}',
+    vs: 'contre {pseudo}',
+    deadline_in: 'Il reste {t}',
+    deadline_passed: 'Délai dépassé',
+    m_scheduled: 'À jouer',
+    m_score_pending: 'Score à confirmer',
+    m_confirmed: 'Terminé',
+    m_disputed: 'Contesté',
+    m_forfeit: 'Forfait',
+    m_resolved: 'Tranché',
+    match_title: 'Match',
+    opp_ef_pseudo: 'Pseudo eFootball',
+    opp_ef_id: 'ID eFootball',
+    enter_score: 'Saisir le score',
+    my_score: 'Mon score',
+    opp_score: 'Score de {pseudo}',
+    proof_screenshot: 'Capture de l’écran de résultat',
+    send_score: 'Envoyer le score',
+    score_sent: 'Score envoyé. Ton adversaire doit le confirmer.',
+    score_waiting: 'Score envoyé. Ton adversaire doit le confirmer, sinon il sera validé automatiquement après 24 h.',
+    score_to_confirm: '{pseudo} indique : {a} - {b}. Confirme-le ou conteste-le.',
+    confirm_score_btn: 'Confirmer le score',
+    dispute_btn: 'Contester',
+    dispute_reason: 'Pourquoi contestes-tu ce score ?',
+    send_dispute: 'Envoyer la contestation',
+    dispute_sent: 'Contestation envoyée.',
+    view_proof: 'Voir la capture',
+    final_score: 'Score final : {a} - {b}',
+    forfeit_win: 'Victoire par forfait',
+    forfeit_loss: 'Défaite par forfait',
+    forfeit_both: 'Match perdu pour les deux',
+    disputed_text: 'Le score est contesté. L’organisateur va trancher.',
+    ext_request: 'Demander 24 h de plus',
+    ext_pending_mine: 'Demande de report envoyée. Ton adversaire doit l’accepter.',
+    ext_incoming: 'Ton adversaire demande 24 h de plus. Mets-toi d’accord dans la discussion, puis réponds.',
+    ext_accept: 'Accepter',
+    ext_decline: 'Refuser',
+    ext_given: 'Un report de 24 h a été accordé pour ce match.',
+    chat_title: 'Discussion',
+    chat_placeholder: 'Écris un message…',
+    chat_empty: 'Aucun message. Mets-toi d’accord sur l’heure du match.',
+    send: 'Envoyer',
+    next_match: 'Prochain match : contre {pseudo}, à jouer avant le {date}.',
+    open_match: 'Ouvrir le match',
+    see_matches: 'Voir ma poule et mes matchs',
+    e_only_winner: 'Seul le vainqueur saisit le score. Demande à ton adversaire de le faire.',
+    e_banned: 'Ce message contient un mot interdit.',
+    e_chat_rate: 'Tu écris trop vite. Attends un peu.',
+    e_bad_score: 'Entre deux scores valides (de 0 à 30).',
+    e_proof_required: 'Ajoute la capture de l’écran de résultat.',
+    e_match_closed: 'Ce match n’est plus ouvert à cette action.',
+    e_ext_used: 'Tu as déjà utilisé ton report pour cette saison, ou il n’est plus disponible.',
+    e_deadline: 'Le délai est déjà dépassé.'
+  });
+  Object.assign(T.en, {
+    tab_matches: 'Matches',
+    pool_title: 'My pool',
+    pool_head: 'Pool {n} · {div} division',
+    standings: 'Standings',
+    player: 'Player',
+    my_matches: 'My matches',
+    me: 'Me',
+    no_pool_yet: 'You do not have a pool yet. Your matches will appear here after the draw.',
+    round_n: 'Matchday {n}',
+    vs: 'vs {pseudo}',
+    deadline_in: '{t} left',
+    deadline_passed: 'Deadline passed',
+    m_scheduled: 'To play',
+    m_score_pending: 'Score to confirm',
+    m_confirmed: 'Finished',
+    m_disputed: 'Disputed',
+    m_forfeit: 'Forfeit',
+    m_resolved: 'Decided',
+    match_title: 'Match',
+    opp_ef_pseudo: 'eFootball username',
+    opp_ef_id: 'eFootball ID',
+    enter_score: 'Enter the score',
+    my_score: 'My score',
+    opp_score: '{pseudo}’s score',
+    proof_screenshot: 'Result screen screenshot',
+    send_score: 'Send the score',
+    score_sent: 'Score sent. Your opponent must confirm it.',
+    score_waiting: 'Score sent. Your opponent must confirm it, otherwise it is validated automatically after 24 h.',
+    score_to_confirm: '{pseudo} says: {a} - {b}. Confirm or dispute it.',
+    confirm_score_btn: 'Confirm the score',
+    dispute_btn: 'Dispute',
+    dispute_reason: 'Why do you dispute this score?',
+    send_dispute: 'Send the dispute',
+    dispute_sent: 'Dispute sent.',
+    view_proof: 'View the screenshot',
+    final_score: 'Final score: {a} - {b}',
+    forfeit_win: 'Win by forfeit',
+    forfeit_loss: 'Loss by forfeit',
+    forfeit_both: 'Match lost for both',
+    disputed_text: 'The score is disputed. The organizer will decide.',
+    ext_request: 'Ask for 24 more hours',
+    ext_pending_mine: 'Extension request sent. Your opponent must accept it.',
+    ext_incoming: 'Your opponent asks for 24 more hours. Agree in the chat, then answer.',
+    ext_accept: 'Accept',
+    ext_decline: 'Decline',
+    ext_given: 'A 24-hour extension was granted for this match.',
+    chat_title: 'Chat',
+    chat_placeholder: 'Write a message…',
+    chat_empty: 'No messages. Agree on the match time.',
+    send: 'Send',
+    next_match: 'Next match: against {pseudo}, to be played before {date}.',
+    open_match: 'Open the match',
+    see_matches: 'See my pool and matches',
+    e_only_winner: 'Only the winner enters the score. Ask your opponent to do it.',
+    e_banned: 'This message contains a banned word.',
+    e_chat_rate: 'You are writing too fast. Wait a moment.',
+    e_bad_score: 'Enter two valid scores (0 to 30).',
+    e_proof_required: 'Add the result screen screenshot.',
+    e_match_closed: 'This match is no longer open for this action.',
+    e_ext_used: 'You already used your extension this season, or it is no longer available.',
+    e_deadline: 'The deadline has already passed.'
+  });
+
   var lang = 'fr';
   try {
     var saved = localStorage.getItem('asc.lang');
@@ -484,7 +611,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.0';
+  var VERSION = '0.4.0';
   var EMAIL_DOMAIN = 'ascendia-app226.github.io';
   var CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9mvim002T2zceiWE2G';
   var t = function (k, v) { return I18N.t(k, v); };
@@ -509,7 +636,8 @@
     info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z',
     home: 'M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z',
     user: 'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z',
-    shield: 'M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z'
+    shield: 'M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z',
+    list: 'M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z'
   };
 
   var S = { profile: null, priv: null, unread: 0 };
@@ -613,7 +741,10 @@
     if (c === 'P0001') {
       var MAP = { REGISTRATION_CLOSED: 'e_closed', ALREADY_RESERVED: 'e_already', ACCOUNT_NOT_ACTIVE: 'e_inactive', SENDER_MISMATCH: 'e_sender',
         REFERENCE_ALREADY_USED: 'e_reference_used', PAYMENT_ALREADY_PENDING: 'e_pending_pay', ENTRY_NOT_PAYABLE: 'e_not_payable',
-        BAD_OPERATOR: 'e_operator_pay', REFERENCE_REQUIRED: 'e_reference_req', ORGANIZER_CANNOT_PLAY: 'e_inactive' };
+        BAD_OPERATOR: 'e_operator_pay', REFERENCE_REQUIRED: 'e_reference_req', ORGANIZER_CANNOT_PLAY: 'e_inactive',
+        ONLY_WINNER_CAN_SUBMIT: 'e_only_winner', BANNED_WORD: 'e_banned', RATE_LIMIT: 'e_chat_rate', BAD_SCORE: 'e_bad_score',
+        PROOF_REQUIRED: 'e_proof_required', MATCH_NOT_OPEN: 'e_match_closed', EXTENSION_ALREADY_USED: 'e_ext_used',
+        EXTENSION_NOT_AVAILABLE: 'e_ext_used', DEADLINE_PASSED: 'e_deadline', BAD_LENGTH: 'e_required' };
       return MAP[e.message] ? t(MAP[e.message]) : 'Erreur : ' + e.message;
     }
     return t('e_generic');
@@ -692,8 +823,14 @@
   function goto(path) { if (location.hash === '#' + path) route(); else location.hash = '#' + path; }
   async function route() {
     var path = (location.hash || '#/').slice(1) || '/';
-    var fn = routes[path] || routes['/'];
-    try { await fn(); } catch (e) { logError(e, 'route ' + path); showFatal(e); }
+    var fn = routes[path], arg = null;
+    if (!fn) {
+      var mm = /^\/match\/(\d+)$/.exec(path);
+      if (mm) { fn = routes['/match']; arg = parseInt(mm[1], 10); }
+    }
+    fn = fn || routes['/'];
+    if (typeof stopPolling === 'function') stopPolling();
+    try { await fn(arg); } catch (e) { logError(e, 'route ' + path); showFatal(e); }
   }
   function showFatal(e) {
     mount(el('main', { class: 'screen' },
@@ -703,7 +840,7 @@
         el('button', { class: 'btn btn-ghost', text: t('diag_title'), onclick: function () { goto('/diag'); } }))));
   }
   function authed(fn, allowed) {
-    return async function () {
+    return async function (arg) {
       if (!SB.user()) { goto('/connexion'); return; }
       if (!S.profile) {
         var ok = false;
@@ -713,7 +850,7 @@
       var st = stateOf();
       if (allowed.indexOf(st) < 0) { goto(landing()); return; }
       if (st === 'active' && S.profile.role !== 'organizer' && S.priv && !S.priv.tutorial_done && !fn.allowBeforeTutorial) { goto('/didacticiel'); return; }
-      await fn();
+      await fn(arg);
     };
   }
 
@@ -769,6 +906,7 @@
     return el('nav', { class: 'tabs', 'aria-label': 'Navigation' },
       el('div', { class: 'tabs-inner' },
         (S.profile && S.profile.role === 'organizer') ? tab('/org', 'org', t('tab_org'), 'shield') : tab('/accueil', 'home', t('tab_home'), 'home'),
+        (S.profile && S.profile.role === 'organizer') ? null : tab('/matchs', 'matches', t('tab_matches'), 'list'),
         tab('/profil', 'profile', t('tab_profile'), 'user')));
   }
   function appScreen(current, title, children) {
@@ -1327,354 +1465,19 @@
         card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: t('seat_cancelled') }));
       }
     } else if (e && e.status === 'paid') {
-      card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: e.pool_id ? 'Ta place est confirmée. Consulte ton calendrier et ton classement.' : t('no_pool') }));
-      if (e.pool_id) {
-        card.appendChild(el('div', { class: 'row-actions', style: 'margin-top:12px' },
-          el('button', { class: 'btn btn-primary btn-small', text: 'Calendrier', onclick: function () { goto('/calendrier'); } }),
-          el('button', { class: 'btn btn-ghost btn-small', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
-          el('button', { class: 'btn btn-ghost btn-small', text: 'Classement', onclick: function () { goto('/classement'); } })));
+      if (!e.pool_id) { card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: t('no_pool') })); return; }
+      var nm = [];
+      try { nm = await SB.select('matches', 'select=id,player_a,player_b,deadline_at&or=(player_a.eq.' + uid + ',player_b.eq.' + uid + ')&status=eq.scheduled&order=deadline_at.asc&limit=1'); } catch (err) { logError(err, 'next'); }
+      if (nm.length) {
+        var oid = nm[0].player_a === uid ? nm[0].player_b : nm[0].player_a;
+        var op = [];
+        try { op = await SB.select('profiles', 'select=pseudo&id=eq.' + oid); } catch (err2) { logError(err2, 'opp'); }
+        card.appendChild(el('p', { style: 'margin-top:10px', text: t('next_match', { pseudo: (op[0] || {}).pseudo || '?', date: fmtDate(nm[0].deadline_at) }) }));
+        card.appendChild(el('button', { class: 'btn btn-primary', style: 'margin-top:12px', text: t('open_match'), onclick: function () { goto('/match/' + nm[0].id); } }));
       }
+      card.appendChild(el('button', { class: 'btn btn-ghost', style: 'margin-top:10px', text: t('see_matches'), onclick: function () { goto('/matchs'); } }));
     }
   }
-
-
-  /* ---------- centre des matchs joueur ---------- */
-  function matchStatusLabel(status) {
-    return ({ scheduled: 'À jouer', score_pending: 'Score à confirmer', confirmed: 'Score confirmé', disputed: 'En litige', forfeit: 'Victoire par forfait', resolved: 'Résolu' })[status] || status || 'Inconnu';
-  }
-  function matchPlayerName(value, fallback) {
-    var p = one(value) || {};
-    return p.pseudo || fallback;
-  }
-
-  routes['/matchs'] = authed(async function () {
-    var list = el('div', { class: 'list' });
-    var holder = el('div', { class: 'spinner', role: 'status' });
-    mount(appScreen('home', 'Mes matchs', [
-      el('div', { class: 'row-actions', style: 'margin-bottom:14px' },
-        el('button', { class: 'btn btn-primary btn-small', text: 'Calendrier', onclick: function () { goto('/calendrier'); } }),
-        el('button', { class: 'btn btn-ghost btn-small', text: 'Mon classement', onclick: function () { goto('/classement'); } })),
-      list, holder
-    ]));
-    try {
-      var poolIds = await SB.rpc('my_pools', {});
-      if (!Array.isArray(poolIds) || !poolIds.length) {
-        list.appendChild(el('p', { class: 'info-box', text: 'Aucune poule ne t’est encore attribuée. Tes matchs apparaîtront ici après le tirage.' }));
-        return;
-      }
-      var ids = poolIds.map(Number).filter(function (n) { return Number.isInteger(n) && n > 0; });
-      if (!ids.length) {
-        list.appendChild(el('p', { class: 'info-box', text: 'Aucune poule valide trouvée.' }));
-        return;
-      }
-      var rows = await SB.select('matches',
-        'select=id,round,deadline_at,status,score_a,score_b,entered_by,proof_path,proof_path_b,extension_requested_by,extended_by,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id)&pool_id=in.(' + ids.join(',') + ')&order=round.asc');
-      if (!rows.length) {
-        list.appendChild(el('p', { class: 'info-box', text: 'Le calendrier de ta poule est vide pour le moment.' }));
-        return;
-      }
-      var uid = SB.user().id;
-      rows.forEach(function (m) {
-        var mineA = m.player_a === uid;
-        var opponent = mineA ? matchPlayerName(m.playerB, 'Adversaire') : matchPlayerName(m.playerA, 'Adversaire');
-        var pool = one(m.pool) || {};
-        var card = el('div', { class: 'card' });
-        card.appendChild(el('div', { class: 'row-actions', style: 'justify-content:space-between;align-items:center' },
-          el('h2', { text: 'Journée ' + m.round + ' · ' + opponent }),
-          el('span', { class: 'tag', text: matchStatusLabel(m.status) })));
-        card.appendChild(kv([
-          ['Poule', pool.number == null ? '' : '#' + pool.number],
-          ['Échéance', fmtDate(m.deadline_at)],
-          ['Score', m.score_a == null ? 'Pas encore saisi' : m.score_a + ' – ' + m.score_b]
-        ]));
-        if (m.status === 'scheduled') {
-          var deadlinePanel = el('div', { class: 'info-box', style: 'margin-top:12px' });
-          var deadlineText = el('p', { class: 'hint', style: 'font-weight:700' });
-          var deadlineClock = el('p', { style: 'font-size:20px;font-weight:700;margin-top:4px' });
-          var proofControlsShown = false;
-          deadlinePanel.appendChild(deadlineText);
-          deadlinePanel.appendChild(deadlineClock);
-          card.appendChild(deadlinePanel);
-          function showDeadlineProof() {
-            if (proofControlsShown) return;
-            proofControlsShown = true;
-            var deadlineProof = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', class: 'input' });
-            var claimButton = act(el('button', { class: 'btn btn-primary btn-small', text: 'Déposer une preuve de refus' }), async function () {
-              var file = deadlineProof.files && deadlineProof.files[0];
-              if (!file) { toast('Choisis une capture comme preuve.'); return false; }
-              var blob = await compress(file, { max: 1400, bytes: 300000 });
-              var path = SB.user().id + '/matches/' + m.id + '-deadline.jpg';
-              await SB.upload('proofs', path, blob, 'image/jpeg');
-              await SB.rpc('claim_match_deadline', { p_match: m.id, p_proof: path });
-              toast('Preuve envoyée. Le match est transmis à l’organisateur.');
-              route();
-            });
-            deadlinePanel.appendChild(el('p', { class: 'hint', style: 'margin-top:8px', text: 'Sans preuve recevable avant la fin du compte à rebours, le match sera enregistré comme nul.' }));
-            deadlinePanel.appendChild(deadlineProof);
-            deadlinePanel.appendChild(claimButton);
-          }
-          function updateDeadlineClock() {
-            var end = new Date(m.deadline_at).getTime();
-            var now = Date.now();
-            var proofEnd = end + 15 * 60 * 1000;
-            var target = now < end ? end : proofEnd;
-            var left = Math.max(0, target - now);
-            var total = Math.floor(left / 1000);
-            var hh = String(Math.floor(total / 3600)).padStart(2, '0');
-            var mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
-            var ss = String(total % 60).padStart(2, '0');
-            deadlineClock.textContent = hh + ':' + mm + ':' + ss;
-            if (now < end) deadlineText.textContent = 'Temps restant pour jouer';
-            else if (now < proofEnd) {
-              deadlineText.textContent = 'Délai dépassé : 15 min pour déposer une preuve de refus';
-              showDeadlineProof();
-            } else {
-              deadlineText.textContent = 'Fenêtre de preuve terminée : clôture en match nul 0–0';
-              window.clearInterval(deadlineTimer);
-              SB.rpc('settle_match_deadline', { p_match: m.id }).then(function () {
-                route();
-              }).catch(function (err) { logError(err, 'deadline-settle-' + m.id); });
-            }
-          }
-          var deadlineTimer = window.setInterval(updateDeadlineClock, 1000);
-          updateDeadlineClock();
-        }
-        var details = el('div', { class: 'hint', style: 'margin-top:8px' });
-        card.appendChild(details);
-        SB.rpc('match_opponent_info', { p_match: m.id }).then(function (info) {
-          if (info && info.efootball_id) details.textContent = 'ID eFootball adverse : ' + info.efootball_id;
-        }).catch(function (err) { logError(err, 'match-opponent-' + m.id); });
-
-        if (m.status === 'scheduled' && m.extension_requested_by) {
-          if (m.extension_requested_by === uid) {
-            card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: 'Ta demande de report attend la réponse de ton adversaire.' }));
-          } else {
-            card.appendChild(el('p', { class: 'info-box', style: 'margin-top:10px', text: 'Ton adversaire demande un délai supplémentaire.' }));
-            card.appendChild(el('div', { class: 'btn-row' },
-              act(el('button', { class: 'btn btn-primary btn-small', text: 'Accepter le report' }), async function () {
-                await SB.rpc('accept_extension', { p_match: m.id });
-              }),
-              act(el('button', { class: 'btn btn-ghost btn-small', text: 'Refuser le report' }), async function () {
-                await SB.rpc('decline_extension', { p_match: m.id });
-              })));
-          }
-        } else if (m.status === 'scheduled' && !m.extended_by) {
-          card.appendChild(act(el('button', { class: 'btn btn-ghost btn-small', text: 'Demander 24 h supplémentaires' }), async function () {
-            if (!window.confirm('Envoyer une demande de report à ton adversaire ?')) return false;
-            await SB.rpc('request_extension', { p_match: m.id });
-          }));
-        }
-
-        if (m.status === 'scheduled') {
-          var own = field('match-own-' + m.id, 'Tes buts', { inputmode: 'numeric' });
-          var rival = field('match-rival-' + m.id, 'Buts adverses', { inputmode: 'numeric' });
-          var proof = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', class: 'input' });
-          var send = act(el('button', { class: 'btn btn-primary', text: 'Envoyer le résultat' }), async function () {
-            var ownRaw = own.querySelector('input').value.trim();
-            var rivalRaw = rival.querySelector('input').value.trim();
-            var ownScore = Number(ownRaw);
-            var rivalScore = Number(rivalRaw);
-            var file = proof.files && proof.files[0];
-            if (!ownRaw || !rivalRaw || !Number.isInteger(ownScore) || !Number.isInteger(rivalScore) || ownScore < 0 || rivalScore < 0 || ownScore > 30 || rivalScore > 30) {
-              toast('Entre deux scores entiers entre 0 et 30.'); return false;
-            }
-            if (!file) { toast('Ajoute la capture du résultat avant l’envoi.'); return false; }
-            var scoreA = mineA ? ownScore : rivalScore;
-            var scoreB = mineA ? rivalScore : ownScore;
-            if (scoreA !== scoreB && ((scoreA > scoreB && !mineA) || (scoreB > scoreA && mineA))) {
-              toast('Seul le joueur gagnant peut déclarer ce résultat.'); return false;
-            }
-            var blob = await compress(file, { max: 1600, bytes: 300000 });
-            if (!blob) { toast('Impossible de lire cette image.'); return false; }
-            var path = uid + '/matches/' + m.id + '-' + Date.now() + '.jpg';
-            await SB.upload('proofs', path, blob, 'image/jpeg');
-            await SB.rpc('submit_score', { p_match: m.id, p_score_a: scoreA, p_score_b: scoreB, p_proof: path });
-          });
-          card.appendChild(el('div', { class: 'form', style: 'margin-top:12px' },
-            own, rival,
-            el('div', { class: 'field' },
-              el('label', { text: 'Capture du résultat' }), proof,
-              el('p', { class: 'hint', text: 'Capture obligatoire. Elle sera compressée avant envoi.' })),
-            send));
-        } else if (m.status === 'score_pending') {
-          if (m.entered_by !== uid) {
-            var proofBox = el('div');
-            var viewProof = el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture du score' });
-            viewProof.addEventListener('click', function () { showProof(proofBox, m.proof_path); });
-            var confirm = act(el('button', { class: 'btn btn-primary btn-small', text: 'Confirmer le score' }), async function () {
-              if (!window.confirm('Le score ' + m.score_a + ' – ' + m.score_b + ' est-il exact ?')) return false;
-              await SB.rpc('confirm_score', { p_match: m.id });
-            });
-            var dispute = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Contester' }), async function () {
-              var reason = window.prompt('Explique brièvement pourquoi tu contestes ce score :');
-              if (reason === null) return false;
-              if (reason.trim().length < 3) { toast('Le motif doit contenir au moins 3 caractères.'); return false; }
-              await SB.rpc('dispute_score', { p_match: m.id, p_reason: reason.trim(), p_proof: null });
-            });
-            card.appendChild(el('div', { class: 'btn-row', style: 'margin-top:12px' }, viewProof, confirm, dispute));
-            card.appendChild(proofBox);
-          } else {
-            card.appendChild(el('p', { class: 'info-box', style: 'margin-top:12px', text: 'Ton adversaire doit encore confirmer le résultat.' }));
-            var ownProof = el('button', { class: 'btn btn-ghost btn-small', text: 'Voir ma capture' });
-            ownProof.addEventListener('click', function () { showProof(details, m.proof_path); });
-            card.appendChild(ownProof);
-          }
-        } else if (m.status === 'disputed') {
-          card.appendChild(el('p', { class: 'banner', role: 'status', style: 'margin-top:12px', text: 'Le résultat est contesté. L’organisateur doit examiner les preuves.' }));
-          var disputeProof = el('button', { class: 'btn btn-ghost btn-small', text: 'Voir la capture initiale' });
-          disputeProof.addEventListener('click', function () { showProof(details, m.proof_path); });
-          card.appendChild(disputeProof);
-        }
-        var chat = el('div', { class: 'list', style: 'margin-top:12px' });
-        var chatInput = el('textarea', { class: 'input', rows: '2', maxlength: '500', placeholder: 'Écris à ton adversaire…' });
-        var chatSend = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Envoyer un message' }), async function () {
-          var body = chatInput.value.trim();
-          if (!body) { toast('Écris un message avant de l’envoyer.'); return false; }
-          await SB.rpc('send_match_message', { p_match: m.id, p_body: body });
-        });
-        card.appendChild(el('div', { class: 'field', style: 'margin-top:14px' },
-          el('label', { text: 'Discussion du match' }), chat, chatInput, chatSend));
-        SB.select('match_messages', 'select=id,sender,body,created_at,profile:profiles!match_messages_sender_fkey(pseudo)&match_id=eq.' + m.id + '&order=created_at.asc&limit=50')
-          .then(function (messages) {
-            if (!messages.length) {
-              chat.appendChild(el('p', { class: 'hint', text: 'Aucun message pour le moment.' }));
-              return;
-            }
-            messages.forEach(function (message) {
-              var sender = one(message.profile) || {};
-              chat.appendChild(el('div', { class: 'item' },
-                el('div', { class: 't', text: (message.sender === uid ? 'Toi' : (sender.pseudo || 'Adversaire')) + ' · ' + fmtDate(message.created_at) }),
-                el('div', { class: 'b', text: message.body })));
-            });
-          }).catch(function (err) {
-            chat.appendChild(el('p', { class: 'hint', text: humanError(err) }));
-          });
-        list.appendChild(card);
-      });
-    } catch (err) {
-      list.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
-    } finally {
-      if (holder.parentNode) holder.remove();
-    }
-  }, ['active']);
-
-
-  routes['/calendrier'] = authed(async function () {
-    var list = el('div', { class: 'list' });
-    var holder = el('div', { class: 'spinner', role: 'status' });
-    mount(appScreen('home', 'Mon calendrier', [
-      el('div', { class: 'row-actions', style: 'margin-bottom:14px' },
-        el('button', { class: 'btn btn-ghost btn-small', text: 'Mes matchs', onclick: function () { goto('/matchs'); } }),
-        el('button', { class: 'btn btn-ghost btn-small', text: 'Classement', onclick: function () { goto('/classement'); } })),
-      list, holder
-    ]));
-    try {
-      var poolIds = await SB.rpc('my_pools', {});
-      if (!Array.isArray(poolIds) || !poolIds.length) {
-        list.appendChild(el('p', { class: 'info-box', text: 'Ton calendrier apparaîtra ici après le tirage de ta poule.' }));
-        return;
-      }
-      var ids = poolIds.map(Number).filter(function (n) { return Number.isInteger(n) && n > 0; });
-      if (!ids.length) {
-        list.appendChild(el('p', { class: 'info-box', text: 'Aucune poule valide trouvée.' }));
-        return;
-      }
-      var rows = await SB.select('matches',
-        'select=id,round,deadline_at,status,score_a,score_b,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id)&pool_id=in.(' + ids.join(',') + ')&order=deadline_at.asc');
-      if (!rows.length) {
-        list.appendChild(el('p', { class: 'info-box', text: 'Aucun match planifié pour le moment.' }));
-        return;
-      }
-      var uid = SB.user().id;
-      var valid = rows.filter(function (m) { return m.deadline_at && !Number.isNaN(new Date(m.deadline_at).getTime()); });
-      var undated = rows.filter(function (m) { return !m.deadline_at || Number.isNaN(new Date(m.deadline_at).getTime()); });
-      function dayLabel(value) {
-        return new Date(value).toLocaleDateString(I18N.lang() === 'en' ? 'en-GB' : 'fr-FR', {
-          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-        });
-      }
-      function addMatch(m) {
-        var mineA = m.player_a === uid;
-        var opponent = mineA ? matchPlayerName(m.playerB, 'Adversaire') : matchPlayerName(m.playerA, 'Adversaire');
-        var pool = one(m.pool) || {};
-        var when = new Date(m.deadline_at);
-        var card = el('div', { class: 'item' },
-          el('div', { class: 'row-actions', style: 'justify-content:space-between;align-items:center' },
-            el('div', { class: 't', text: 'Journée ' + m.round + ' · ' + opponent }),
-            el('span', { class: 'tag', text: matchStatusLabel(m.status) })),
-          el('div', { class: 'b', text: 'Poule #' + (pool.number == null ? '?' : pool.number) + ' · Échéance : ' + fmtDate(m.deadline_at) }),
-          el('div', { class: 'row-actions', style: 'margin-top:8px' },
-            el('button', { class: 'btn btn-ghost btn-small', text: 'Ouvrir le match', onclick: function () { goto('/matchs'); } })));
-        list.appendChild(card);
-      }
-      var today = new Date(); today.setHours(0, 0, 0, 0);
-      var upcoming = 0, past = 0;
-      valid.forEach(function (m) {
-        if (new Date(m.deadline_at).getTime() >= today.getTime()) upcoming++; else past++;
-      });
-      list.appendChild(el('div', { class: 'card' },
-        kv([['Matchs à venir', upcoming], ['Échéances passées', past], ['Total', rows.length]])));
-      var cursor = '';
-      valid.forEach(function (m) {
-        var key = new Date(m.deadline_at).toISOString().slice(0, 10);
-        if (key !== cursor) {
-          cursor = key;
-          list.appendChild(el('h2', { class: 'section-title', style: 'margin:16px 2px 8px;text-transform:capitalize', text: dayLabel(m.deadline_at) }));
-        }
-        addMatch(m);
-      });
-      if (undated.length) {
-        list.appendChild(el('h2', { class: 'section-title', style: 'margin:16px 2px 8px', text: 'Sans échéance' }));
-        undated.forEach(addMatch);
-      }
-    } catch (err) {
-      list.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
-    } finally {
-      if (holder.parentNode) holder.remove();
-    }
-  }, ['active']);
-
-  routes['/classement'] = authed(async function () {
-    var list = el('div', { class: 'list' });
-    var holder = el('div', { class: 'spinner', role: 'status' });
-    mount(appScreen('home', 'Classement de ma poule', [
-      el('div', { class: 'row-actions', style: 'margin-bottom:14px' },
-        el('button', { class: 'btn btn-ghost btn-small', text: 'Mes matchs', onclick: function () { goto('/matchs'); } })),
-      list, holder
-    ]));
-    try {
-      var poolIds = await SB.rpc('my_pools', {});
-      if (!Array.isArray(poolIds) || !poolIds.length) {
-        list.appendChild(el('p', { class: 'info-box', text: 'Ton classement apparaîtra après le tirage de ta poule.' }));
-        return;
-      }
-      var ids = poolIds.map(Number).filter(function (n) { return Number.isInteger(n) && n > 0; });
-      var pools = await SB.select('pools', 'select=id,number,division_id&id=in.(' + ids.join(',') + ')');
-      for (var i = 0; i < pools.length; i++) {
-        var pool = pools[i];
-        var standings = await SB.rpc('pool_standings', { p_pool: pool.id });
-        var card = el('div', { class: 'card' });
-        card.appendChild(el('h2', { text: 'Poule #' + pool.number + ' · ' + divName(pool.division_id) }));
-        if (!Array.isArray(standings) || !standings.length) {
-          card.appendChild(el('p', { class: 'info-box', text: 'Aucun résultat enregistré pour le moment.' }));
-        } else {
-          standings.forEach(function (p, rank) {
-            var line = el('div', { class: 'item', style: 'display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;margin-top:8px' });
-            line.appendChild(el('b', { text: String(rank + 1) + '.' }));
-            line.appendChild(el('span', { text: p.pseudo }));
-            line.appendChild(el('b', { text: String(p.points) + ' pts' }));
-            line.appendChild(el('span', { class: 'hint', style: 'grid-column:2 / 4', text: p.played + ' MJ · ' + p.wins + ' V · ' + p.draws + ' N · ' + p.losses + ' D · Diff. ' + p.goal_diff }));
-            card.appendChild(line);
-          });
-        }
-        list.appendChild(card);
-      }
-    } catch (err) {
-      list.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
-    } finally {
-      if (holder.parentNode) holder.remove();
-    }
-  }, ['active']);
 
   /* ---------- espace organisateur ---------- */
   function authedOrg(fn) {
@@ -1799,72 +1602,6 @@
         box, el('p', { class: 'hint', text: 'Vérifie le paiement dans ton appli Wave ou Orange Money avant de confirmer.' }),
         el('div', { class: 'btn-row' }, view, ok, no));
     }, 'Aucun paiement en attente.');
-  });
-
-  routes['/org/litiges'] = authedOrg(async function () {
-    var box = el('div', { class: 'list' });
-    var holder = el('div', { class: 'spinner', role: 'status' });
-    mount(orgShell('Centre des litiges', [box, holder]));
-    var rows = [];
-    try {
-      rows = await SB.select('disputes',
-        'select=id,opened_by,reason,status,created_at,match:matches!disputes_match_id_fkey(id,round,status,score_a,score_b,proof_path,proof_path_b,player_a,player_b,playerA:profiles!matches_player_a_fkey(pseudo),playerB:profiles!matches_player_b_fkey(pseudo),pool:pools!matches_pool_id_fkey(number,division_id,season_id))&status=eq.open&order=created_at.asc&limit=100');
-    } catch (err) {
-      box.appendChild(el('p', { class: 'banner', role: 'alert', text: humanError(err) }));
-    }
-    holder.remove();
-    if (!rows.length) {
-      box.appendChild(el('p', { class: 'info-box', text: 'Aucun litige ouvert. Les nouveaux dossiers apparaîtront ici.' }));
-      return;
-    }
-    rows.forEach(function (d) {
-      var m = one(d.match) || {}, a = one(m.playerA) || {}, b = one(m.playerB) || {};
-      var card = el('div', { class: 'card' });
-      var proofA = el('div'), proofB = el('div');
-      card.appendChild(el('h2', { text: (a.pseudo || 'Joueur A') + ' vs ' + (b.pseudo || 'Joueur B') }));
-      card.appendChild(kv([
-        ['Match', '#' + m.id + ' · journée ' + m.round],
-        ['Statut du match', m.status],
-        ['Score déclaré', m.score_a == null ? 'Non confirmé' : m.score_a + ' – ' + m.score_b],
-        ['Motif', d.reason || 'Non précisé'],
-        ['Ouvert le', fmtDate(d.created_at)]
-      ]));
-      var proofs = el('div', { class: 'btn-row' });
-      var pa = el('button', { class: 'btn btn-ghost btn-small', text: 'Preuve de ' + (a.pseudo || 'A') });
-      pa.addEventListener('click', function () { showProof(proofA, m.proof_path); });
-      var pb = el('button', { class: 'btn btn-ghost btn-small', text: 'Preuve de ' + (b.pseudo || 'B') });
-      pb.addEventListener('click', function () { showProof(proofB, m.proof_path_b); });
-      proofs.appendChild(pa); proofs.appendChild(pb); card.appendChild(proofs);
-      card.appendChild(proofA); card.appendChild(proofB);
-
-      var scoreA = field('dispute-a-' + d.id, 'Score de ' + (a.pseudo || 'A'), { value: m.score_a == null ? '' : String(m.score_a), inputmode: 'numeric' });
-      var scoreB = field('dispute-b-' + d.id, 'Score de ' + (b.pseudo || 'B'), { value: m.score_b == null ? '' : String(m.score_b), inputmode: 'numeric' });
-      var note = field('dispute-note-' + d.id, 'Note de décision (facultatif)', { hint: 'Visible dans la notification envoyée aux deux joueurs.' });
-      var resolveScore = act(el('button', { class: 'btn btn-primary btn-small', text: 'Valider ce score' }), async function () {
-        var sa = parseInt(scoreA.querySelector('input').value, 10);
-        var sb = parseInt(scoreB.querySelector('input').value, 10);
-        if (!Number.isInteger(sa) || !Number.isInteger(sb) || sa < 0 || sb < 0 || sa > 30 || sb > 30) {
-          toast('Chaque score doit être compris entre 0 et 30'); return false;
-        }
-        if (!window.confirm('Confirmer le score ' + sa + ' – ' + sb + ' et clôturer ce litige ?')) return false;
-        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'score', p_score_a: sa, p_score_b: sb, p_winner: null, p_note: note.querySelector('input').value.trim() || null });
-      });
-      var replay = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Faire rejouer' }), async function () {
-        if (!window.confirm('Annuler le score et programmer une nouvelle échéance pour ce match ?')) return false;
-        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'replay', p_score_a: null, p_score_b: null, p_winner: null, p_note: note.querySelector('input').value.trim() || null });
-      });
-      var forfeit = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Victoire de ' + (a.pseudo || 'A') }), async function () {
-        if (!window.confirm('Attribuer la victoire par forfait à ' + (a.pseudo || 'A') + ' ?')) return false;
-        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'forfeit', p_score_a: null, p_score_b: null, p_winner: m.player_a, p_note: note.querySelector('input').value.trim() || null });
-      });
-      var forfeitB = act(el('button', { class: 'btn btn-ghost btn-small', text: 'Victoire de ' + (b.pseudo || 'B') }), async function () {
-        if (!window.confirm('Attribuer la victoire par forfait à ' + (b.pseudo || 'B') + ' ?')) return false;
-        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'forfeit', p_score_a: null, p_score_b: null, p_winner: m.player_b, p_note: note.querySelector('input').value.trim() || null });
-      });
-      card.appendChild(el('div', { class: 'form' }, scoreA, scoreB, note));
-      card.appendChild(el('div', { class: 'btn-row' }, resolveScore, replay, forfeit, forfeitB));
-      box.appendChild(card);
-    });
   });
 
   routes['/org/gains'] = authedOrg(async function () {
@@ -2028,6 +1765,339 @@
           await SB.del('announcements', 'id=eq.' + a.id);
         }))));
     });
+  });
+
+  /* ---------- matchs du joueur ---------- */
+  var pollTimer = null;
+  function stopPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+  function timeLeft(iso) {
+    var ms = new Date(iso).getTime() - Date.now();
+    if (ms <= 0) return null;
+    var h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+    if (h >= 48) return Math.floor(h / 24) + ' j';
+    return h > 0 ? h + ' h ' + (m < 10 ? '0' : '') + m : m + ' min';
+  }
+  var MSTAT = { scheduled: 'm_scheduled', score_pending: 'm_score_pending', confirmed: 'm_confirmed', disputed: 'm_disputed', forfeit: 'm_forfeit', resolved: 'm_resolved' };
+  function statusTag(status) {
+    var cls = (status === 'confirmed' || status === 'resolved') ? 'ok' : (status === 'disputed' || status === 'forfeit') ? 'bad' : status === 'score_pending' ? 'warn' : '';
+    return el('span', { class: 'tag ' + cls, text: t(MSTAT[status] || status) });
+  }
+  async function myPoolInfo() {
+    var rows = await SB.select('season_entries', 'select=pool_id,season_id,division_id,pool:pools(number,status)&player_id=eq.' + SB.user().id + '&pool_id=not.is.null&order=id.desc&limit=1');
+    return rows[0] || null;
+  }
+  function authedPlayer(fn) {
+    return authed(async function (arg) {
+      if (S.profile.role === 'organizer') { goto('/org'); return; }
+      await fn(arg);
+    }, ['active']);
+  }
+  async function viewProof(box, path) {
+    if (!path) return;
+    try {
+      var u = await SB.signedUrl('proofs', path, 600);
+      box.textContent = '';
+      box.appendChild(el('img', { class: 'preview', src: u, alt: '' }));
+    } catch (err) { toast(humanError(err)); }
+  }
+
+  routes['/matchs'] = authedPlayer(async function () {
+    var uid = SB.user().id;
+    mount(appScreen('matches', t('pool_title'), [el('div', { class: 'spinner', role: 'status' })]));
+    var info = await myPoolInfo();
+    if (!info) { mount(appScreen('matches', t('pool_title'), [el('p', { class: 'info-box', text: t('no_pool_yet') })])); return; }
+    var res = await Promise.all([
+      SB.rpc('pool_standings', { p_pool: info.pool_id }),
+      SB.select('matches', 'select=id,round,player_a,player_b,status,score_a,score_b,deadline_at&pool_id=eq.' + info.pool_id + '&order=round.asc,id.asc&limit=100')
+    ]);
+    var stand = res[0] || [], all = res[1] || [];
+    var names = {};
+    stand.forEach(function (s) { names[s.player_id] = s.pseudo; });
+    var pool = one(info.pool) || {};
+
+    var rows = stand.map(function (s, i) {
+      return el('tr', { class: s.player_id === uid ? 'me' : '' },
+        el('td', { text: String(i + 1) }), el('td', { class: 'who', text: s.pseudo }),
+        el('td', { text: String(s.played) }), el('td', { text: String(s.wins) }), el('td', { text: String(s.draws) }), el('td', { text: String(s.losses) }),
+        el('td', { text: (s.goal_diff > 0 ? '+' : '') + s.goal_diff }), el('td', { class: 'pts', text: String(s.points) }));
+    });
+    var table = el('div', { class: 'table-wrap' }, el('table', { class: 'table' },
+      el('thead', null, el('tr', null, ['#', t('player'), 'J', 'V', 'N', 'D', '+/-', 'Pts'].map(function (h) { return el('th', { text: h }); }))),
+      el('tbody', null, rows)));
+
+    var list = el('div', { class: 'list' });
+    all.filter(function (m) { return m.player_a === uid || m.player_b === uid; }).forEach(function (m) {
+      var oppId = m.player_a === uid ? m.player_b : m.player_a;
+      var mine = m.player_a === uid ? m.score_a : m.score_b, theirs = m.player_a === uid ? m.score_b : m.score_a;
+      var line;
+      if (m.status === 'scheduled') {
+        var left = timeLeft(m.deadline_at);
+        line = left ? t('deadline_in', { t: left }) : t('deadline_passed');
+      } else if (m.score_a !== null && m.score_a !== undefined) {
+        line = mine + ' - ' + theirs;
+      } else { line = ''; }
+      list.appendChild(el('button', { class: 'item match-item', onclick: function () { goto('/match/' + m.id); } },
+        el('div', { class: 'row-between' }, el('span', { class: 't', text: t('round_n', { n: m.round }) }), statusTag(m.status)),
+        el('div', { class: 'b', text: t('vs', { pseudo: names[oppId] || '?' }) }),
+        line ? el('div', { class: 'd', text: line }) : null));
+    });
+
+    mount(appScreen('matches', t('pool_title'), [
+      el('p', { class: 'hint', style: 'margin:-8px 0 12px', text: t('pool_head', { n: pool.number || '', div: divName(info.division_id) }) }),
+      el('div', { class: 'card' }, el('h2', { text: t('standings') }), table),
+      el('h2', { style: 'margin:22px 0 10px', text: t('my_matches') }), list]));
+  });
+
+  var matchFn = async function (id) {
+    var uid = SB.user().id;
+    var page = el('div');
+    mount(appScreen('matches', null, [page, el('div', { class: 'spinner', role: 'status' })]));
+    var m = null, opp = { pseudo: '?' }, info = {};
+    async function loadMatch() {
+      var rows = await SB.select('matches', 'select=*&id=eq.' + id);
+      m = rows[0] || null;
+      return m;
+    }
+    if (!(await loadMatch())) { goto('/matchs'); return; }
+    var oppId = m.player_a === uid ? m.player_b : m.player_a;
+    var ps = await SB.select('profiles', 'select=id,pseudo,efootball_pseudo,photo_url&id=eq.' + oppId);
+    opp = ps[0] || opp;
+    try { info = (await SB.rpc('match_opponent_info', { p_match: id })) || {}; } catch (err) { logError(err, 'opp'); }
+    var sp = root.querySelector('.spinner'); if (sp) sp.remove();
+
+    var chatList = el('div', { class: 'chat' });
+    var lastChatKey = '';
+    async function refreshChat() {
+      var msgs = [];
+      try { msgs = await SB.select('match_messages', 'select=id,sender,body,created_at&match_id=eq.' + id + '&order=created_at.asc&limit=200'); } catch (err) { logError(err, 'chat'); return; }
+      var key = msgs.length + ':' + (msgs.length ? msgs[msgs.length - 1].id : 0);
+      if (key === lastChatKey) return;
+      lastChatKey = key;
+      chatList.textContent = '';
+      if (!msgs.length) chatList.appendChild(el('p', { class: 'hint', text: t('chat_empty') }));
+      msgs.forEach(function (x) {
+        var mineMsg = x.sender === uid;
+        chatList.appendChild(el('div', { class: 'bubble' + (mineMsg ? ' me' : '') },
+          el('div', { class: 'who', text: (mineMsg ? t('me') : opp.pseudo) + ' · ' + fmtDate(x.created_at) }), el('div', { text: x.body })));
+      });
+      chatList.scrollTop = chatList.scrollHeight;
+    }
+
+    function ensureBox(node) { return node; }
+    function draw() {
+      page.textContent = '';
+      var meIsA = m.player_a === uid;
+      var mine = meIsA ? m.score_a : m.score_b, theirs = meIsA ? m.score_b : m.score_a;
+      page.appendChild(el('button', { class: 'org-back', text: '‹ ' + t('my_matches'), onclick: function () { goto('/matchs'); } }));
+
+      var left = m.status === 'scheduled' ? timeLeft(m.deadline_at) : null;
+      page.appendChild(el('div', { class: 'card' },
+        el('div', { class: 'row-between' }, el('h2', { style: 'margin:0', text: t('vs', { pseudo: opp.pseudo }) }), statusTag(m.status)),
+        kv([[t('round_n', { n: m.round }), m.status === 'scheduled' ? (left ? t('deadline_in', { t: left }) : t('deadline_passed')) : ''],
+          [t('opp_ef_pseudo'), opp.efootball_pseudo], [t('opp_ef_id'), info.efootball_id]])));
+
+      var panel = el('div', { class: 'card' });
+      var proofBox = el('div');
+      function proofBtn(path, label) {
+        var b = el('button', { class: 'btn btn-ghost btn-small', text: label || t('view_proof') });
+        b.addEventListener('click', function () { viewProof(proofBox, path); });
+        return b;
+      }
+      function errLine(box, err) { box.textContent = ''; box.appendChild(el('p', { class: 'err', role: 'alert', text: typeof err === 'string' ? t(err) : humanError(err) })); }
+
+      if (m.status === 'scheduled') {
+        // report de 24 h
+        if (m.extended_by) {
+          panel.appendChild(el('p', { class: 'ok', text: t('ext_given') }));
+        } else if (m.extension_requested_by === uid) {
+          panel.appendChild(el('p', { class: 'hint', text: t('ext_pending_mine') }));
+        } else if (m.extension_requested_by) {
+          var inBox = el('div');
+          var acc = el('button', { class: 'btn btn-primary btn-small', text: t('ext_accept') });
+          var dec = el('button', { class: 'btn btn-ghost btn-small', text: t('ext_decline') });
+          [[acc, 'accept_extension'], [dec, 'decline_extension']].forEach(function (pair) {
+            pair[0].addEventListener('click', withBusy(pair[0], async function () {
+              try { await SB.rpc(pair[1], { p_match: id }); await loadMatch(); draw(); } catch (err) { errLine(inBox, err); }
+            }));
+          });
+          panel.appendChild(el('p', { text: t('ext_incoming') }));
+          panel.appendChild(el('div', { class: 'btn-row' }, acc, dec));
+          panel.appendChild(inBox);
+        } else if (left) {
+          var exBox = el('div');
+          var ex = el('button', { class: 'btn btn-ghost btn-small', text: t('ext_request') });
+          ex.addEventListener('click', withBusy(ex, async function () {
+            try { await SB.rpc('request_extension', { p_match: id }); await loadMatch(); draw(); } catch (err) { errLine(exBox, err); }
+          }));
+          panel.appendChild(ex);
+          panel.appendChild(exBox);
+        }
+
+        // saisie du score
+        panel.appendChild(el('hr', { class: 'sep' }));
+        panel.appendChild(el('h2', { text: t('enter_score') }));
+        var f = { mine: '', opp: '', file: null };
+        var form = el('div', { class: 'form' });
+        form.appendChild(field('sc-mine', t('my_score'), { inputmode: 'numeric', maxlength: 2, onInput: function (v) { f.mine = v; } }));
+        form.appendChild(field('sc-opp', t('opp_score', { pseudo: opp.pseudo }), { inputmode: 'numeric', maxlength: 2, onInput: function (v) { f.opp = v; } }));
+        var fin = el('input', { type: 'file', accept: 'image/*', class: 'sr', tabindex: '-1' });
+        var fbtn = el('button', { type: 'button', class: 'btn btn-ghost', text: t('proof_screenshot'), onclick: function () { fin.click(); } });
+        fin.addEventListener('change', function () { f.file = fin.files && fin.files[0]; if (f.file) fbtn.textContent = f.file.name; });
+        form.appendChild(fin); form.appendChild(fbtn);
+        var eb = el('div'); form.appendChild(eb);
+        var send = el('button', { class: 'btn btn-primary', text: t('send_score') });
+        send.addEventListener('click', withBusy(send, async function () {
+          eb.textContent = '';
+          var a = parseInt(f.mine, 10), b = parseInt(f.opp, 10);
+          if (isNaN(a) || isNaN(b) || a < 0 || b < 0 || a > 30 || b > 30) { errLine(eb, 'e_bad_score'); return; }
+          if (a < b) { errLine(eb, 'e_only_winner'); return; }
+          if (!f.file) { errLine(eb, 'e_proof_required'); return; }
+          try {
+            var blob = await compress(f.file, { max: 1400, bytes: 300000 });
+            var path = uid + '/match-' + id + '-' + Date.now() + '.jpg';
+            await SB.upload('proofs', path, blob, 'image/jpeg');
+            await SB.rpc('submit_score', { p_match: id, p_score_a: meIsA ? a : b, p_score_b: meIsA ? b : a, p_proof: path });
+            toast(t('score_sent'));
+            await loadMatch(); draw();
+          } catch (err) { errLine(eb, err); }
+        }));
+        form.appendChild(send);
+        panel.appendChild(form);
+
+      } else if (m.status === 'score_pending') {
+        panel.appendChild(el('h2', { text: mine + ' - ' + theirs }));
+        if (m.entered_by === uid) {
+          panel.appendChild(el('p', { class: 'hint', text: t('score_waiting') }));
+          if (m.proof_path) panel.appendChild(proofBtn(m.proof_path));
+        } else {
+          panel.appendChild(el('p', { text: t('score_to_confirm', { pseudo: opp.pseudo, a: theirs, b: mine }) }));
+          if (m.proof_path) panel.appendChild(proofBtn(m.proof_path));
+          var ebox = el('div');
+          var ok = el('button', { class: 'btn btn-primary', style: 'margin-top:12px', text: t('confirm_score_btn') });
+          ok.addEventListener('click', withBusy(ok, async function () {
+            try { await SB.rpc('confirm_score', { p_match: id }); toast('OK'); await loadMatch(); draw(); } catch (err) { errLine(ebox, err); }
+          }));
+          panel.appendChild(ok);
+          panel.appendChild(el('hr', { class: 'sep' }));
+          panel.appendChild(el('h2', { text: t('dispute_btn') }));
+          var d = { reason: '', file: null };
+          var ta = el('textarea', { class: 'input', id: 'dp-reason', placeholder: t('dispute_reason'), oninput: function (e) { d.reason = e.target.value; } });
+          var din = el('input', { type: 'file', accept: 'image/*', class: 'sr', tabindex: '-1' });
+          var dbtn = el('button', { type: 'button', class: 'btn btn-ghost', text: t('proof_screenshot'), onclick: function () { din.click(); } });
+          din.addEventListener('change', function () { d.file = din.files && din.files[0]; if (d.file) dbtn.textContent = d.file.name; });
+          var go = el('button', { class: 'btn btn-ghost', text: t('send_dispute') });
+          go.addEventListener('click', withBusy(go, async function () {
+            try {
+              var path = null;
+              if (d.file) {
+                var blob = await compress(d.file, { max: 1400, bytes: 300000 });
+                path = uid + '/match-' + id + '-b-' + Date.now() + '.jpg';
+                await SB.upload('proofs', path, blob, 'image/jpeg');
+              }
+              await SB.rpc('dispute_score', { p_match: id, p_reason: d.reason, p_proof: path });
+              toast(t('dispute_sent')); await loadMatch(); draw();
+            } catch (err) { errLine(ebox, err); }
+          }));
+          panel.appendChild(el('div', { class: 'form' }, ta, din, dbtn, go, ebox));
+        }
+      } else if (m.status === 'disputed') {
+        panel.appendChild(el('p', { text: t('disputed_text') }));
+      } else if (m.status === 'forfeit') {
+        var txt = !m.forfeit_winner ? t('forfeit_both') : (m.forfeit_winner === uid ? t('forfeit_win') : t('forfeit_loss'));
+        panel.appendChild(el('h2', { text: txt }));
+      } else {
+        panel.appendChild(el('h2', { text: t('final_score', { a: mine, b: theirs }) }));
+        if (m.proof_path) panel.appendChild(proofBtn(m.proof_path));
+      }
+      panel.appendChild(proofBox);
+      page.appendChild(panel);
+
+      // discussion
+      var chatCard = el('div', { class: 'card' }, el('h2', { text: t('chat_title') }), chatList);
+      var msgIn = el('input', { class: 'input', id: 'chat-in', placeholder: t('chat_placeholder'), maxlength: 500, autocomplete: 'off' });
+      var cerr = el('div');
+      var sendBtn = el('button', { class: 'btn btn-primary btn-small', text: t('send') });
+      async function sendMsg() {
+        var text = msgIn.value.trim();
+        if (!text) return;
+        cerr.textContent = '';
+        try { await SB.rpc('send_match_message', { p_match: id, p_body: text }); msgIn.value = ''; lastChatKey = ''; await refreshChat(); }
+        catch (err) { errLine(cerr, err); }
+      }
+      sendBtn.addEventListener('click', withBusy(sendBtn, sendMsg));
+      msgIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sendBtn.click(); } });
+      chatCard.appendChild(el('div', { class: 'input-row', style: 'margin-top:10px' }, msgIn, sendBtn));
+      chatCard.appendChild(cerr);
+      page.appendChild(chatCard);
+      lastChatKey = '';
+      refreshChat();
+    }
+    draw();
+
+    stopPolling();
+    pollTimer = setInterval(async function () {
+      if (!location.hash.startsWith('#/match/')) { stopPolling(); return; }
+      try {
+        var before = JSON.stringify([m.status, m.extension_requested_by, m.extended_by, m.deadline_at, m.score_a, m.score_b]);
+        await loadMatch();
+        var after = JSON.stringify([m.status, m.extension_requested_by, m.extended_by, m.deadline_at, m.score_a, m.score_b]);
+        if (before !== after) draw(); else refreshChat();
+      } catch (err) { logError(err, 'poll'); }
+    }, 12000);
+  };
+  routes['/match'] = authedPlayer(matchFn);
+
+  routes['/org/litiges'] = authedOrg(function () {
+    return orgList('Litiges ouverts', function () {
+      return SB.select('disputes', 'select=id,reason,created_at,match:matches!disputes_match_id_fkey(id,round,score_a,score_b,proof_path,proof_path_b,player_a,player_b,pa:profiles!matches_player_a_fkey(pseudo),pb:profiles!matches_player_b_fkey(pseudo))&status=eq.open&order=created_at.asc');
+    }, function (d) {
+      var m = one(d.match) || {}, pa = (one(m.pa) || {}).pseudo || 'A', pb = (one(m.pb) || {}).pseudo || 'B';
+      var box = el('div'), chat = el('div');
+      function proof(path, label) {
+        var b = el('button', { class: 'btn btn-ghost btn-small', text: label });
+        b.addEventListener('click', function () { showProof(box, path); });
+        return b;
+      }
+      var chatBtn = el('button', { class: 'btn btn-ghost btn-small', text: 'Voir le chat' });
+      chatBtn.addEventListener('click', async function () {
+        try {
+          var msgs = await SB.select('match_messages', 'select=sender,body,created_at&match_id=eq.' + m.id + '&order=created_at.desc&limit=15');
+          chat.textContent = '';
+          if (!msgs.length) chat.appendChild(el('p', { class: 'hint', text: 'Aucun message.' }));
+          msgs.reverse().forEach(function (x) {
+            chat.appendChild(el('div', { class: 'bubble' + (x.sender === m.player_a ? '' : ' me') }, el('div', { class: 'who', text: (x.sender === m.player_a ? pa : pb) + ' · ' + fmtDate(x.created_at) }), el('div', { text: x.body })));
+          });
+        } catch (err) { toast(humanError(err)); }
+      });
+      function decide(label, fn, primary) {
+        return act(el('button', { class: 'btn ' + (primary ? 'btn-primary' : 'btn-ghost') + ' btn-small', text: label }), fn);
+      }
+      var setScore = decide('Fixer le score', async function () {
+        var v = window.prompt('Score final « ' + pa + ' - ' + pb + ' » (exemple : 2-1) :');
+        if (v === null) return false;
+        var p = /^\s*(\d{1,2})\s*[-:]\s*(\d{1,2})\s*$/.exec(v);
+        if (!p) { toast('Format attendu : 2-1'); return false; }
+        var note = window.prompt('Explication pour les joueurs (facultatif) :') || '';
+        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'score', p_score_a: +p[1], p_score_b: +p[2], p_note: note });
+      }, true);
+      function forfeit(who, id) {
+        return decide('Forfait ' + who, async function () {
+          if (!window.confirm('Donner la victoire à ' + (id === m.player_a ? pa : pb) + ' par forfait (3-0) ?')) return false;
+          var note = window.prompt('Explication pour les joueurs (facultatif) :') || '';
+          await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'forfeit', p_winner: id, p_note: note });
+        });
+      }
+      var replay = decide('Rejouer', async function () {
+        if (!window.confirm('Faire rejouer ce match avec un nouveau délai ?')) return false;
+        var note = window.prompt('Explication pour les joueurs (facultatif) :') || '';
+        await SB.rpc('resolve_dispute', { p_dispute: d.id, p_decision: 'replay', p_note: note });
+      });
+      return el('div', { class: 'card' }, el('h2', { text: pa + ' contre ' + pb }),
+        kv([['Journée', m.round], ['Score saisi', (m.score_a === null || m.score_a === undefined) ? 'aucun' : m.score_a + ' - ' + m.score_b],
+          ['Motif', d.reason === 'NO_SCORE_AFTER_DEADLINE' ? 'délai dépassé sans score' : d.reason], ['Ouvert le', fmtDate(d.created_at)]]),
+        el('div', { class: 'btn-row' }, proof(m.proof_path, 'Capture 1'), proof(m.proof_path_b, 'Capture 2'), chatBtn),
+        box, chat, el('hr', { class: 'sep' }), el('div', { class: 'btn-row' }, setScore, forfeit(pa, m.player_a), forfeit(pb, m.player_b), replay));
+    }, 'Aucun litige ouvert.');
   });
 
   /* ---------- démarrage ---------- */
